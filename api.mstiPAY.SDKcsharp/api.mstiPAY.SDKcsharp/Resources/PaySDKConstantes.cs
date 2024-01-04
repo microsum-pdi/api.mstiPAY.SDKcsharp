@@ -1,6 +1,7 @@
 ﻿namespace api.mstiPAY.SDKcsharp.Resources
 {
-    public class Dicionario
+    public class PaySDKConstantes
     {
+
     }
 }

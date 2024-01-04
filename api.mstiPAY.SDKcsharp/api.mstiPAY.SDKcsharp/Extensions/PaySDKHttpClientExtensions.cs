@@ -1,6 +1,6 @@
 ﻿namespace api.mstiEFD.SDKcsharp.Extensions
 {
-    public static class HttpClientExtensions
+    public static class PaySDKHttpClientExtensions
     {
         /// <summary>
         /// Adiciona um token do cliente na propriedade "x-api-key" do header
@@ -10,6 +10,12 @@
         public static HttpClient AddXApiKey(this HttpClient cliente, string token)
         {
             cliente.DefaultRequestHeaders.Add("x-api-key", token);
+            return cliente;
+        }
+
+        public static HttpClient AddHeaderContent(this HttpClient cliente, string name, string value)
+        {
+            cliente.DefaultRequestHeaders.Add(name, value);
             return cliente;
         }
     }

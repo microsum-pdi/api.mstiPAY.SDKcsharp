@@ -1,6 +1,6 @@
 ﻿namespace api.mstiEFD.SDKcsharp.Extensions
 {
-    public static class ExceptionExtensions
+    public static class PaySDKExceptionExtensions
     {
         /// <summary>
         /// Obtém todas as messagens de erro das InnerException encadeadas

@@ -1,9 +1,6 @@
 ﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -11,7 +8,7 @@ using Path = System.IO.Path;
 
 namespace api.mstiEFD.SDKcsharp.Extensions
 {
-    public static class StringExtensions
+    public static class PaySDKStringExtensions
     {
 
         /// <summary>

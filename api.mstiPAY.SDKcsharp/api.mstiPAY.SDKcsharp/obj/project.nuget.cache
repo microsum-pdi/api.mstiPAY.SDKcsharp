@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "CuB2INLoP1//Thr8MvxrZuf4LztGt0tctsuF1eM7aqPgrOWM1ijeRq7p962A7Nug1HeRPnpn8VwygZTr8J8aVw==",
+  "dgSpecHash": "xuVPtO7/qRazE1XhaKdCEuPBIFTVOLW3Z+hDJynoDw7ZqnyM7LpyTrjMWfkWwVI/xiUhYo4A5YGsT2evTClvkQ==",
   "success": true,
   "projectFilePath": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\esteniogga\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "C:\\Users\\esteniogga\\.nuget\\packages\\microsoft.openapi\\1.2.3\\microsoft.openapi.1.2.3.nupkg.sha512",
+    "C:\\Users\\esteniogga\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512",
     "C:\\Users\\esteniogga\\.nuget\\packages\\swashbuckle.aspnetcore\\6.5.0\\swashbuckle.aspnetcore.6.5.0.nupkg.sha512",
     "C:\\Users\\esteniogga\\.nuget\\packages\\swashbuckle.aspnetcore.swagger\\6.5.0\\swashbuckle.aspnetcore.swagger.6.5.0.nupkg.sha512",
     "C:\\Users\\esteniogga\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\6.5.0\\swashbuckle.aspnetcore.swaggergen.6.5.0.nupkg.sha512",

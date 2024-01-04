@@ -1,0 +1,24 @@
+using Newtonsoft.Json;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.Enums
+{
+    /// Identificação do Ambiente
+    /// 
+    /// <para>1 - Produção</para> 
+    /// <para>2 - Homologação</para> 
+    ///</summary>
+    public enum EPaySDKTipoAmbiente
+    {
+        /// <summary>
+        /// Produção
+        /// </summary>
+        [JsonProperty(PropertyName = "Produção", Required = Required.Always)]
+        Produção,
+
+        /// <summary>
+        /// Homologação
+        /// </summary>
+        [JsonProperty(PropertyName = "Homologação", Required = Required.Always)]
+        Homologação,
+    }
+}

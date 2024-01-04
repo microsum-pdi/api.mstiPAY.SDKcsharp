@@ -1,0 +1,60 @@
+using api.mstiPAY.SDKcsharp.Entidades.Enums;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Resources;
+using api.mstiPAY.SDKcsharp.Services.Interfaces;
+using api.mstiPAY.SDKcsharp.Services.Shared;
+using Newtonsoft.Json;
+
+namespace api.mstiPAY.SDKcsharp.Services.Services
+{
+    public class PaySDKConfiguracoesService : PaySDKHttpService, IPaySDKConfiguracoesAmbiente
+    {
+        private readonly PaySDKConfigAmbiente ambienteSDK;
+        private const string URL_PATH = "/api/config";
+
+        public PaySDKConfiguracoesService(PaySDKConfigAmbiente ambienteSDK):base(ambienteSDK)
+        {
+            this.ambienteSDK = ambienteSDK;
+        }
+
+        public async Task<EHttpStatusCode> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
+        {
+            try
+            {
+                var URL      = ambienteSDK.BuildUrl(URL_PATH);
+                var response = await PostAsAsync(data, URL);
+                var json     = await response.Content.ReadAsStringAsync();
+
+                if(!string.IsNullOrEmpty(json))
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<bool>>(json).HttpStatusCode;
+
+                return EHttpStatusCode.BadRequest;
+            }   
+            catch
+            {
+                throw;
+            }
+        }
+
+        public async Task<PaySDKResultVM<PaySDKConfiguracoesViewModel>> GetConfiguracoes()
+        {
+            try
+            {
+                var URL      = ambienteSDK.BuildUrl(URL_PATH);
+                var response = await GetAsAsync(URL);
+                var json     = await response.Content.ReadAsStringAsync();
+
+                if(!string.IsNullOrEmpty(json))
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json);
+
+                return new PaySDKResultVM<PaySDKConfiguracoesViewModel>()
+                    .WithStatusCode(EHttpStatusCode.BadRequest)
+                    .WithMessage(PaySDKDicionario.ERRO_AO_BUSCAR_DADOS_CONFIGURACOES);
+            }
+            catch
+            {
+                throw;
+            }
+        }
+    }
+}
