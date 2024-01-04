@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
 {
-    public class PaySDKTransferenciaBancariaService : PaySDKHttpService, IPaySDKTransferenciaBancaria
+    public class PaySDKTransferenciaBancariaService : PaySDKHttpService, IPaySDKTransferenciaBancariaService
     {
         public PaySDKTransferenciaBancariaService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {

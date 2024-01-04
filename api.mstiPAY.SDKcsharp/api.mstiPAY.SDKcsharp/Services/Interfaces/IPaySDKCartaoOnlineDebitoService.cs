@@ -3,7 +3,7 @@ using api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoOnline;
 
 namespace api.mstiPAY.SDKcsharp.Services.Interfaces
 {
-    public interface IPaySDKCartaoOnlineDebito
+    public interface IPaySDKCartaoOnlineDebitoService
     {
         Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CriarTransacaoDebito(PaySDKTransacaoCartaoOnlineRequisicaoViewModel model);
         Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPorID(string id);

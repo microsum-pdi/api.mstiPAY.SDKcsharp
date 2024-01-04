@@ -7,7 +7,7 @@ using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
 {
-    public class PaySDKStatusServico : PaySDKHttpService, IPaySDKStatusServico
+    public class PaySDKStatusServico : PaySDKHttpService, IPaySDKStatusServicoService
     {
         private readonly PaySDKConfigAmbiente ambienteSDK;
 
