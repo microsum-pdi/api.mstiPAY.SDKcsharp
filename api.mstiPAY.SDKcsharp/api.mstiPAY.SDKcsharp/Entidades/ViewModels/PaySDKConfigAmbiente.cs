@@ -1,3 +1,5 @@
+using api.mstiPAY.SDKcsharp.Resources;
+
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
 {
     public class PaySDKConfigAmbiente

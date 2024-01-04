@@ -30,8 +30,8 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKLinkPagamentoViewModel>>(json);
                 
                 return new PaySDKResultVM<PaySDKLinkPagamentoViewModel>()
-                    .WithStatusCode(EHttpStatusCode.BadRequest)
-                    .WithMessage(PaySDKDicionario.ERRO_AO_GERAR_LINK_PAGAMENTO);
+                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
+                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }
             catch
             {
@@ -51,8 +51,8 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKDadosPagamentoViewModel>>(json);
                 
                 return new PaySDKResultVM<PaySDKDadosPagamentoViewModel>()
-                    .WithStatusCode(EHttpStatusCode.BadRequest)
-                    .WithMessage(PaySDKDicionario.ERRO_AO_GERAR_LINK_PAGAMENTO);
+                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
+                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }
             catch
             {
@@ -72,8 +72,8 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKDadosPagamentoViewModel>>(json);
                 
                 return new PaySDKResultVM<PaySDKDadosPagamentoViewModel>()
-                    .WithStatusCode(EHttpStatusCode.BadRequest)
-                    .WithMessage(PaySDKDicionario.ERRO_AO_PESQUISAR_DADOS_PAGAMENTO);
+                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
+                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }
             catch
             {

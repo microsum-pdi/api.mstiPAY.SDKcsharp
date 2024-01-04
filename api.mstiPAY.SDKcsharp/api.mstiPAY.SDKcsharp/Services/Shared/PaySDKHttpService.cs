@@ -49,7 +49,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Shared
 
         protected void ValidaAmbiente(PaySDKConfigAmbiente ambiente)
         {
-            if(ambiente == null)
+            if(ambiente == null || !ambienteSDK.IsAmbienteValido())
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
         }
 

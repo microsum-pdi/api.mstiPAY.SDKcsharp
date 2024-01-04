@@ -28,7 +28,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<bool>>(json).HttpStatusCode;
 
-                return EHttpStatusCode.BadRequest;
+                return EHttpStatusCode.ServiceUnavailable;
             }   
             catch
             {
@@ -48,8 +48,8 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json);
 
                 return new PaySDKResultVM<PaySDKConfiguracoesViewModel>()
-                    .WithStatusCode(EHttpStatusCode.BadRequest)
-                    .WithMessage(PaySDKDicionario.ERRO_AO_BUSCAR_DADOS_CONFIGURACOES);
+                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
+                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }
             catch
             {

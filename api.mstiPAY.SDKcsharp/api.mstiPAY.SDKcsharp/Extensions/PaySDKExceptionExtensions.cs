@@ -10,13 +10,9 @@
         public static string GetAllInnerExceptionMessage(this Exception e)
         {
             if (e?.InnerException == null)
-            {
                 return e?.Message;
-            }
             else
-            {
                 return e?.Message + "\n" + GetAllInnerExceptionMessage(e?.InnerException);
-            }
         }
     }
 }
