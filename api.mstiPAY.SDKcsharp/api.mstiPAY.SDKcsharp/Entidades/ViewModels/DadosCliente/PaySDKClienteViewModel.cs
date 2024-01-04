@@ -3,7 +3,7 @@ using api.mstiPAY.SDKcsharp.Entidades.Enums;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
 {
-    public class PaySDKClientViewModel
+    public class PaySDKClienteViewModel
     {
         public string Id { get; set; }
 

@@ -16,7 +16,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             this.ambienteSDK = ambienteSDK;
         }
 
-        public async Task<PaySDKResultVM<PaySDKClientViewModel>> GetClienteInfo()
+        public async Task<PaySDKResultVM<PaySDKClienteViewModel>> GetClienteInfo()
         {
             try
             {
@@ -25,9 +25,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKClientViewModel>>(json);
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKClienteViewModel>>(json);
 
-                return new PaySDKResultVM<PaySDKClientViewModel>()
+                return new PaySDKResultVM<PaySDKClienteViewModel>()
                     .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
                     .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }
