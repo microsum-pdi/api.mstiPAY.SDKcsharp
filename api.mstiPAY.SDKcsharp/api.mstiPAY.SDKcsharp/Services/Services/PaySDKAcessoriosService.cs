@@ -23,7 +23,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             try
             {
                 var URL      = Ambiente.BuildUrl("/api/accessorios/gerarlinkdepagamento");
-                var response = await PostAsAsync(dados, URL);
+                var response = await PostAsync(dados, URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
@@ -65,7 +65,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             try
             {
                 var URL      = Ambiente.BuildUrl($"/api/accessorios/linkdepagamento/{idfatura}");
-                var response = await GetAsAsync(URL);
+                var response = await GetAsync(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))

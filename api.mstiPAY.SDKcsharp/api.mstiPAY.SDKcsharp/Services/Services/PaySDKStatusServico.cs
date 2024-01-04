@@ -16,12 +16,12 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             this.ambienteSDK = ambienteSDK;
         }
 
-        public async Task<PaySDKResultVM<PaySDKClienteViewModel>> GetClienteInfo()
+        public async Task<PaySDKResultVM<PaySDKClienteViewModel>> GetInformacoesCliente()
         {
             try
             {
                 var URL      = ambienteSDK.BuildUrl("/api/cliente");
-                var response = await GetAsAsync(URL);
+                var response = await GetAsync(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
@@ -37,18 +37,18 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
-        public async Task<PaySDKResultVM<List<string>>> HealthCheck()
+        public async Task<PaySDKResultVM<string>> HealthCheck()
         {
             try
             {
                 var URL      = ambienteSDK.BuildUrl("/api/health");
-                var response = await GetAsAsync(URL);
+                var response = await GetAsync(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<List<string>>>(json);
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<string>>(json);
 
-                return new PaySDKResultVM<List<string>>()
+                return new PaySDKResultVM<string>()
                     .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
                     .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }

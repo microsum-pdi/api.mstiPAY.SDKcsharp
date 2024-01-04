@@ -44,14 +44,14 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
         /// <para>Mesmo quando for solicitado apenas um recurso, será devolvido em uma lista</para> 
         /// </summary> 
         [JsonProperty(Order = 4)]
-        public PayMstiList<T> Data { get; private set; }
+        public PaySDKMstiList<T> Data { get; private set; }
 
         #endregion
 
         public PaySDKResultVM()
         {
             HttpStatusCode = EHttpStatusCode.OK;
-            Data = new PayMstiList<T>();
+            Data = new PaySDKMstiList<T>();
             Messages = new List<string>();
         }
 
@@ -114,7 +114,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
             return this;
         }
 
-        public PaySDKResultVM<T> WithDatas(PayMstiList<T> Dados)
+        public PaySDKResultVM<T> WithDatas(PaySDKMstiList<T> Dados)
         {
             Data.AddRange(Dados);
 

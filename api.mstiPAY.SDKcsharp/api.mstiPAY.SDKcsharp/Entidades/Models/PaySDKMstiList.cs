@@ -1,6 +1,6 @@
 ﻿namespace api.mstiPAY.SDKcsharp.Entidades.Models
 {
-    public class PayMstiList<T>: List<T>
+    public class PaySDKMstiList<T>: List<T>
     {
         /// <summary> 
         /// Quantidade total de registros que a lista poderá obter

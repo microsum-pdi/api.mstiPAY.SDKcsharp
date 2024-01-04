@@ -4,7 +4,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
 {
     public interface IPaySDKStatusServico
     {
-        Task<PaySDKResultVM<List<string>>> HealthCheck();
-        Task<PaySDKResultVM<PaySDKClienteViewModel>> GetClienteInfo();
+        Task<PaySDKResultVM<string>> HealthCheck();
+        Task<PaySDKResultVM<PaySDKClienteViewModel>> GetInformacoesCliente();
     }
 }

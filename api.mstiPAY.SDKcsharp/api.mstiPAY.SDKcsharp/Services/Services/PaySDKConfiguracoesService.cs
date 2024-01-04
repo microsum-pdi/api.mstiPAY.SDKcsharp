@@ -22,7 +22,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             try
             {
                 var URL      = ambienteSDK.BuildUrl(URL_PATH);
-                var response = await PostAsAsync(data, URL);
+                var response = await PostAsync(data, URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
@@ -41,7 +41,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             try
             {
                 var URL      = ambienteSDK.BuildUrl(URL_PATH);
-                var response = await GetAsAsync(URL);
+                var response = await GetAsync(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))

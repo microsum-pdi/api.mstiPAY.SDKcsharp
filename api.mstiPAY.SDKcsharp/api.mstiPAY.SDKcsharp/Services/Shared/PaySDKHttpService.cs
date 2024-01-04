@@ -3,6 +3,7 @@ using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Resources;
 using api.mstiEFD.SDKcsharp.Extensions;
 using Newtonsoft.Json;
+using api.mstiPAY.SDKcsharp.Entidades.Enums;
 
 namespace api.mstiPAY.SDKcsharp.Services.Shared
 {
@@ -25,24 +26,24 @@ namespace api.mstiPAY.SDKcsharp.Services.Shared
             httpClient = HttpClientFactory.CreateClient();
         }
 
-        protected async Task<HttpResponseMessage> PostAsAsync<T>(T data, string url)
+        protected async Task<HttpResponseMessage> PostAsync<T>(T data, string url)
         {
             return await httpClient.SendAsync(ConfigHeaderBodyContent(data, "POST", url));
         }
 
-        protected async Task<HttpResponseMessage> DeleteAsAsync(string url)
+        protected async Task<HttpResponseMessage> DeleteAsync(string url)
         {
             ConfigHeaderUrlRequest();
             return await httpClient.DeleteAsync(url);
         }
 
-        protected async Task<HttpResponseMessage> GetAsAsync(string url)
+        protected async Task<HttpResponseMessage> GetAsync(string url)
         {
             ConfigHeaderUrlRequest();
             return await httpClient.GetAsync(url);
         }
 
-        protected async Task<HttpResponseMessage> PutAsAsync<T>(T data, string url)
+        protected async Task<HttpResponseMessage> PutAsync<T>(T data, string url)
         {
             return await httpClient.SendAsync(ConfigHeaderBodyContent(data, "PUT", url));
         }
@@ -67,6 +68,13 @@ namespace api.mstiPAY.SDKcsharp.Services.Shared
             request.Content = new StringContent(JsonConvert.SerializeObject(data));
             request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
             return request;
+        }
+    
+        protected PaySDKResultVM<T> GetResultVMFalhaConexaoAPI<T>()
+        {
+            return new PaySDKResultVM<T>()
+                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
+                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
         }
     }
 }
