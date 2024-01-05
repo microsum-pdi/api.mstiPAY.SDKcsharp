@@ -1,5 +1,5 @@
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoOnline;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoPinpad;
 using api.mstiPAY.SDKcsharp.Services.Interfaces;
 using api.mstiPAY.SDKcsharp.Services.Shared;
 using Newtonsoft.Json;

@@ -2,7 +2,7 @@ using api.mstiPAY.SDKcsharp.Entidades.Enums;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoOnline
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoPinpad
 {
     public class PaySDKOperacaoCartaoPinpadRequisicaoViewModel
     {

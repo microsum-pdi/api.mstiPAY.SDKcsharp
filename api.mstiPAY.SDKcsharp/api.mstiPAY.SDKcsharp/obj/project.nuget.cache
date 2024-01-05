@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "qH66YEcOjVEhC7QoItdnHxsmsV6yV5TNscMMBy4XSvRCy/PNylOCuXLi31IYXcC7rtkp31w+xM/YNHwSsSyLTw==",
+  "dgSpecHash": "xuVPtO7/qRazE1XhaKdCEuPBIFTVOLW3Z+hDJynoDw7ZqnyM7LpyTrjMWfkWwVI/xiUhYo4A5YGsT2evTClvkQ==",
   "success": true,
-  "projectFilePath": "C:\\Users\\esteniogga\\Source\\Repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj",
+  "projectFilePath": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\esteniogga\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "C:\\Users\\esteniogga\\.nuget\\packages\\microsoft.openapi\\1.2.3\\microsoft.openapi.1.2.3.nupkg.sha512",
