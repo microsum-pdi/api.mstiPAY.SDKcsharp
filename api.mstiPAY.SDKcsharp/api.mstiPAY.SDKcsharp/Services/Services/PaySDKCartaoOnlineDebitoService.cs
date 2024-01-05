@@ -17,7 +17,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             return await ExecutaRequisicaoGetAsync($"/api/cartao/online/debito?limit={limite}&skip={intervalo}");
         }
 
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPorIntegrador(string id)
+        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacoesPeloIntegrador(string id)
         {
             return await ExecutaRequisicaoGetAsync($"/api/cartao/online/debito/integradora{id}");
         }
