@@ -1,0 +1,7 @@
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.csproj.AssemblyReference.cache
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.AssemblyInfoInputs.cache
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.AssemblyInfo.cs
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.csproj.CoreCompileInputs.cache
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.MvcApplicationPartsAssemblyInfo.cache
