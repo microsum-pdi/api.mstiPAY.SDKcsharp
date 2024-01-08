@@ -1,5 +1,3 @@
-using api.mstiPAY.SDKcsharp.Resources;
-
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
 {
     public class PaySDKConfigAmbiente
@@ -20,6 +18,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
 
         public string BuildUrl(string externalUrl)
         {
+            if(URL.EndsWith('/') && externalUrl.StartsWith('/'))
+                URL = URL.Remove(URL.Length - 1);
+
             return URL + externalUrl;
         }
 
