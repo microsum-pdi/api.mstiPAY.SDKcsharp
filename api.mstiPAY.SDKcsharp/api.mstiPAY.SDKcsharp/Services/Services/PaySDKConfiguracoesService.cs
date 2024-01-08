@@ -7,7 +7,7 @@ using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
 {
-    public class PaySDKConfiguracoesService : PaySDKHttpService, IPaySDKConfiguracoesAmbienteService
+    public class PaySDKConfiguracoesService : PaySDKHttpService, IPaySDKConfiguracoesService
     {
         private readonly PaySDKConfigAmbiente ambienteSDK;
         private const string URL_PATH = "/api/config";

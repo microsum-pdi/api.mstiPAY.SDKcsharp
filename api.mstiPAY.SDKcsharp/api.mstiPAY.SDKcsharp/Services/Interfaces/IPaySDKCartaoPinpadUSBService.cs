@@ -3,7 +3,7 @@ using api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoPinpad;
 
 namespace api.mstiPAY.SDKcsharp.Services.Interfaces
 {
-    public interface IPaySDKCartaoPinpadUSB
+    public interface IPaySDKCartaoPinpadUSBService
     {
         /// <summary>
         /// Faz solicitação de pagamento via pinpad usb

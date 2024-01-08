@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
 {
-    public class PaySDKCartaoPinpadUSBService : PaySDKHttpService, IPaySDKCartaoPinpadUSB
+    public class PaySDKCartaoPinpadUSBService : PaySDKHttpService, IPaySDKCartaoPinpadUSBService
     {
         public PaySDKCartaoPinpadUSBService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {

@@ -6,9 +6,9 @@ using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
 {
-    public class PaySDKCartaoPinpadWifiService : PaySDKHttpService, IPaySDKCartaoPinpadWiFiService
+    public class PaySDKCartaoPinpadWiFiService : PaySDKHttpService, IPaySDKCartaoPinpadWiFiService
     {
-        public PaySDKCartaoPinpadWifiService(PaySDKConfigAmbiente ambiente) : base(ambiente)
+        public PaySDKCartaoPinpadWiFiService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
         }
 
