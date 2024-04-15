@@ -4,6 +4,7 @@ using api.mstiPAY.SDKcsharp.Resources;
 using api.mstiEFD.SDKcsharp.Extensions;
 using Newtonsoft.Json;
 using api.mstiPAY.SDKcsharp.Entidades.Enums;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace api.mstiPAY.SDKcsharp.Services.Shared
 {

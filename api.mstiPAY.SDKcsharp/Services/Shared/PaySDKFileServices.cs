@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http;
+
 namespace api.mstiPAY.SDKcsharp.Services.Shared
 {
     public static class PaySDKFileServices

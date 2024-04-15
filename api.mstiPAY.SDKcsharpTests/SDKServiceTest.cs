@@ -1,10 +1,13 @@
-namespace api.mstiPAY.SDKcsharpTests;
+using Xunit;
 
-public class SDKServiceTest
+namespace api.mstiPAY.SDKcsharpTests
 {
-    [Fact]
-    public void Test1()
+    public class SDKServiceTest
     {
-        Assert.Equal("123", "123");
+        [Fact]
+        public void Test1()
+        {
+            Assert.True(true);
+        }
     }
 }

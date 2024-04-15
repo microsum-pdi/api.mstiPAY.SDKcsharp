@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj": {}
+    "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj": {
+    "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj",
+        "projectUniqueName": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj",
         "projectName": "api.mstiPAY.SDKcsharpTests",
-        "projectPath": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj",
+        "projectPath": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\api.mstiPAY.SDKcsharpTests.csproj",
         "packagesPath": "C:\\Users\\esteniogga\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\obj\\",
+        "outputPath": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharpTests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
@@ -36,8 +36,8 @@
           "net6.0": {
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj": {
-                "projectPath": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj"
+              "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj": {
+                "projectPath": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj"
               }
             }
           }
@@ -55,6 +55,10 @@
             "Microsoft.NET.Test.Sdk": {
               "target": "Package",
               "version": "[17.1.0, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
             },
             "coverlet.collector": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
@@ -93,14 +97,14 @@
         }
       }
     },
-    "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj": {
+    "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj",
+        "projectUniqueName": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj",
         "projectName": "api.mstiPAY.SDKcsharp",
-        "projectPath": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj",
+        "projectPath": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp.csproj",
         "packagesPath": "C:\\Users\\esteniogga\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\obj\\",
+        "outputPath": "c:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDKcsharp\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
@@ -137,6 +141,10 @@
         "net6.0": {
           "targetAlias": "net6.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Http": {
+              "target": "Package",
+              "version": "[2.2.2, )"
+            },
             "NetBarcode": {
               "target": "Package",
               "version": "[1.7.0, )"
@@ -144,10 +152,6 @@
             "Newtonsoft.Json": {
               "target": "Package",
               "version": "[13.0.3, )"
-            },
-            "Swashbuckle.AspNetCore": {
-              "target": "Package",
-              "version": "[6.5.0, )"
             }
           },
           "imports": [

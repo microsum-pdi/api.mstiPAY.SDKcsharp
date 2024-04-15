@@ -56,6 +56,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
         }
 
         #region Métodos acessórios
+
         /// <summary>
         /// Retorna o primeiro item da lista "Data", convertido para o tipo passado no parâmetro "T"
         /// </summary>
@@ -65,14 +66,16 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
             T? Dado = Data.FirstOrDefault();
 
             if (Dado != null)
-            {
                 return Dado;
-            }
             else
-            {
                 return default;
-            }
         }
+
+        public bool IsStatusCodeSuccess()
+        {
+            return HttpStatusCode == EHttpStatusCode.OK;
+        }
+
         #endregion
 
         #region BUILDERS

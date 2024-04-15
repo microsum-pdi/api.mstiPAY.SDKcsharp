@@ -1,6 +1,7 @@
 using System.Security.Cryptography.X509Certificates;
 using api.mstiPAY.SDKcsharp.Resources;
 using api.mstiPAY.SDKcsharp.Services.Shared;
+using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
