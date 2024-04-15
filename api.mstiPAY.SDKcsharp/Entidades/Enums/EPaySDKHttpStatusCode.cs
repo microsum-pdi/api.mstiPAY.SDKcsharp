@@ -25,7 +25,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.Enums
         /// Quando houver um erro interno no servidor
         /// </summary>
         [EnumMember(Value = "500")]
-        BadGateway = 500,
+        InternalServerError = 500,
 
         /// <summary>
         /// Serviço indisponível
@@ -43,7 +43,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.Enums
         /// É necessário autenticação para acessar o recurso
         /// </summary>
         [EnumMember(Value = "401")]
-        NotAutorized = 401,
+        Unauthorized = 401,
 
         /// <summary>
         /// Sem permissão para acessar o recurso

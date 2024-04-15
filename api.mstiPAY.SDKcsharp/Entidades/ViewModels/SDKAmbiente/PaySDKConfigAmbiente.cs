@@ -21,13 +21,13 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
             if(URL.EndsWith('/') && externalUrl.StartsWith('/'))
                 URL = URL.Remove(URL.Length - 1);
 
-            return URL + externalUrl;
+            return $"{URL}{externalUrl}";
         }
 
         public bool IsAmbienteValido()
         {
             return !string.IsNullOrEmpty(ApiKey) &&
-                   !string.IsNullOrEmpty(URL);
+                   !string.IsNullOrEmpty(URL)    ;
         }
     }
 }

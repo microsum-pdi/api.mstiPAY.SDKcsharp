@@ -1,7 +1,5 @@
 using api.mstiEFD.SDKcsharp.Extensions;
-using api.mstiPAY.SDKcsharp.Entidades.Enums;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
-using api.mstiPAY.SDKcsharp.Resources;
 using api.mstiPAY.SDKcsharp.Services.Interfaces;
 using api.mstiPAY.SDKcsharp.Services.Shared;
 using Newtonsoft.Json;
@@ -29,9 +27,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKLinkPagamentoViewModel>>(json);
                 
-                return new PaySDKResultVM<PaySDKLinkPagamentoViewModel>()
-                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
-                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
+                return GetResultVMFalhaConexaoAPI<PaySDKLinkPagamentoViewModel>();
             }
             catch
             {
@@ -50,9 +46,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKDadosPagamentoViewModel>>(json);
                 
-                return new PaySDKResultVM<PaySDKDadosPagamentoViewModel>()
-                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
-                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
+                return GetResultVMFalhaConexaoAPI<PaySDKDadosPagamentoViewModel>();
             }
             catch
             {
@@ -60,7 +54,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
-        public async Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorID(string idfatura)
+        public async Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorIDFatura(string idfatura)
         {
             try
             {
@@ -71,9 +65,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKDadosPagamentoViewModel>>(json);
                 
-                return new PaySDKResultVM<PaySDKDadosPagamentoViewModel>()
-                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
-                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
+                return GetResultVMFalhaConexaoAPI<PaySDKDadosPagamentoViewModel>();
             }
             catch
             {

@@ -6,6 +6,6 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
     {
         Task<PaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarLinkDePagamento(PaySDKDadosPagamentoViewModel dados);
         Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> ChaveDePagamento(string chaveDePagamento);
-        Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorID(string idfatura);
+        Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorIDFatura(string idfatura);
     }
 }
