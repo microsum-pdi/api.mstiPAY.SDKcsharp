@@ -21,4 +21,8 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp.csproj" />
+  </ItemGroup>
+
 </Project>

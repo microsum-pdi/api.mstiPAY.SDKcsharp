@@ -5,6 +5,8 @@ VisualStudioVersion = 17.7.34202.233
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "api.mstiPAY.SDKcsharp", "api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharp.csproj", "{7EB1400F-9F20-4F2A-983F-05BFDBCE8957}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "api.mstiPAY.SDKcsharpTests", "api.mstiPAY.SDKcsharpTests\api.mstiPAY.SDKcsharpTests.csproj", "{DC61F867-EBF2-4621-985C-8D79EB7A9266}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{7EB1400F-9F20-4F2A-983F-05BFDBCE8957}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7EB1400F-9F20-4F2A-983F-05BFDBCE8957}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7EB1400F-9F20-4F2A-983F-05BFDBCE8957}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC61F867-EBF2-4621-985C-8D79EB7A9266}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC61F867-EBF2-4621-985C-8D79EB7A9266}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC61F867-EBF2-4621-985C-8D79EB7A9266}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC61F867-EBF2-4621-985C-8D79EB7A9266}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
