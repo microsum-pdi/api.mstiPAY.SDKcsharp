@@ -26,7 +26,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<bool>>(json).HttpStatusCode;
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json).HttpStatusCode;
 
                 return EHttpStatusCode.ServiceUnavailable;
             }   

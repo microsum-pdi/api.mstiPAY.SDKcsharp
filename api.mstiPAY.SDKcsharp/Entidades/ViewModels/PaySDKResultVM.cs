@@ -71,7 +71,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
                 return default;
         }
 
-        public bool IsStatusCodeSuccess()
+        public bool IsSuccessStatusCode()
         {
             return HttpStatusCode == EHttpStatusCode.OK;
         }

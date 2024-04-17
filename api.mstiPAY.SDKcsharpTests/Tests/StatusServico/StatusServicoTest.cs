@@ -13,14 +13,14 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.StatusServico
         public async void TEST_HealthCheck()
         {
             var result = await service.PAYSDKStatusServicoService().HealthCheck();
-            Assert.True(result.IsStatusCodeSuccess());
+            Assert.True(result.IsSuccessStatusCode());
         }
 
         [Fact]
         public async void TEST_InformacoesCliente()
         {
             var result = await service.PAYSDKStatusServicoService().GetInformacoesCliente();
-            Assert.True(result.IsStatusCodeSuccess());
+            Assert.True(result.IsSuccessStatusCode());
         }
     }
 }

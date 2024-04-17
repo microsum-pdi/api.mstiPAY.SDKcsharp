@@ -17,7 +17,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
             var result      = await service.PAYSDKAcessoriosService().GerarLinkDePagamento(GeneratePayloadRequest());
             var UrlCheckout = result.GetFirstData()?.UrlCheckout;
 
-            Assert.True(result.IsStatusCodeSuccess());
+            Assert.True(result.IsSuccessStatusCode());
             Assert.True(result.GetFirstData()?.Fatura != null);
             Assert.True(UrlCheckout?.Length > 0 && UrlCheckout.Contains("ChavePagamento"));
         }
@@ -29,7 +29,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
             var ChavePagamento          = resultLinkPagamento?.GetFirstData()?.UrlCheckout?.Split("ChavePagamento=")[1];
             var resultChaveDecodificada = await service.PAYSDKAcessoriosService().DecodificaChaveDePagamento(ChavePagamento);
             
-            Assert.True(resultChaveDecodificada.IsStatusCodeSuccess());
+            Assert.True(resultChaveDecodificada.IsSuccessStatusCode());
             Assert.Equal("Agatha Nicole Figueiredo", resultChaveDecodificada?.GetFirstData()?.Pagador?.Nome);
             Assert.Equal(10000, resultChaveDecodificada?.GetFirstData()?.Fatura?.Valor);
         }
@@ -40,7 +40,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
             var payload = GeneratePayloadRequest();
             var resultLinkPagamento = await service.PAYSDKAcessoriosService().GerarLinkDePagamento(payload);
             
-            Assert.True(resultLinkPagamento.IsStatusCodeSuccess());
+            Assert.True(resultLinkPagamento.IsSuccessStatusCode());
             
             var result  = await service.PAYSDKAcessoriosService().BuscaPagamentoPorIDFatura(payload[0]?.Fatura?.IdFatura);
 
