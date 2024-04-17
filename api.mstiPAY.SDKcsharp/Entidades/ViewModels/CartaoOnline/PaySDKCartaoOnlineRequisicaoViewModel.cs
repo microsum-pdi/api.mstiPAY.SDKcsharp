@@ -9,6 +9,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoOnline
         /// </summary>
         public PaySDKPagamentoCartaoOnlineRequisicaoViewModel Pagamento { get; set; }
 
+        public PaySDKTransacaoCartaoOnlineRequisicaoViewModel() { }
+
         public PaySDKTransacaoCartaoOnlineRequisicaoViewModel(EPaySDKCartaoOnlineIntegradora? integradora, 
                                                      string numeroPedidoVenda, 
                                                      PaySDKDadosClienteCartaoOnlineViewModel cliente, 

@@ -2,6 +2,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoOnline
 {
     public class PaySDKPagamentoCartaoOnlineRequisicaoViewModel : PaySDKPagamentoCartaoOnlineBaseViewModel
     {
+        public PaySDKPagamentoCartaoOnlineRequisicaoViewModel() { }
+        
         public PaySDKPagamentoCartaoOnlineRequisicaoViewModel(int? valor, 
                                                              string moeda, 
                                                              string pais,

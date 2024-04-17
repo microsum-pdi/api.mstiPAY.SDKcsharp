@@ -104,3 +104,5 @@ c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharpTest
 c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharpTests\obj\Debug\net6.0\api.mstiPAY.SDKcsharpTests.pdb
 c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharpTests\obj\Debug\net6.0\api.mstiPAY.SDKcsharpTests.genruntimeconfig.cache
 c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharpTests\obj\Debug\net6.0\ref\api.mstiPAY.SDKcsharpTests.dll
+c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharpTests\bin\Debug\net6.0\Faker.Net.6.0.dll
+c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDKcsharpTests\bin\Debug\net6.0\de-DE\Faker.Net.6.0.resources.dll

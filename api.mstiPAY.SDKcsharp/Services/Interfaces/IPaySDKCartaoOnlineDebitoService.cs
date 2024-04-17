@@ -11,11 +11,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacoesPeloIntegrador(string id);
 
         /// <summary>
-        /// Obtem todas as transações efetuadas
+        /// Obtem todas as transações efetuadas.
         /// </summary>
         /// <returns></returns>
-        /// <param name="limit"></param>
-        /// <param name="skip"></param>
+        /// <param name="limite">Define o máximo de registros que pode ser retornado por requisição.</param>
+        /// <param name="intervalo">Define quantos registros deve ser ignorado para que então selecione o limite definido.</param>
         Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTodasAsTransacoes(int limite = 100, int intervalo = 0);
     }
 }

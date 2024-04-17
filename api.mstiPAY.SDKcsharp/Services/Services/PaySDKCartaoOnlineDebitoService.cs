@@ -19,7 +19,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
 
         public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacoesPeloIntegrador(string id)
         {
-            return await ExecutaRequisicaoGetAsync($"/api/cartao/online/debito/integradora{id}");
+            return await ExecutaRequisicaoGetAsync($"/api/cartao/online/debito/integradora/{id}");
         }
 
         public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPeloNumeroDaFatura(string idfatura)
