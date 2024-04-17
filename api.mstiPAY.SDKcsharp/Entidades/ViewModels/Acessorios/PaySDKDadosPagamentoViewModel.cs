@@ -34,6 +34,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
         
         public PaySDKPagamentoOpcoesViewMode Opcoes { get; set; }
 
+        public PaySDKDadosPagamentoViewModel() { }
+
         public PaySDKDadosPagamentoViewModel(EPaySDKTipoAmbiente ambiente,
                                              string urlWebHook,
                                              PaySDKDadosPagadorViewModel pagador,

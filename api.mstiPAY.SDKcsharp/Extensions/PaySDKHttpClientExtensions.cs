@@ -18,5 +18,11 @@
             cliente.DefaultRequestHeaders.Add(name, value);
             return cliente;
         }
+
+        public static HttpClient RemoveHeaderContent(this HttpClient cliente, string name)
+        {
+            cliente.DefaultRequestHeaders.Remove(name);
+            return cliente;
+        }
     }
 }

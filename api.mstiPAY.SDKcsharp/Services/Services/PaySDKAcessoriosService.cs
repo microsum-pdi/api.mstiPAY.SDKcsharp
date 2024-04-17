@@ -16,7 +16,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             Ambiente = ambiente;
         }
 
-        public async Task<PaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarLinkDePagamento(PaySDKDadosPagamentoViewModel dados)
+        public async Task<PaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarLinkDePagamento(List<PaySDKDadosPagamentoViewModel> dados)
         {
             try
             {
@@ -35,13 +35,19 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
         
-        public async Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> ChaveDePagamento(string chaveDePagamento)
+        public async Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> DecodificaChaveDePagamento(string chaveDePagamento)
         {
             try
             {
-                var URL      = Ambiente.BuildUrl($"/api/accessorios/linkdepagamento/chavedepagamento/{chaveDePagamento}");
-                var response = await httpClient.AddHeaderContent("ChaveDePagamento", chaveDePagamento).GetAsync(URL);
+                // # Cria uma propriedade no headers com a chave para decodificar.
+                httpClient.AddHeaderContent("ChaveDePagamento", chaveDePagamento);
+
+                var URL      = Ambiente.BuildUrl($"/api/accessorios/linkdepagamento/chavedepagamento");
+                var response = await GetAsync(URL);
                 var json     = await response.Content.ReadAsStringAsync();
+
+                // # Remove header da instância.
+                httpClient.RemoveHeaderContent("ChaveDePagamento");
 
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKDadosPagamentoViewModel>>(json);

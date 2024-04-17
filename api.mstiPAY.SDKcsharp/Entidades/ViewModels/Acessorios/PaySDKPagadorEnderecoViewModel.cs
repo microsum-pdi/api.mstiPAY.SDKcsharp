@@ -2,6 +2,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
 {
     public class PaySDKPagadorEnderecoViewModel
     {
+        public PaySDKPagadorEnderecoViewModel() { }
+
         public PaySDKPagadorEnderecoViewModel(string logradouro, string numero, string complemento, string bairro, string cidadeCodigo, string cidadeDescricao, string uFDescricao, string cEP)
         {
             Logradouro      = logradouro;

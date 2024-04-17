@@ -2,6 +2,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels
 {
     public class PaySDKDadosPagadorViewModel
     {
+        public PaySDKDadosPagadorViewModel() { }
+        
         public PaySDKDadosPagadorViewModel(string nome, string cPFCNPJ, string telefone, string email, PaySDKPagadorEnderecoViewModel endereco)
         {
             Nome = nome;
