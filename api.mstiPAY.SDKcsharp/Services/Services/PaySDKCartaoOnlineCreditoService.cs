@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         {
         }
 
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTodasTransacoes(int limite, int intervalo)
+        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTodasTransacoes(int limite = 100, int intervalo = 0)
         {
             return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito?limit={limite}&skip={intervalo}");
         }

@@ -16,8 +16,10 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoOnline
 
         [JsonProperty(Order = 3)]
         public PaySDKCartaoCreditoViewModel? Cartao { get; set; }
+
+        public PaySDKTokenizarCartaoCreditoViewModel() { }
         
-         public PaySDKTokenizarCartaoCreditoViewModel(EPaySDKTipoAmbiente? ambiente, 
+        public PaySDKTokenizarCartaoCreditoViewModel(EPaySDKTipoAmbiente? ambiente, 
                                                       EPaySDKCartaoOnlineIntegradora? integradora, 
                                                       PaySDKCartaoCreditoViewModel? cartao)
         {

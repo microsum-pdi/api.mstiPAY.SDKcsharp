@@ -4,59 +4,82 @@ using api.mstiPAY.SDKcsharp.Entidades.ViewModels.CartaoOnline;
 using api.mstiPAY.SDKcsharp.Services;
 using Xunit;
 
-namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnlineDebito
+namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnline.Credito
 {
-    public class CartaoOnlineDebitoTest
+    public class CartaoOnlineCreditoTest
     {
         private static readonly PaySDKConfigAmbiente configAmbiente = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7", "https://server.ad.microsum.net:9443/PAY/api.mstiPAY");
         private readonly PaySDKService service = new(configAmbiente);
 
         [Fact]
-        public async void TEST_CriaTransacaoDebito()
+        public async void TEST_CriaTransacaoCredito()
         {
-            var result = await service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(GeraPayload());
+            var result = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
             Assert.True(result.IsSuccessStatusCode());
         }
 
         [Fact]
-        public async void TEST_ListaTodasTransacoesDebito()
+        public async void TEST_ListaTodasTransacoesCredito()
         {
-            var result = await service.PAYSDKCartaoOnlineDebitoService().BuscaTodasAsTransacoes();
+            var result = await service.PAYSDKCartaoOnlineCreditoService().BuscaTodasTransacoes();
+            Assert.True(result.IsSuccessStatusCode());
+        }
+
+        // [Fact]
+        // public async void TEST_CapturaValorTransacaoCredito()
+        // {
+        //     var resultCriaTransacao = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
+        //     Assert.True(resultCriaTransacao.IsSuccessStatusCode());
+
+        //     var result = await service.PAYSDKCartaoOnlineCreditoService().CapturarTransacao(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+        //     Assert.True(result.IsSuccessStatusCode());
+        // }
+
+        [Fact]
+        public async void TEST_BuscaResultadoTransacaoSalvaNoBanco()
+        {
+            var resultCriaTransacao = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
+            Assert.True(resultCriaTransacao.IsSuccessStatusCode());
+
+            var result = await service.PAYSDKCartaoOnlineCreditoService().BuscaTransacaoPorID(resultCriaTransacao?.GetFirstData()?.IdTransacao);
             Assert.True(result.IsSuccessStatusCode());
         }
 
         [Fact]
-        public async void TEST_BuscaDadosTrasacaoDebito()
+        public async void TEST_BuscaTransacaoPeloIDFatura()
         {
-            var resultCriaTransacao = await service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(GeraPayload());
+            var resultCriaTransacao = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().BuscaTransacaoPorID(resultCriaTransacao?.GetFirstData()?.IdTransacao);
-            Assert.True(resultTransacao.IsSuccessStatusCode());
+            var result = await service.PAYSDKCartaoOnlineCreditoService().BuscaTransacaoPeloNumeroFatura(resultCriaTransacao?.GetFirstData()?.IdFatura);
+            Assert.True(result.IsSuccessStatusCode());
+        }
+        
+        [Fact]
+        public async void TEST_BuscaTransacaoPelaIntegradora()
+        {
+            var resultCriaTransacao = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
+            Assert.True(resultCriaTransacao.IsSuccessStatusCode());
+
+            var result = await service.PAYSDKCartaoOnlineCreditoService().BuscaTransacoesPeloIntegrador(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+            Assert.True(result.IsSuccessStatusCode());
+        }
+        
+        [Fact]
+        public async void TEST_CancelaTransacaoCredito()
+        {
+            var resultCriaTransacao = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
+            Assert.True(resultCriaTransacao.IsSuccessStatusCode());
+
+            var result = await service.PAYSDKCartaoOnlineCreditoService().CancelarTransacao(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+            Assert.True(result.IsSuccessStatusCode());
         }
 
         [Fact]
-        public async void TEST_BuscaTransacaoDebitoPeloFatura()
+        public async void TEST_TokenizarDadosCartaoCredito()
         {
-            var payload = GeraPayload();
-
-            var resultCriaTransacao = await service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(payload);
-            Assert.True(resultCriaTransacao.IsSuccessStatusCode());
-
-            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().BuscaTransacaoPeloNumeroDaFatura(payload.IdFatura);
-            Assert.True(resultTransacao.IsSuccessStatusCode());
-        }
-
-        [Fact]
-        public async void TEST_BuscaTransacaoDebitoPelaIntegradora()
-        {
-            var payload = GeraPayload();
-
-            var resultCriaTransacao = await service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(payload);
-            Assert.True(resultCriaTransacao.IsSuccessStatusCode());
-
-            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().BuscaTransacoesPeloIntegrador(resultCriaTransacao?.GetFirstData()?.IdTransacao);
-            Assert.True(resultTransacao.IsSuccessStatusCode());
+            var result = await service.PAYSDKCartaoOnlineCreditoService().TokenizarCartao(GeraPayloadTokenizar());
+            Assert.True(result.IsSuccessStatusCode());
         }
 
         private PaySDKTransacaoCartaoOnlineRequisicaoViewModel GeraPayload()
@@ -72,7 +95,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnlineDebito
                     Nome    = Faker.Name.FullName(),
                     Status  = "EXISTING",
                     Email   = Faker.Internet.Email(),
-                    DataNascimento  = Faker.Identification.DateOfBirth().ToString(),
+                    DataNascimento  = "1991-01-02",
                     NumeroDocumento = "000.000.000-00",
                     TipoDocumento   = "CPF",
                     Endereco        = new()
@@ -122,6 +145,24 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnlineDebito
                         SalvarCartao    = true,
                         Bandeira        = "MasterCard"
                     }
+                }
+            };
+        }
+    
+        private PaySDKTokenizarCartaoCreditoViewModel GeraPayloadTokenizar()
+        {
+            return new()
+            {
+                Ambiente    = EPaySDKTipoAmbiente.Homologação,
+                Integradora = EPaySDKCartaoOnlineIntegradora.Cielo_API_eCommerce,
+                Cartao      = new()
+                {
+                    Numero          = "4485850725357440",
+                    NomeTitular     = "Teste Holder",
+                    Validade        = "10/2050",
+                    CodigoSeguranca = "536",
+                    SalvarCartao    = false,
+                    Bandeira        = "Visa"
                 }
             };
         }
