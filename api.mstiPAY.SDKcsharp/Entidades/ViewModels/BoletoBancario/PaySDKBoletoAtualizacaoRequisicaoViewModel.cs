@@ -1,6 +1,6 @@
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
 {
-    public class PaySDKBoletoAtualizacaoRequisicaoViewModel
+    public class PaySDKBoletoAtualizacaoRequisicaoViewModel : PaySDKBoletoRequisicaoViewModel
     {
         /// <summary> 
         /// Número unico da transação gerado pela API

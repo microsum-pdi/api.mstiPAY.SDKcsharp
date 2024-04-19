@@ -3,13 +3,13 @@ using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
 {
-    public abstract class PaySDKBoletoRequisicaoViewModel
+    public class PaySDKBoletoRequisicaoViewModel
     {
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
         [JsonProperty(Order = 2)]
-        public EPaySDKBancoBoleto Banco { get; internal set; }
+        public EPaySDKBancoBoleto Banco { get; set; }
 
         /// <summary>
         /// Data de emissão do boleto (formato "yyyy-MM-dd").
@@ -173,6 +173,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
         /// </summary> 
         [JsonProperty(Order = 25)]
         public string IndicadorPix { get; set; }
+
+        public PaySDKBoletoRequisicaoViewModel() { }
     }
 
     /// <summary>

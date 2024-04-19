@@ -24,17 +24,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnline.Credito
             var result = await service.PAYSDKCartaoOnlineCreditoService().BuscaTodasTransacoes();
             Assert.True(result.IsSuccessStatusCode());
         }
-
-        // [Fact]
-        // public async void TEST_CapturaValorTransacaoCredito()
-        // {
-        //     var resultCriaTransacao = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
-        //     Assert.True(resultCriaTransacao.IsSuccessStatusCode());
-
-        //     var result = await service.PAYSDKCartaoOnlineCreditoService().CapturarTransacao(resultCriaTransacao?.GetFirstData()?.IdTransacao);
-        //     Assert.True(result.IsSuccessStatusCode());
-        // }
-
+        
         [Fact]
         public async void TEST_BuscaResultadoTransacaoSalvaNoBanco()
         {

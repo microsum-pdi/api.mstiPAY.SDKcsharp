@@ -79,7 +79,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<object>>(json);
+                    return new PaySDKResultVM<object>().WithData(json);
 
                 return GetResultVMFalhaConexaoAPI<object>();
             }
@@ -98,7 +98,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<object>>(json);
+                    return new PaySDKResultVM<object>().WithData(json);
 
                 return GetResultVMFalhaConexaoAPI<object>();
             }
