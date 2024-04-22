@@ -13,6 +13,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         {
         }
 
+        /// <summary>
+        /// Atualizar os dados do boleto gerado previamente.
+        /// </summary>
+        /// <param name="entidade">Novos dados para atualizar o boleto de cobrança.</param>
+        /// <returns>ResultVM com o resultado da operação.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> AtualizarCobranca(PaySDKBoletoAtualizacaoRequisicaoViewModel entidade)
         {
             try
@@ -32,6 +37,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
+        /// <summary>
+        /// Executa a baixa/cancelamento de um título de cobrança no ambiente de processamento do boleto.
+        /// </summary>
+        /// <param name="id">ID da transação</param>
+        /// <returns>ResultVM com o resultado da operação.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string id)
         {
             try
@@ -51,6 +61,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
+        /// <summary>
+        /// Gera um boleto de cobrança.
+        /// </summary>
+        /// <param name="entidade">Dados necessários para gerar o boleto de cobrança.</param>
+        /// <returns>ResultVM com o dados gerado da operação.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoRequisicaoViewModel entidade)
         {
             try
@@ -70,6 +85,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
+        /// <summary>
+        /// Solicita à API uma transação pelo ID, onde o retorno será um HTML.
+        /// </summary>
+        /// <param name="id">ID da transação.</param>
+        /// <returns>ResultVM com o HTML da transação.</returns>
         public async Task<PaySDKResultVM<object>> GerarBoletoEmHtml(string id)
         {
             try
@@ -89,6 +109,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
+        /// <summary>
+        /// Solicita à API uma transação pelo ID, onde o retorno será um PDF.
+        /// </summary>
+        /// <param name="id">ID da transação.</param>
+        /// <returns>ResultVM com o PDF da transação.</returns>
         public async Task<PaySDKResultVM<object>> GerarBoletoEmPdf(string id)
         {
             try
@@ -108,68 +133,60 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
+        /// <summary>
+        /// Realiza um busca de boletos gerados previamente utilizando o ID da transação.
+        /// </summary>
+        /// <param name="id">ID da transação.</param>
+        /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaCobrancaPorID(string id)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/{id}");
         }
 
+        /// <summary>
+        /// Busca transação efetuada com uma determidada integradora.
+        /// </summary>
+        /// <param name="id">Identificador da integradora.</param>
+        /// <returns>ResultVM com os dados das transações efetuadas com integradora selecionada.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaCobrancaPelaIntegradora(string id)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/{id}/integradora");
         }
 
+        /// <summary>
+        /// Lista todas as transações paginada.
+        /// </summary>
+        /// <param name="ambiente">Define qual ambiente deseja lista as transações.</param>
+        /// <param name="situacao">Define um quais tipo de transações deseja listar.</param>
+        /// <param name="limite">Define quando registro buscar por requisição.</param>
+        /// <param name="intervalo">Define quando registro ignorar para que então o limite seja aplicado.</param>
+        /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0)
         {
             var URL = $"/api/pagar/boleto?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}";
             return await ExecuteGetAsync(URL);
         }
 
+        /// <summary>
+        /// Lista as transações efetuadas em determidada integradora.
+        /// </summary>
+        /// <param name="ambiente">Ambiente que seja lista as transações.</param>
+        /// <param name="situacao">Define a situação das transações que deseja listar.</param>
+        /// <param name="banco">Define qual banco deseja pesquisar.</param>
+        /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTodasAsCobrancasPeloIntegrador(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoBoleto banco)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
         }
 
+        /// <summary>
+        /// Realiza um busca de boletos gerados previamente utilizando o ID da fatura.
+        /// </summary>
+        /// <param name="idfatura">ID da fatura desejada.</param>
+        /// <returns>ResultVM com os dados da fatura solicitada.</returns>
         public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTransacaoPeloNumeroDaFatura(string idfatura)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/fatura/{idfatura}");
-        }
-
-        public async Task<PaySDKResultVM<string>> ConcialiarBoletosSincrono()
-        {
-            try
-            {
-                var URL      = ambienteSDK.BuildUrl($"/api/conciliar/boleto/sinc");
-                var response = await GetAsync(URL);
-                var json     = await response.Content.ReadAsStringAsync();
-
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<string>>(json);
-
-                return GetResultVMFalhaConexaoAPI<string>();
-            }
-            catch
-            {
-                throw;
-            }
-        }
-
-        public async Task<PaySDKResultVM<PaySDKBoletoConciliacaoRespostaViewModel>> ConcialiarBoletosAssincrono()
-        {
-            try
-            {
-                var URL      = ambienteSDK.BuildUrl($"/api/conciliar/boleto/async");
-                var response = await GetAsync(URL);
-                var json     = await response.Content.ReadAsStringAsync();
-
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoConciliacaoRespostaViewModel>>(json);
-
-                return GetResultVMFalhaConexaoAPI<PaySDKBoletoConciliacaoRespostaViewModel>();
-            }
-            catch
-            {
-                throw;
-            }
         }
 
         private async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> ExecuteGetAsync(string path)

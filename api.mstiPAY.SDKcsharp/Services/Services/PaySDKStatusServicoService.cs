@@ -16,6 +16,10 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             this.ambienteSDK = ambienteSDK;
         }
 
+        /// <summary>
+        /// Busca as informações do consumidor na API.
+        /// </summary>
+        /// <returns>ResultVM com os dados do consumidor.</returns>
         public async Task<PaySDKResultVM<PaySDKClienteViewModel>> GetInformacoesCliente()
         {
             try
@@ -37,6 +41,10 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
+        /// <summary>
+        /// Permite verificar se a API está funcionando.
+        /// </summary>
+        /// <returns>ResultVm com informações da API.</returns>
         public async Task<PaySDKResultVM<string>> HealthCheck()
         {
             try
