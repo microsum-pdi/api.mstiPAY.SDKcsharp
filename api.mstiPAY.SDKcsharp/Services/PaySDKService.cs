@@ -38,49 +38,14 @@ namespace api.mstiPAY.SDKcsharp.Services
             return new PaySDKCartaoOnlineDebitoService(ambienteSDK);
         }
 
-        public IPaySDKCartaoPinpadBluetoothService PAYSDKCartaoPinpadBluetoothService()
-        {
-            return new PaySDKCartaoPinpadBluetoothService(ambienteSDK);
-        }
-
-        public IPaySDKCartaoPinpadUSBService PAYSDKCartaoPinpadUSBService()
-        {
-            return new PaySDKCartaoPinpadUSBService(ambienteSDK);
-        }
-
-        public IPaySDKCartaoPinpadWiFiService PAYSDKCartaoPinpadWiFiService()
-        {
-            return new PaySDKCartaoPinpadWiFiService(ambienteSDK);
-        }
-
         public IPaySDKConfiguracoesService PAYSDKConfiguracoesAmbienteService()
         {
             return new PaySDKConfiguracoesService(ambienteSDK);
         }
 
-        public IPaySDKExtratoBancarioService PAYSDKExtratoBancarioService()
-        {
-            return new PaySDKExtratoBancarioService(ambienteSDK);
-        }
-
-        public IPaySDKGatewayService PAYSDKGatewayService()
-        {
-            return new PaySDKGatewayService(ambienteSDK);
-        }
-
-        public IPaySDKPagamentoLinkService PAYSDKPagamentoLinkService()
-        {
-            return new PaySDKPagamentoLinkService(ambienteSDK);
-        }
-
         public IPaySDKStatusServicoService PAYSDKStatusServicoService()
         {
             return new PaySDKStatusServicoService(ambienteSDK);
-        }
-
-        public IPaySDKTransferenciaBancariaService PAYSDKTransferenciaBancariaService()
-        {
-            return new PaySDKTransferenciaBancariaService(ambienteSDK);
         }
     }
 }
