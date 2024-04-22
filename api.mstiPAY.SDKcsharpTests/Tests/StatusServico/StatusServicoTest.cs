@@ -15,12 +15,5 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.StatusServico
             var result = await service.PAYSDKStatusServicoService().HealthCheck();
             Assert.True(result.IsSuccessStatusCode());
         }
-
-        [Fact]
-        public async void TEST_InformacoesCliente()
-        {
-            var result = await service.PAYSDKStatusServicoService().GetInformacoesCliente();
-            Assert.True(result.IsSuccessStatusCode());
-        }
     }
 }

@@ -72,6 +72,17 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnline.Credito
             Assert.True(result.IsSuccessStatusCode());
         }
 
+        [Fact]
+        public async void TEST_CapturaValorTransacaoCredito()
+        {
+            var resultCriaTransacao = await service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(GeraPayload());
+            Assert.True(resultCriaTransacao.IsSuccessStatusCode());
+
+            const string NÃO_DISPONÍVEL = "308";
+            var result = await service.PAYSDKCartaoOnlineCreditoService().CapturarTransacao(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+            Assert.True(result.HttpStatusCode == EHttpStatusCode.BadRequest && result.Messages[0].Contains(NÃO_DISPONÍVEL));
+        }
+
         private PaySDKTransacaoCartaoOnlineRequisicaoViewModel GeraPayload()
         {
             return new()

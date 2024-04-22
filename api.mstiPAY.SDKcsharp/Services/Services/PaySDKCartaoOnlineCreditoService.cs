@@ -125,6 +125,30 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
         }
 
+        /// <summary>
+        /// Faz a captura do valor de uma transação.
+        /// </summary>
+        /// <param name="id">ID da transação.</param>
+        /// <returns>ResultVM com os dados da operação.</returns>
+        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id)
+        {
+            try
+            {
+                var URL      = ambienteSDK.BuildUrl($"/api/cartao/online/credito/capturar/{id}");
+                var response = await PutAsync(new PaySDKCartaoCreditoViewModel(), URL);
+                var json     = await response.Content.ReadAsStringAsync();
+
+                if(!string.IsNullOrEmpty(json))
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(json);
+
+                return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
         private async Task<PaySDKResultVM<T>> ExecutaGetAsync<T>(string path)
         {
             try

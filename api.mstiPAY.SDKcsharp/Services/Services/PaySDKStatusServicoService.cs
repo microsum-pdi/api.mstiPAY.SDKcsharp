@@ -15,32 +15,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         {
             this.ambienteSDK = ambienteSDK;
         }
-
-        /// <summary>
-        /// Busca as informações do consumidor na API.
-        /// </summary>
-        /// <returns>ResultVM com os dados do consumidor.</returns>
-        public async Task<PaySDKResultVM<PaySDKClienteViewModel>> GetInformacoesCliente()
-        {
-            try
-            {
-                var URL      = ambienteSDK.BuildUrl("/api/cliente");
-                var response = await GetAsync(URL);
-                var json     = await response.Content.ReadAsStringAsync();
-
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKClienteViewModel>>(json);
-
-                return new PaySDKResultVM<PaySDKClienteViewModel>()
-                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
-                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
-            }
-            catch
-            {
-                throw;
-            }
-        }
-
+        
         /// <summary>
         /// Permite verificar se a API está funcionando.
         /// </summary>

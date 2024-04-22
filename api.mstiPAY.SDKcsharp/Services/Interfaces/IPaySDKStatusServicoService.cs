@@ -9,11 +9,5 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         /// </summary>
         /// <returns>ResultVm com informações da API.</returns>
         Task<PaySDKResultVM<string>> HealthCheck();
-
-        /// <summary>
-        /// Busca as informações do consumidor na API.
-        /// </summary>
-        /// <returns>ResultVM com os dados do consumidor.</returns>
-        Task<PaySDKResultVM<PaySDKClienteViewModel>> GetInformacoesCliente();
     }
 }

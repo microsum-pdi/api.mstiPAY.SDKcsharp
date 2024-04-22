@@ -54,5 +54,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         /// <param name="entidade">Dados necessários para realizar a operação de tokenização.</param>
         /// <returns>ResultVM com o dados gerados.</returns>
         Task<PaySDKResultVM<PaySDKCartaoCreditoViewModel>> TokenizarCartao(PaySDKTokenizarCartaoCreditoViewModel entidade);
+
+        Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id);
     }
 }
