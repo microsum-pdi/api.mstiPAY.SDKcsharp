@@ -1,0 +1,20 @@
+using Newtonsoft.Json;
+
+namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
+{
+    public class PaySDKTransacaoCartaoOnlineRespostaViewModel : PaySDKCartaoOnlineBaseViewModel
+    {
+        /// <summary>
+        /// Número unico da transação gerado pela API, 
+        /// é por meio deste id que o cliente da API consultará o status da solicitação
+        /// </summary>
+        [JsonProperty(Order = 1)]
+        public string IdTransacao { get; set; }
+
+        /// <summary>
+        /// Informações do pagamento
+        /// </summary>
+        [JsonProperty(Order = 6)]
+        public PaySDKPagamentoCartaoOnlineRespostaViewModel Pagamento { get; set; }
+    }
+}

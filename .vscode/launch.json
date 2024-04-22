@@ -10,7 +10,7 @@
             "request": "launch",
             "preLaunchTask": "build",
             // If you have changed target frameworks, make sure to update the program path.
-            "program": "${workspaceFolder}/api.mstiPAY.SDKcsharp/bin/Debug/net6.0/api.mstiPAY.SDKcsharp.dll",
+            "program": "${workspaceFolder}/api.mstiPAY.SDKcsharp/bin/Debug/net6.0/api.mstiPAY.SDK.csharp.dll",
             "args": [],
             "cwd": "${workspaceFolder}/api.mstiPAY.SDKcsharp",
             "stopAtEntry": false,
