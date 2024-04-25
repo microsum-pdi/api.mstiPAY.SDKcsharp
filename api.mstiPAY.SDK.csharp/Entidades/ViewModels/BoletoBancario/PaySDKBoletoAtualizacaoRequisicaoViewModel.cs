@@ -1,5 +1,84 @@
+using NJsonSchema.Annotations;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
+    [JsonSchemaExtensionData("Exemple", 
+    @"{
+        ""IdTransacao"": ""61fa98432551a6a5cac06640"",
+        ""Ambiente"": ""Homologação"",
+        ""Banco"": ""BancoBrasil"",
+        ""DataEmissao"": ""2021-12-03"",
+        ""DataVencimento"": ""2022-01-03"",
+        ""ValorOriginal"": 12345,
+        ""ValorAbatimento"": 1234,
+        ""QuantidadeDiasProtesto"": 5,
+        ""QuantidadeDiasNegativacao"": 5,
+        ""IndicadorAceiteTituloVencido"": ""S"",
+        ""NumeroDiasLimiteRecebimento"": 0,
+        ""CodigoAceite"": ""A"",
+        ""IndicadorPermissaoRecebimentoParcial"": ""N"",
+        ""NumeroTituloBeneficiario"": ""11PL39321422847"",
+        ""CampoUtilizacaoBeneficiario"": ""TESTE"",
+        ""NumeroTituloCliente"": ""00031285572119120098"",
+        ""MensagemBloquetoOcorrencia"": ""Texto livre beneficiário para ser impresso no boleto"",
+        ""indicadorNovaDataVencimento"": ""N"",
+        ""IndicadorAtribuirDesconto"": ""S"",
+        ""IndicadorAlterarDesconto"": ""S"",
+        ""IndicadorAlterarDataDesconto"": ""S"",
+        ""IndicadorProtestar"": ""S"",
+        ""IndicadorSustacaoProtesto"": ""S"",
+        ""IndicadorCancelarProtesto"": ""S"",
+        ""IndicadorIncluirAbatimento"": ""S"",
+        ""IndicadorAlterarAbatimento"": ""S"",
+        ""IndicadorCobrarJuros"": ""S"",
+        ""IndicadorDispensarJuros"": ""S"",
+        ""IndicadorCobrarMulta"": ""S"",
+        ""IndicadorDispensarMulta"": ""S"",
+        ""IndicadorNegativar"": ""S"",
+        ""IndicadorAlterarSeuNumero"": ""S"",
+        ""IndicadorAlterarEnderecoPagador"": ""S"",
+        ""IndicadorAlterarPrazoBoletoVencido"": ""S"",
+        ""Desconto"": {
+            ""Tipo"": 2,
+            ""DataExpiracao"": ""2021-12-25"",
+            ""Porcentagem"": 700
+        },
+        ""SegundoDesconto"": {
+            ""DataExpiracao"": ""2021-12-20"",
+            ""Porcentagem"": ""600""
+        },
+        ""TerceiroDesconto"": {
+            ""DataExpiracao"": ""2021-12-30"",
+            ""Porcentagem"": ""500""
+        },
+        ""JurosMora"": {
+            ""Tipo"": 2,
+            ""Porcentagem"": ""500""
+        },
+        ""Multa"": {
+            ""Tipo"": 2,
+            ""Data"": ""2022-01-05"",
+            ""Porcentagem"": ""500""
+        },
+        ""Pagador"": {
+            ""TipoInscricao"": 1,
+            ""NumeroInscricao"": ""96050176876"",
+            ""Nome"": ""VALERIO DE AGUIAR ZORZATO"",
+            ""Endereco"": ""Avenida Dias Gomes 1970"",
+            ""Cep"": ""77458000"",
+            ""Cidade"": ""Sucupira"",
+            ""Bairro"": ""Centro"",
+            ""Uf"": ""TO"",
+            ""Telefone"": ""63987654321""
+        },
+        ""BeneficiarioFinal"": {
+            ""TipoInscricao"": 2,
+            ""NumeroInscricao"": ""98959112000179"",
+            ""Nome"": ""Dirceu Borboleta""
+        },
+        ""IndicadorPix"": ""S""
+        }
+    ")]
     public class PaySDKBoletoAtualizacaoRequisicaoViewModel : PaySDKBoletoRequisicaoViewModel
     {
         /// <summary> 

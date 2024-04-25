@@ -1,7 +1,43 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
+    [JsonSchemaExtensionData("example", 
+    @"{
+        ""Ambiente"": 1,
+        ""Pagador"": {
+            ""Nome"": ""Osvaldo Luís Alexandre Fogaça"",
+            ""CPFCNPJ"": ""353.728.317-23"",
+            ""Telefone"": ""(83) 99904-0373"",
+            ""Email"": ""osvaldo_luis_fogaca@pozzer.net"",
+            ""Endereco"": {
+                ""Logradouro"": ""Rua Garibaldi Teixeira de Carvalho"",
+                ""Numero"": ""580"",
+                ""Complemento"": ""Sem Complemento"",
+                ""Bairro"": ""Jardim Oceania"",
+                ""CidadeCodigo"": ""2507507"",
+                ""CidadeDescricao"": ""João Pessoa"",
+                ""UFDescricao"": ""PB"",
+                ""CEP"": ""58037-615""
+            }
+        },
+        ""Fatura"": {
+            ""IdFatura"": ""123456789"",
+            ""Descricao"": ""Exemplo"",
+            ""Vencimento"": ""2026-03-23"",
+            ""Valor"": 10000
+        },
+        ""Opcoes"": {
+            ""Tipos"": [
+                2,
+                0
+            ],
+            ""Parcelas"": 3,
+            ""Multa"": 100,
+            ""Juro"": 033
+        }
+    }")]
     public class PaySDKDadosPagamentoViewModel
     {   
         public EPaySDKTipoAmbiente Ambiente { get; set; }

@@ -149,6 +149,10 @@
               "target": "Package",
               "version": "[2.2.2, )"
             },
+            "NJsonSchema": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            },
             "NetBarcode": {
               "target": "Package",
               "version": "[1.7.0, )"

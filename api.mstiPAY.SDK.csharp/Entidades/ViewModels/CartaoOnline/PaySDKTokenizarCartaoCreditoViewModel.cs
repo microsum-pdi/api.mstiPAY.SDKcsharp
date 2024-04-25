@@ -1,8 +1,24 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using Newtonsoft.Json;
+using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [JsonSchemaExtensionData("exemple", 
+    @"
+        {
+            ""Ambiente"": ""Homologação"",
+            ""Integradora"": ""Cielo_API_eCommerce"",
+            ""Cartao"": {
+                ""Numero"": ""4485850725357440"",
+                ""NomeTitular"": ""Teste Holder"",
+                ""Validade"": ""10/2023"",
+                ""CodigoSeguranca"": ""536"",
+                ""SalvarCartao"": false,
+                ""Bandeira"": ""Visa""
+            }
+        }
+    ")]
     public class PaySDKTokenizarCartaoCreditoViewModel
     {
         [JsonProperty(Order = 1)]
