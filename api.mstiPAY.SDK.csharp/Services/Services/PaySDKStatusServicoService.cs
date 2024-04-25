@@ -31,9 +31,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<string>>(json);
 
-                return new PaySDKResultVM<string>()
-                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
-                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
+                return GetResultVMFalhaConexaoAPI<string>();
             }
             catch
             {
