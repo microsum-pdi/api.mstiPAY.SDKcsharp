@@ -151,7 +151,7 @@
             },
             "NJsonSchema": {
               "target": "Package",
-              "version": "[11.0.0, )"
+              "version": "[9.13.41, )"
             },
             "NetBarcode": {
               "target": "Package",

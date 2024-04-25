@@ -197,7 +197,7 @@
           "lib/netstandard1.0/_._": {}
         }
       },
-      "Namotion.Reflection/3.1.1": {
+      "Namotion.Reflection/2.1.2": {
         "type": "package",
         "dependencies": {
           "Microsoft.CSharp": "4.3.0"
@@ -244,31 +244,21 @@
           }
         }
       },
-      "NJsonSchema/11.0.0": {
+      "NJsonSchema/10.9.0": {
         "type": "package",
         "dependencies": {
-          "NJsonSchema.Annotations": "11.0.0",
-          "Namotion.Reflection": "3.1.1",
-          "Newtonsoft.Json": "13.0.3"
+          "Namotion.Reflection": "2.1.2",
+          "Newtonsoft.Json": "9.0.1"
         },
         "compile": {
-          "lib/net6.0/NJsonSchema.dll": {
+          "lib/netstandard2.0/NJsonSchema.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net6.0/NJsonSchema.dll": {
+          "lib/netstandard2.0/NJsonSchema.dll": {
             "related": ".xml"
           }
-        }
-      },
-      "NJsonSchema.Annotations/11.0.0": {
-        "type": "package",
-        "compile": {
-          "lib/netstandard2.0/NJsonSchema.Annotations.dll": {}
-        },
-        "runtime": {
-          "lib/netstandard2.0/NJsonSchema.Annotations.dll": {}
         }
       },
       "SixLabors.Fonts/1.0.0-beta17": {
@@ -968,18 +958,22 @@
         "runtime.json"
       ]
     },
-    "Namotion.Reflection/3.1.1": {
-      "sha512": "Qn0wM7u9TpSpja2x8UVexr2bLHb1DGMNhD2TCz3woklxaY1oH+Sitrw9fg/4YbNoNtczeH2jf+yPdXMQlgvFlQ==",
+    "Namotion.Reflection/2.1.2": {
+      "sha512": "7tSHAzX8GWKy0qrW6OgQWD7kAZiqzhq+m1503qczuwuK6ZYhOGCQUxw+F3F4KkRM70aB6RMslsRVSCFeouIehw==",
       "type": "package",
-      "path": "namotion.reflection/3.1.1",
+      "path": "namotion.reflection/2.1.2",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "lib/net462/Namotion.Reflection.dll",
-        "lib/net462/Namotion.Reflection.xml",
+        "lib/net40/Namotion.Reflection.dll",
+        "lib/net40/Namotion.Reflection.xml",
+        "lib/net45/Namotion.Reflection.dll",
+        "lib/net45/Namotion.Reflection.xml",
+        "lib/netstandard1.0/Namotion.Reflection.dll",
+        "lib/netstandard1.0/Namotion.Reflection.xml",
         "lib/netstandard2.0/Namotion.Reflection.dll",
         "lib/netstandard2.0/Namotion.Reflection.xml",
-        "namotion.reflection.3.1.1.nupkg.sha512",
+        "namotion.reflection.2.1.2.nupkg.sha512",
         "namotion.reflection.nuspec"
       ]
     },
@@ -1026,36 +1020,24 @@
         "packageIcon.png"
       ]
     },
-    "NJsonSchema/11.0.0": {
-      "sha512": "yJviNfW8U8+ACJO0VyiNuNIDGoRDZO5awNfjL1+6iO7TVI5pfjun+ZBVsv1hLga/IVlhnUPpMj8VuhQAYfXD/A==",
+    "NJsonSchema/10.9.0": {
+      "sha512": "IBPo6Srxn2MEcIFM3HdM4QImrJbsIeujENQyzHL2Pv6wLsKSYAyAEilecRqaLOhoy3snEiPLx7hhv7opbhOxKQ==",
       "type": "package",
-      "path": "njsonschema/11.0.0",
+      "path": "njsonschema/10.9.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "NuGetIcon.png",
-        "lib/net462/NJsonSchema.dll",
-        "lib/net462/NJsonSchema.xml",
-        "lib/net6.0/NJsonSchema.dll",
-        "lib/net6.0/NJsonSchema.xml",
+        "lib/net40/NJsonSchema.dll",
+        "lib/net40/NJsonSchema.xml",
+        "lib/net45/NJsonSchema.dll",
+        "lib/net45/NJsonSchema.xml",
+        "lib/netstandard1.0/NJsonSchema.dll",
+        "lib/netstandard1.0/NJsonSchema.xml",
         "lib/netstandard2.0/NJsonSchema.dll",
         "lib/netstandard2.0/NJsonSchema.xml",
-        "njsonschema.11.0.0.nupkg.sha512",
+        "njsonschema.10.9.0.nupkg.sha512",
         "njsonschema.nuspec"
-      ]
-    },
-    "NJsonSchema.Annotations/11.0.0": {
-      "sha512": "kbUrZfspa+Y5Kz0OaRbLQxLtVydWFvkY1CpwfKmravZXG2icphuYHR58EwBZuCQWJb/BL81PGP4FjpDNBFnn6Q==",
-      "type": "package",
-      "path": "njsonschema.annotations/11.0.0",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "NuGetIcon.png",
-        "lib/net462/NJsonSchema.Annotations.dll",
-        "lib/netstandard2.0/NJsonSchema.Annotations.dll",
-        "njsonschema.annotations.11.0.0.nupkg.sha512",
-        "njsonschema.annotations.nuspec"
       ]
     },
     "SixLabors.Fonts/1.0.0-beta17": {
@@ -2884,7 +2866,7 @@
   "projectFileDependencyGroups": {
     "net6.0": [
       "Microsoft.AspNetCore.Http >= 2.2.2",
-      "NJsonSchema >= 11.0.0",
+      "NJsonSchema >= 10.9.0",
       "NetBarcode >= 1.7.0",
       "Newtonsoft.Json >= 13.0.3"
     ]
@@ -2897,11 +2879,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDK.csharp\\api.mstiPAY.SDKcsharp.csproj",
+      "projectUniqueName": "C:\\Users\\esteniogga\\Source\\Repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDK.csharp\\api.mstiPAY.SDKcsharp.csproj",
       "projectName": "api.mstiPAY.SDKcsharp",
-      "projectPath": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDK.csharp\\api.mstiPAY.SDKcsharp.csproj",
+      "projectPath": "C:\\Users\\esteniogga\\Source\\Repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDK.csharp\\api.mstiPAY.SDKcsharp.csproj",
       "packagesPath": "C:\\Users\\esteniogga\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\esteniogga\\source\\repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDK.csharp\\obj\\",
+      "outputPath": "C:\\Users\\esteniogga\\Source\\Repos\\api.mstiPAY.SDKcsharp\\api.mstiPAY.SDK.csharp\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
@@ -2944,7 +2926,7 @@
           },
           "NJsonSchema": {
             "target": "Package",
-            "version": "[11.0.0, )"
+            "version": "[10.9.0, )"
           },
           "NetBarcode": {
             "target": "Package",
