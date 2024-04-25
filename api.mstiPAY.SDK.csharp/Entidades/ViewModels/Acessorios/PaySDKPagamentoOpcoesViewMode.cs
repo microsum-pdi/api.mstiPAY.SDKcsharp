@@ -26,7 +26,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// <para>- ValorMulta      = (Taxa * ValorOriginal)</para> 
         /// <para>- TotalAtualizado = (ValorOriginal + ValorMulta + ValorJuro)</para> 
         /// </summary>
-        public int Multa { get; set; }
+        public string Multa { get; set; }
 
         /// <summary> 
         /// Taxa percentual de juro diário
@@ -40,6 +40,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// <para>- ValorJuro       = (Taxa * ValorOriginal) * DiasVencido</para> 
         /// <para>- TotalAtualizado = (ValorOriginal + ValorMulta + ValorJuro)</para> 
         /// </summary>
-        public int Juro { get; set; }
+        public string Juro { get; set; }
     }
 }

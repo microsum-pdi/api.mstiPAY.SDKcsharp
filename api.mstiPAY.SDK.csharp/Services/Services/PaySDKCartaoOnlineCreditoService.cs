@@ -18,7 +18,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <param name="limite">Define limite de quantos registro retornar por requisição.</param>
         /// <param name="intervalo">Define quantos registro ignorar para que então o limite seja aplicado.</param>
         /// <returns>ResultVM com a lista de transações.</returns>
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTodasTransacoes(int limite = 100, int intervalo = 0)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTodasTransacoes(int limite = 100, int intervalo = 0)
         {
             return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito?limit={limite}&skip={intervalo}");
         }
@@ -28,7 +28,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da fatura.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPeloNumeroFatura(string idfatura)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPeloNumeroFatura(string idfatura)
         {
             return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito/fatura/{idfatura}");
         }
@@ -38,7 +38,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPorID(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPorID(string id)
         {
             return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito/{id}");
         }
@@ -48,7 +48,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">Identificação da integradora.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacoesPeloIntegrador(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacoesPeloIntegrador(string id)
         {
             return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito/integradora/{id}");
         }
@@ -58,7 +58,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVM com o resultado da operação de cancelamento.</returns>
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string id)
         {
             try
             {
@@ -82,7 +82,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="entidade">Dados necessários para gerar transação.</param>
         /// <returns>ResultVM com os dados da transação gerada.</returns>
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CriarTransacaoCredito(PaySDKTransacaoCartaoOnlineRequisicaoViewModel entidade)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CriarTransacaoCredito(PaySDKTransacaoCartaoOnlineRequisicaoViewModel entidade)
         {
             try
             {
@@ -106,7 +106,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="entidade">Dados necessários para realizar a operação de tokenização.</param>
         /// <returns>ResultVM com o dados gerados.</returns>
-        public async Task<PaySDKResultVM<PaySDKCartaoCreditoViewModel>> TokenizarCartao(PaySDKTokenizarCartaoCreditoViewModel entidade)
+        public async Task<IPaySDKResultVM<PaySDKCartaoCreditoViewModel>> TokenizarCartao(PaySDKTokenizarCartaoCreditoViewModel entidade)
         {
             try
             {
@@ -130,7 +130,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVM com os dados da operação.</returns>
-        public async Task<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id)
         {
             try
             {
@@ -149,7 +149,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
         }
 
-        private async Task<PaySDKResultVM<T>> ExecutaGetAsync<T>(string path)
+        private async Task<IPaySDKResultVM<T>> ExecutaGetAsync<T>(string path)
         {
             try
             {

@@ -46,7 +46,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
 
             // # Só gerar dados de fatura quando o pagamento é efetuado ou gerado via checkout.
             // # Então neste caso, deve voltar NotFound.
-            Assert.True(result.HttpStatusCode == EHttpStatusCode.NotFound);
+            Assert.True(result.HttpStatusCode == EPaySDKHttpStatusCode.NotFound);
         }
         
         private List<PaySDKDadosPagamentoViewModel> GeneratePayloadRequest()

@@ -21,7 +21,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="dados">Lista de dados para gerar os links de pagamento.</param>
         /// <returns>ResulVM com a lista de links gerados.</returns>
-        public async Task<PaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarLinkDePagamento(List<PaySDKDadosPagamentoViewModel> dados)
+        public async Task<IPaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarLinkDePagamento(List<PaySDKDadosPagamentoViewModel> dados)
         {
             try
             {
@@ -45,7 +45,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="chaveDePagamento">Chave que deseja decodificar.</param>
         /// <returns>ResultVM com os dados contidos na chave de pagamento.</returns>
-        public async Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> DecodificaChaveDePagamento(string chaveDePagamento)
+        public async Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> DecodificaChaveDePagamento(string chaveDePagamento)
         {
             try
             {
@@ -75,7 +75,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="idfatura">ID da fatura que deseja buscar</param>
         /// <returns>ResultVM com os dados de pagamento.</returns>
-        public async Task<PaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorIDFatura(string idfatura)
+        public async Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorIDFatura(string idfatura)
         {
             try
             {

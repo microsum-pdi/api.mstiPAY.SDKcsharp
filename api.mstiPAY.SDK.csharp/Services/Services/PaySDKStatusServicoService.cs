@@ -1,6 +1,4 @@
-using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
-using api.mstiPAY.SDK.csharp.Resources;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
 using Newtonsoft.Json;
@@ -20,7 +18,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// Permite verificar se a API está funcionando.
         /// </summary>
         /// <returns>ResultVm com informações da API.</returns>
-        public async Task<PaySDKResultVM<string>> HealthCheck()
+        public async Task<IPaySDKResultVM<string>> HealthCheck()
         {
             try
             {

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
     public class PaySDKFaturaViewModel
@@ -24,5 +26,40 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// <para>Ex.: "19900" => "R$ 199,00"</para> 
         /// </summary> 
         public int Valor { get; set; }
+
+        /// <summary>
+        /// Valor original acrescido de multa e juros (ValorOriginal + ValorMulta + ValorJuro)
+        /// </summary>
+        public int ValorAtualizado { get; set; }
+
+        internal void AplicaMultaJuros(PaySDKPagamentoOpcoesViewMode opcoes)
+        {
+            if (int.Parse(opcoes.Juro) == 0 && int.Parse(opcoes.Multa) == 0) return;
+
+            // Cálculo dos dias vencidos
+            DateTime dataAtual = DateTime.Now;
+            DateTime dataVencimento = DateTime.ParseExact(Vencimento, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+            int diasVencidos = (dataAtual - dataVencimento).Days;
+
+            if (diasVencidos <= 0)
+            {
+                ValorAtualizado = Valor;
+                return;
+            }
+
+            // Converte o valor para decimal considerando os dois últimos dígitos como centavos
+            decimal valorOriginal = Valor / 100m;
+
+            // Converte os valores de multa e juro para decimais (por exemplo, 200 para 2.00%)
+            decimal taxaMulta = int.Parse(opcoes.Multa) / 100m;
+            decimal taxaJuro  = int.Parse(opcoes.Juro) / 100m;
+
+            // Calcula o valor da multa e do juro
+            decimal valorMulta = valorOriginal * (taxaMulta / 100);
+            decimal valorJuro  = (valorOriginal * (taxaJuro / 100)) * diasVencidos;
+
+            // Atualiza o valor atualizado com o valor original, multa e juro
+            ValorAtualizado = (int)((valorOriginal + valorMulta + valorJuro) * 100);
+        }
     }
 }

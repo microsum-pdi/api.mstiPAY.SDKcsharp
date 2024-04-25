@@ -7,14 +7,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
     /// <summary>
     /// Classe base para os retornos 
     /// </summary>
-    public class PaySDKResultVM<T>
+    public class PaySDKResultVM<T> : IPaySDKResultVM<T>
     {
         #region Propriedades
         /// <summary>
         /// Código HTTP da resposta para a requisição
         /// </summary>
         [JsonProperty(Order = 0)]
-        public EHttpStatusCode HttpStatusCode { get; private set; }
+        public EPaySDKHttpStatusCode HttpStatusCode { get; private set; }
 
         /// <summary> 
         /// Lista de mensagens de erros, alertas ou informações
@@ -50,7 +50,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKResultVM()
         {
-            HttpStatusCode = EHttpStatusCode.OK;
+            HttpStatusCode = EPaySDKHttpStatusCode.OK;
             Data = new PaySDKMstiList<T>();
             Messages = new List<string>();
         }
@@ -73,13 +73,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public bool IsSuccessStatusCode()
         {
-            return HttpStatusCode == EHttpStatusCode.OK;
+            return HttpStatusCode == EPaySDKHttpStatusCode.OK;
         }
 
         #endregion
 
         #region BUILDERS
-        public PaySDKResultVM<T> WithStatusCode(EHttpStatusCode statusCode)
+        public PaySDKResultVM<T> WithStatusCode(EPaySDKHttpStatusCode statusCode)
         {
             HttpStatusCode = statusCode;
             return this;

@@ -8,6 +8,6 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// Permite verificar se a API está funcionando.
         /// </summary>
         /// <returns>ResultVm com informações da API.</returns>
-        Task<PaySDKResultVM<string>> HealthCheck();
+        Task<IPaySDKResultVM<string>> HealthCheck();
     }
 }

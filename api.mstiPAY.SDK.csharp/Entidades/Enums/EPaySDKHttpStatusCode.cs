@@ -13,7 +13,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <para>405 - O servidor não entendeu a requisição pois está com uma sintaxe inválida</para> 
     /// <para>500 - Erro interno no servidor</para> 
     /// </summary> 
-    public enum EHttpStatusCode
+    public enum EPaySDKHttpStatusCode
     {
         /// <summary>
         /// Quando a requisição for processada com sucesso
@@ -43,7 +43,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
         /// É necessário autenticação para acessar o recurso
         /// </summary>
         [EnumMember(Value = "401")]
-        Unauthorized = 401,
+        NotAuthorized = 401,
 
         /// <summary>
         /// Sem permissão para acessar o recurso

@@ -22,7 +22,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="data">Novos dados para atualizar dados de ambiente.</param>
         /// <returns>ResultVm com os dados atualizados.</returns>
-        public async Task<EHttpStatusCode> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
+        public async Task<EPaySDKHttpStatusCode> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
         {
             try
             {
@@ -33,7 +33,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json).HttpStatusCode;
 
-                return EHttpStatusCode.ServiceUnavailable;
+                return EPaySDKHttpStatusCode.ServiceUnavailable;
             }   
             catch
             {
@@ -45,7 +45,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// Busca os dados de ambiente do consumidor. 
         /// </summary>
         /// <returns>ResultVM com os dados de configurações.</returns>
-        public async Task<PaySDKResultVM<PaySDKConfiguracoesViewModel>> GetConfiguracoes()
+        public async Task<IPaySDKResultVM<PaySDKConfiguracoesViewModel>> GetConfiguracoes()
         {
             try
             {
@@ -57,7 +57,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                     return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json);
 
                 return new PaySDKResultVM<PaySDKConfiguracoesViewModel>()
-                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
+                    .WithStatusCode(EPaySDKHttpStatusCode.ServiceUnavailable)
                     .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }
             catch

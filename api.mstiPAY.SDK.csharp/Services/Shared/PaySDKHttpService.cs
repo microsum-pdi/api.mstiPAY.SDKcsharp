@@ -74,7 +74,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Shared
         protected PaySDKResultVM<T> GetResultVMFalhaConexaoAPI<T>()
         {
             return new PaySDKResultVM<T>()
-                    .WithStatusCode(EHttpStatusCode.ServiceUnavailable)
+                    .WithStatusCode(EPaySDKHttpStatusCode.ServiceUnavailable)
                     .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
         }
     }

@@ -18,7 +18,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="entidade">Novos dados para atualizar o boleto de cobrança.</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> AtualizarCobranca(PaySDKBoletoAtualizacaoRequisicaoViewModel entidade)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> AtualizarCobranca(PaySDKBoletoAtualizacaoRequisicaoViewModel entidade)
         {
             try
             {
@@ -42,7 +42,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da transação</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string id)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string id)
         {
             try
             {
@@ -66,7 +66,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="entidade">Dados necessários para gerar o boleto de cobrança.</param>
         /// <returns>ResultVM com o dados gerado da operação.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoRequisicaoViewModel entidade)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoRequisicaoViewModel entidade)
         {
             try
             {
@@ -90,7 +90,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVM com o HTML da transação.</returns>
-        public async Task<PaySDKResultVM<object>> GerarBoletoEmHtml(string id)
+        public async Task<IPaySDKResultVM<object>> GerarBoletoEmHtml(string id)
         {
             try
             {
@@ -114,7 +114,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVM com o PDF da transação.</returns>
-        public async Task<PaySDKResultVM<object>> GerarBoletoEmPdf(string id)
+        public async Task<IPaySDKResultVM<object>> GerarBoletoEmPdf(string id)
         {
             try
             {
@@ -138,7 +138,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaCobrancaPorID(string id)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaCobrancaPorID(string id)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/{id}");
         }
@@ -148,7 +148,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="id">Identificador da integradora.</param>
         /// <returns>ResultVM com os dados das transações efetuadas com integradora selecionada.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaCobrancaPelaIntegradora(string id)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaCobrancaPelaIntegradora(string id)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/{id}/integradora");
         }
@@ -161,7 +161,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <param name="limite">Define quando registro buscar por requisição.</param>
         /// <param name="intervalo">Define quando registro ignorar para que então o limite seja aplicado.</param>
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0)
         {
             var URL = $"/api/pagar/boleto?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}";
             return await ExecuteGetAsync(URL);
@@ -174,7 +174,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <param name="situacao">Define a situação das transações que deseja listar.</param>
         /// <param name="banco">Define qual banco deseja pesquisar.</param>
         /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTodasAsCobrancasPeloIntegrador(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoBoleto banco)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTodasAsCobrancasPeloIntegrador(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoBoleto banco)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
         }
@@ -184,12 +184,12 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         /// <param name="idfatura">ID da fatura desejada.</param>
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
-        public async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTransacaoPeloNumeroDaFatura(string idfatura)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BuscaTransacaoPeloNumeroDaFatura(string idfatura)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/fatura/{idfatura}");
         }
 
-        private async Task<PaySDKResultVM<PaySDKBoletoRespostaViewModel>> ExecuteGetAsync(string path)
+        private async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ExecuteGetAsync(string path)
         {
             try
             {

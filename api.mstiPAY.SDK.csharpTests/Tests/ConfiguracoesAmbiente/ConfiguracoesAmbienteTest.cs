@@ -24,7 +24,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.ConfiguracoesAmbiente
             Assert.True(resultConfig.IsSuccessStatusCode());
 
             var result = await service.PAYSDKConfiguracoesAmbienteService().AtualizaConfiguracoes(resultConfig?.GetFirstData());
-            Assert.True(result == EHttpStatusCode.OK);
+            Assert.True(result == EPaySDKHttpStatusCode.OK);
         }
     }
 }
