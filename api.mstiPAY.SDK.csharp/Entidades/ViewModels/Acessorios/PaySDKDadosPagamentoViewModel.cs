@@ -1,4 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
@@ -38,7 +39,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             ""Juro"": 033
         }
     }")]
-    public class PaySDKDadosPagamentoViewModel
+    public class PaySDKDadosPagamentoViewModel : PaySDKNotificavel
     {   
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
