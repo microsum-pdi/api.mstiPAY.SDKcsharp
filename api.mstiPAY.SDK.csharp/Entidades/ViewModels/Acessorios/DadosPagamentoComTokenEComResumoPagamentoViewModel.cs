@@ -10,7 +10,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
             EPaySDKTipoAmbiente ambiente,
             PaySDKDadosPagadorViewModel pagador,
             PaySDKFaturaViewModel fatura,
-            PaySDKPagamentoOpcoesViewMode opcoes,
+            PaySDKPagamentoOpcoesViewModel opcoes,
             string tokenClienteAmiPayCriptografadoAes,
             PaySDKBoletoRespostaViewModel boleto = null,
             PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoCreditoOnline = null,

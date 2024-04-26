@@ -83,7 +83,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
                 Valor      = 10000
             };
 
-            PaySDKPagamentoOpcoesViewMode opcoes = new()
+            PaySDKPagamentoOpcoesViewModel opcoes = new()
             {
                 Parcelas = 10,
                 Tipos    = new List<EPaySDKTipoIntegrador>(){EPaySDKTipoIntegrador.BancoBrasil}

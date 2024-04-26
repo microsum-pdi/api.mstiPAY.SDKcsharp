@@ -69,7 +69,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         
         public PaySDKFaturaViewModel Fatura { get; set; }
         
-        public PaySDKPagamentoOpcoesViewMode Opcoes { get; set; }
+        public PaySDKPagamentoOpcoesViewModel Opcoes { get; set; }
 
         public PaySDKDadosPagamentoViewModel() { }
 
@@ -77,7 +77,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                                              string urlWebHook,
                                              PaySDKDadosPagadorViewModel pagador,
                                              PaySDKFaturaViewModel fatura,
-                                             PaySDKPagamentoOpcoesViewMode opcoes)
+                                             PaySDKPagamentoOpcoesViewModel opcoes)
         {
             Ambiente   = ambiente;
             UrlWebHook = urlWebHook;

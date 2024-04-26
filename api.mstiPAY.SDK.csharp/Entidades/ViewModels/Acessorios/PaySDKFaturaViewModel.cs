@@ -32,9 +32,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// </summary>
         public int ValorAtualizado { get; set; }
 
-        internal void AplicaMultaJuros(PaySDKPagamentoOpcoesViewMode opcoes)
+        internal void AplicaMultaJuros(PaySDKPagamentoOpcoesViewModel opcoes)
         {
-            if (int.Parse(opcoes.Juro) == 0 && int.Parse(opcoes.Multa) == 0) return;
+            if (IsInvalidJurosMulta(opcoes)) return;
 
             // Cálculo dos dias vencidos
             DateTime dataAtual = DateTime.Now;
@@ -60,6 +60,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
             // Atualiza o valor atualizado com o valor original, multa e juro
             ValorAtualizado = (int)((valorOriginal + valorMulta + valorJuro) * 100);
+        }
+
+        internal bool IsInvalidJurosMulta(PaySDKPagamentoOpcoesViewModel opcoes)
+        {
+            return opcoes == null || opcoes.Juro == null || opcoes.Multa == null || 
+                   int.Parse(opcoes.Juro) == 0 && int.Parse(opcoes.Multa) == 0; 
         }
     }
 }
