@@ -1,6 +1,8 @@
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
-    public class PaySDKPagamentoCartaoOnlineBaseViewModel
+    public class PaySDKPagamentoCartaoOnlineBaseViewModel : PaySDKNotificavel
     {
         /// <summary>
         /// Valor do Pedido (dois últimos caracteres representam os centavos)

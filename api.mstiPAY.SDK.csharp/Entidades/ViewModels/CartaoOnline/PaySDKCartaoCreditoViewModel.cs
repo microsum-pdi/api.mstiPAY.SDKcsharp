@@ -1,6 +1,8 @@
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
-    public class PaySDKCartaoCreditoViewModel
+    public class PaySDKCartaoCreditoViewModel : PaySDKNotificavel
     {
         /// <summary>
         /// Número do Cartão do Comprador

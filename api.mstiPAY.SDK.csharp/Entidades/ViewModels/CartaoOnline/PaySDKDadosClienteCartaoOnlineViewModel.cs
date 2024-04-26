@@ -1,6 +1,8 @@
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
-    public class PaySDKDadosClienteCartaoOnlineViewModel
+    public class PaySDKDadosClienteCartaoOnlineViewModel : PaySDKNotificavel
     {
         /// <summary>
         /// Nome do Comprador

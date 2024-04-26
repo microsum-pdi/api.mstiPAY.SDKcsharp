@@ -1,9 +1,10 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
-    public abstract class PaySDKCartaoOnlineBaseViewModel
+    public abstract class PaySDKCartaoOnlineBaseViewModel : PaySDKNotificavel
     {
         [JsonProperty(Order = 2)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }

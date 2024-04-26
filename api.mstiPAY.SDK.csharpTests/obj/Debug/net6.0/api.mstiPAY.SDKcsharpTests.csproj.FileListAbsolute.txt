@@ -215,3 +215,5 @@ c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharpTes
 c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharpTests\obj\Debug\net6.0\api.mstiPAY.SDKcsharpTests.genruntimeconfig.cache
 c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharpTests\obj\Debug\net6.0\ref\api.mstiPAY.SDKcsharpTests.dll
 c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharpTests\bin\Debug\net6.0\NJsonSchema.dll
+c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharpTests\bin\Debug\net6.0\Flunt.dll
+c:\Users\esteniogga\source\repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharpTests\bin\Debug\net6.0\Namotion.Reflection.dll

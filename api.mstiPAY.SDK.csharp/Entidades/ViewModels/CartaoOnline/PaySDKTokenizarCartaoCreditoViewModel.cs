@@ -1,4 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDK.csharp.Resources;
 using Newtonsoft.Json;
 using NJsonSchema.Annotations;
 
@@ -19,7 +21,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             }
         }
     ")]
-    public class PaySDKTokenizarCartaoCreditoViewModel
+    public class PaySDKTokenizarCartaoCreditoViewModel : PaySDKNotificavel
     {
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente? Ambiente { get; set; }
@@ -42,6 +44,32 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             Ambiente    = ambiente;
             Integradora = integradora;
             Cartao      = cartao;
+            
+            //Adiciona o cartão na lista de itens validaveis
+            if (Cartao != null)
+            {
+                AddNotifications(Cartao);
+            }            
+
+            ExecutaValidacoes();
+        }
+
+        private void ExecutaValidacoes()
+        {
+            if (Ambiente == null)
+            {
+                AddNotification("Ambiente.", PaySDKDicionario.TransacaoCartaoTokenizacaoAmbienteInvalido);
+            }
+
+            if (Integradora == null)
+            {
+                AddNotification("Integradora.", PaySDKDicionario.TransacaoCartaoTokenizacaoIntegradoraInvalida);
+            }
+
+            if (Cartao == null)
+            {
+                AddNotification("Cartao.", PaySDKDicionario.TransacaoCartaoTokenizacaoCartaoInvalido);
+            }
         }
     }
 }

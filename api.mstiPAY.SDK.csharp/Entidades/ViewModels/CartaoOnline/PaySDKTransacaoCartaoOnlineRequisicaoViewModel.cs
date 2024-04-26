@@ -1,4 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDK.csharp.Resources;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
@@ -81,6 +82,28 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             NumeroPedidoVenda = numeroPedidoVenda;
             Cliente           = cliente;
             Pagamento         = pagamento;
+
+            //Adiciona o cliente na lista de itens validaveis
+            if (cliente != null)
+            {
+                AddNotifications(cliente);
+            }
+
+            //Adiciona o pagamento na lista de itens validaveis
+            if (cliente != null)
+            {
+                AddNotifications(pagamento);
+            }
+
+            ExecutaValidacoes();
+        }
+
+        private void ExecutaValidacoes()
+        {
+            if (Integradora == null) AddNotification("VendaCartaoOnlineVM.Cliente", PaySDKDicionario.VendaCartaoOnlineVM_Integradora);
+            if (Cliente == null) AddNotification("VendaCartaoOnlineVM.Cliente", PaySDKDicionario.VendaCartaoOnlineVM_Pagamento);
+            if (Pagamento == null) AddNotification("VendaCartaoOnlineVM.Pagamento", PaySDKDicionario.VendaCartaoOnlineVM_Cartao);
+            if (Pagamento.Cartao == null) AddNotification("VendaCartaoOnlineVM.Cartao", PaySDKDicionario.VendaCartaoOnlineVM_Cliente);
         }
 
     }
