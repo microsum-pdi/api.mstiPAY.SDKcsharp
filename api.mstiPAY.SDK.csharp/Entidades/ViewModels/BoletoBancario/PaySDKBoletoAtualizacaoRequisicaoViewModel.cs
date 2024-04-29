@@ -2,7 +2,7 @@ using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
-    [JsonSchemaExtensionData("Exemple", 
+    [JsonSchemaExtensionData("example", 
     @"{
         ""IdTransacao"": ""61fa98432551a6a5cac06640"",
         ""Ambiente"": ""Homologação"",

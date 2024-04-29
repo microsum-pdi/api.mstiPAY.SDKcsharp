@@ -22,3 +22,4 @@ C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharp\ob
 C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharp\obj\Debug\net6.0\refint\api.mstiPAY.SDKcsharp.dll
 C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharp\obj\Debug\net6.0\api.mstiPAY.SDKcsharp.pdb
 C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharp\obj\Debug\net6.0\ref\api.mstiPAY.SDKcsharp.dll
+C:\Users\esteniogga\Source\Repos\api.mstiPAY.SDKcsharp\api.mstiPAY.SDK.csharp\bin\Debug\net6.0\api.mstiPAY.SDKcsharp.xml

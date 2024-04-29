@@ -4,7 +4,7 @@ using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
-    [JsonSchemaExtensionData("exemple", 
+    [JsonSchemaExtensionData("example", 
     @"
         {
             ""Ambiente"": ""Homologação"",

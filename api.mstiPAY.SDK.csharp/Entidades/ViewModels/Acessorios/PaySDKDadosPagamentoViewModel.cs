@@ -35,8 +35,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 0
             ],
             ""Parcelas"": 3,
-            ""Multa"": 100,
-            ""Juro"": 033
+            ""Multa"": ""100"",
+            ""Juro"": ""033""
         }
     }")]
     public class PaySDKDadosPagamentoViewModel : PaySDKNotificavel
