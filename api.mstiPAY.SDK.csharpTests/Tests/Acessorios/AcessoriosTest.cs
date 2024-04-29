@@ -1,7 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services;
-using Newtonsoft.Json;
 using Xunit;
 
 namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
