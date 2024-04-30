@@ -8,7 +8,11 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.BoletoBancario
 {
     public class BoletoBancarioTest
     {
-        private static readonly PaySDKConfigAmbiente configAmbiente = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7", "https://server.ad.microsum.net:9443/PAY/api.mstiPAY");
+        // # Testes no publicado
+        // private static readonly PaySDKConfigAmbiente configAmbiente = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7", "https://server.ad.microsum.net:9443/PAY/api.mstiPAY");
+        
+        // # Testes localhost
+        private static readonly PaySDKConfigAmbiente configAmbiente = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7", "https://localhost:5001");
         private readonly PaySDKService service = new(configAmbiente);
         
         [Fact]
@@ -101,6 +105,22 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.BoletoBancario
             
             Assert.True(result.IsSuccessStatusCode());
             Assert.True(result.GetFirstData()?.ToString()?.Length > 0);
+        }
+
+        [Fact]
+        public async void TEST_ConcilarSync()
+        {
+            var result = await service.PAYSDKBoletoBancarioService().ConciliarBoletosPendentesSync();
+            
+            Assert.True(result.IsSuccessStatusCode());
+        }
+
+        [Fact]
+        public async void TEST_ConcilarAsync()
+        {
+            var result = await service.PAYSDKBoletoBancarioService().ConciliarBoletosPendentesAsync();
+            
+            Assert.True(result == EPaySDKHttpStatusCode.OK);
         }
 
         private PaySDKBoletoRequisicaoViewModel GeraPayload()
