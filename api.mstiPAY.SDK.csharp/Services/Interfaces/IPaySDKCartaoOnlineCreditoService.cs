@@ -6,55 +6,68 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
     public interface IPaySDKCartaoOnlineCreditoService
     {
         /// <summary>
-        /// Gera uma transação via cartão de crédito.
+        /// Faz solicitação para criação de uma transação via cartão de crédito online
         /// </summary>
         /// <param name="entidade">Dados necessários para gerar transação.</param>
         /// <returns>ResultVM com os dados da transação gerada.</returns>
         Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CriarTransacaoCredito(PaySDKTransacaoCartaoOnlineRequisicaoViewModel entidade);
         
         /// <summary>
-        /// Busca transação gerada previamente pelo ID da transação.
+        /// Obtem todas as transações efetuadas
+        /// </summary>
+        /// <param name="limite">Define limite de quantos registro retornar por requisição.</param>
+        /// <param name="intervalo">Define quantos registro ignorar para que então o limite seja aplicado.</param>
+        /// <returns>ResultVM com a lista de transações.</returns>
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> GetAll(int limite = 100, int intervalo = 0);
+        
+        /// <summary>
+        /// Executa a captura do valor da uma transação
+        /// </summary>
+        /// <remarks>
+        /// Deve ser utilizado quando a captura não é automatica
+        /// </remarks>
+        /// <param name="id">ID da transação.</param>
+        /// <returns>ResultVM com os dados da operação.</returns>
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id);
+
+        /// <summary>
+        /// Retorna o resultado do processamento de uma transação salva no banco de dados da "amiPAY"
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPorID(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string id);
         
         /// <summary>
-        /// Busca transação gerada previamente pelo ID da fatura.
+        /// Pesquisa uma transação através no número da fatura
         /// </summary>
         /// <param name="id">ID da fatura.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacaoPeloNumeroFatura(string idfatura);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idfatura);
         
         /// <summary>
-        /// Busca um transação vinculada uma integradora.
+        /// Pesquisa e retorna o resultado do processamento de uma transação no serviço de processamento da transação (API's de terceiros)
         /// </summary>
         /// <param name="id">Identificação da integradora.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTransacoesPeloIntegrador(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string id);
         
         /// <summary>
-        /// Executa o cancelamento de uma transação.
+        /// Executa o cancelamento de uma transação
         /// </summary>
         /// <param name="id">ID da transação.</param>
         /// <returns>ResultVM com o resultado da operação de cancelamento.</returns>
         Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string id);
         
         /// <summary>
-        /// Lista todas as transações (paginada).
+        /// Tokenizar cartão
         /// </summary>
-        /// <param name="limite">Define limite de quantos registro retornar por requisição.</param>
-        /// <param name="intervalo">Define quantos registro ignorar para que então o limite seja aplicado.</param>
-        /// <returns>ResultVM com a lista de transações.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> BuscaTodasTransacoes(int limite = 100, int intervalo = 0);
-        
-        /// <summary>
-        /// É uma plataforma que permite o armazenamento seguro de dados sensíveis de cartão de crédito. Estes dados são transformados em um código criptografrado chamado de “token”, que poderá ser armazenado em banco de dados. Com a plataforma, a loja poderá oferecer recursos como “Compra com 1 clique” e “Retentativa de envio de transação”, sempre preservando a integridade e a confidencialidade das informações.
-        /// </summary>
+        /// <remarks>
+        /// É uma plataforma que permite o armazenamento seguro de dados sensíveis de cartão de crédito. Estes dados são transformados em um código criptografrado chamado de “token”, que poderá ser armazenado em banco de dados.
+        /// Com a plataforma, a loja poderá oferecer recursos como “Compra com 1 clique” e “Retentativa de envio de transação”, sempre preservando a integridade e a confidencialidade das informações.
+        /// </remarks>
         /// <param name="entidade">Dados necessários para realizar a operação de tokenização.</param>
         /// <returns>ResultVM com o dados gerados.</returns>
         Task<IPaySDKResultVM<PaySDKCartaoCreditoViewModel>> TokenizarCartao(PaySDKTokenizarCartaoCreditoViewModel entidade);
 
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id);
     }
 }

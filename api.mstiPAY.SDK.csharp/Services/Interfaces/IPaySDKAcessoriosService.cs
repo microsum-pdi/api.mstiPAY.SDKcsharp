@@ -1,28 +1,29 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios;
 
 namespace api.mstiPAY.SDK.csharp.Services.Interfaces
 {
     public interface IPaySDKAcessoriosService
     {
         /// <summary>
-        /// Gera uma lista de links de pagamento.
+        /// Gera uma lista de links de pagamento (Fatura)
         /// </summary>
         /// <param name="dados">Lista de dados para gerar os links de pagamento.</param>
         /// <returns>ResulVM com a lista de links gerados.</returns>
-        Task<IPaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarLinkDePagamento(List<PaySDKDadosPagamentoViewModel> dados);
+        Task<IPaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarCobranca(List<PaySDKDadosPagamentoViewModel> dados);
         
         /// <summary>
-        /// Decodifica a chave de pagamento e retorna as informações para gerar um novo pagamento.
+        /// Decodifica a chave de pagamento e retorna as informações para gerar um novo pagamento
         /// </summary>
         /// <param name="chaveDePagamento">Chave que deseja decodificar.</param>
         /// <returns>ResultVM com os dados contidos na chave de pagamento.</returns>
-        Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> DecodificaChaveDePagamento(string chaveDePagamento);
+        Task<IPaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>> ObterPagamentoPelaChaveDePagamento(string chaveDePagamento);
         
         /// <summary>
-        /// Retorna o pagamento, atráves do ID da fatura.
+        /// Retorna o pagamento, através do id da fatura
         /// </summary>
         /// <param name="idfatura">ID da fatura que deseja buscar</param>
         /// <returns>ResultVM com os dados de pagamento.</returns>
-        Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorIDFatura(string idfatura);
+        Task<IPaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>> ObterPagamentoPeloIdDaFatura(string idfatura);
     }
 }

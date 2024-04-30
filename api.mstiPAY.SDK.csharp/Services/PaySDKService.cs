@@ -18,6 +18,10 @@ namespace api.mstiPAY.SDK.csharp.Services
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
         }
 
+        /// <summary>
+        /// Operações acessórias, relacionadas à pagamentos
+        /// </summary>
+        /// <returns>Instância do serviço de acessórios.</returns>
         public IPaySDKAcessoriosService PAYSDKAcessoriosService()
         {
             // # Valida configurações de ambiente
@@ -26,34 +30,11 @@ namespace api.mstiPAY.SDK.csharp.Services
 
             return new PaySDKAcessoriosService(ambienteSDK);
         }
-
-        public IPaySDKBoletoBancarioService PAYSDKBoletoBancarioService()
-        {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
-            return new PaySDKBoletoBancarioService(ambienteSDK);
-        }
-
-        public IPaySDKCartaoOnlineCreditoService PAYSDKCartaoOnlineCreditoService()
-        {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
-            return new PaySDKCartaoOnlineCreditoService(ambienteSDK);
-        }
-
-        public IPaySDKCartaoOnlineDebitoService PAYSDKCartaoOnlineDebitoService()
-        {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
-            return new PaySDKCartaoOnlineDebitoService(ambienteSDK);
-        }
-
+        
+        /// <summary>
+        /// Operações relacionadas a cartão online
+        /// </summary>
+        /// <returns>Instância do serviço de configurações do ambiente.</returns>
         public IPaySDKConfiguracoesService PAYSDKConfiguracoesAmbienteService()
         {
             // # Valida configurações de ambiente
@@ -63,6 +44,10 @@ namespace api.mstiPAY.SDK.csharp.Services
             return new PaySDKConfiguracoesService(ambienteSDK);
         }
 
+        /// <summary>
+        /// Status do Serviço 
+        /// </summary>
+        /// <returns>Instância do serviço de status de serviço.</returns>
         public IPaySDKStatusServicoService PAYSDKStatusServicoService()
         {
             // # Valida configurações de ambiente
@@ -70,6 +55,45 @@ namespace api.mstiPAY.SDK.csharp.Services
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
 
             return new PaySDKStatusServicoService(ambienteSDK);
+        }
+
+        /// <summary>
+        /// Operações relacionadas a cartão de débito online
+        /// </summary>
+        /// <returns>Instância do serviço de cartão de débito.</returns>
+        public IPaySDKCartaoOnlineDebitoService PAYSDKCartaoOnlineDebitoService()
+        {
+            // # Valida configurações de ambiente
+            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
+                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
+
+            return new PaySDKCartaoOnlineDebitoService(ambienteSDK);
+        }
+
+        /// <summary>
+        /// Operações relacionadas a cartão de crédito online
+        /// </summary>
+        /// <returns>Instância do serviço de cartão de crédito.</returns>
+        public IPaySDKCartaoOnlineCreditoService PAYSDKCartaoOnlineCreditoService()
+        {
+            // # Valida configurações de ambiente
+            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
+                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
+
+            return new PaySDKCartaoOnlineCreditoService(ambienteSDK);
+        }
+
+        /// <summary>
+        /// Operações relacionadas a pagamentos via boleto bancário
+        /// </summary>
+        /// <returns>Instância do serviço de boleto bancário.</returns>
+        public IPaySDKBoletoBancarioService PAYSDKBoletoBancarioService()
+        {
+            // # Valida configurações de ambiente
+            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
+                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
+
+            return new PaySDKBoletoBancarioService(ambienteSDK);
         }
     }
 }

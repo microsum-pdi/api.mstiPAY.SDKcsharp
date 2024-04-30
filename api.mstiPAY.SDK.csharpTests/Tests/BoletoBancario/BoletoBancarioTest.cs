@@ -21,21 +21,21 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.BoletoBancario
         [Fact]
         public async void TEST_ListaTodasTransacaoQuitadasBoletoBancario()
         {
-            var result = await service.PAYSDKBoletoBancarioService().BuscaTodasAsCobrancas(EPaySDKTipoAmbiente.Homologação, EPaySDKSituacaoBoletoCobranca.Quitado);
+            var result = await service.PAYSDKBoletoBancarioService().ObterTodasAsCobrancas(EPaySDKTipoAmbiente.Homologação, EPaySDKSituacaoBoletoCobranca.Quitado);
             Assert.True(result.IsSuccessStatusCode());
         }
         
         [Fact]
         public async void TEST_ListaTodasTransacaoPendentesBoletoBancario()
         {
-            var result = await service.PAYSDKBoletoBancarioService().BuscaTodasAsCobrancas(EPaySDKTipoAmbiente.Homologação, EPaySDKSituacaoBoletoCobranca.Pendente);
+            var result = await service.PAYSDKBoletoBancarioService().ObterTodasAsCobrancas(EPaySDKTipoAmbiente.Homologação, EPaySDKSituacaoBoletoCobranca.Pendente);
             Assert.True(result.IsSuccessStatusCode());
         }
         
         [Fact]
         public async void TEST_ListaTodasTransacaoCanceladasBoletoBancario()
         {
-            var result = await service.PAYSDKBoletoBancarioService().BuscaTodasAsCobrancas(EPaySDKTipoAmbiente.Homologação, EPaySDKSituacaoBoletoCobranca.Cancelado);
+            var result = await service.PAYSDKBoletoBancarioService().ObterTodasAsCobrancas(EPaySDKTipoAmbiente.Homologação, EPaySDKSituacaoBoletoCobranca.Cancelado);
             Assert.True(result.IsSuccessStatusCode());
         }
         
@@ -45,7 +45,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.BoletoBancario
             var resultCriaTransacao = await service.PAYSDKBoletoBancarioService().GerarCobranca(GeraPayload());
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var result = await service.PAYSDKBoletoBancarioService().BuscaCobrancaPorID(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+            var result = await service.PAYSDKBoletoBancarioService().ObterCobranca(resultCriaTransacao?.GetFirstData()?.IdTransacao);
             Assert.True(result.IsSuccessStatusCode());
         }
         
@@ -55,7 +55,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.BoletoBancario
             var resultCriaTransacao = await service.PAYSDKBoletoBancarioService().GerarCobranca(GeraPayload());
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var result = await service.PAYSDKBoletoBancarioService().BuscaTransacaoPeloNumeroDaFatura(resultCriaTransacao?.GetFirstData()?.IdFatura);
+            var result = await service.PAYSDKBoletoBancarioService().ObterTransacaoPeloNumeroDaFatura(resultCriaTransacao?.GetFirstData()?.IdFatura);
             Assert.True(result.IsSuccessStatusCode());
         }
         
@@ -65,7 +65,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.BoletoBancario
             var resultCriaTransacao = await service.PAYSDKBoletoBancarioService().GerarCobranca(GeraPayload());
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var result = await service.PAYSDKBoletoBancarioService().BuscaTransacaoPeloNumeroDaFatura(resultCriaTransacao?.GetFirstData()?.IdFatura);
+            var result = await service.PAYSDKBoletoBancarioService().ObterTransacaoPeloNumeroDaFatura(resultCriaTransacao?.GetFirstData()?.IdFatura);
             Assert.True(result.IsSuccessStatusCode());
         }
         
@@ -75,7 +75,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.BoletoBancario
             var resultCriaTransacao = await service.PAYSDKBoletoBancarioService().GerarCobranca(GeraPayload());
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var result = await service.PAYSDKBoletoBancarioService().BuscaCobrancaPelaIntegradora(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+            var result = await service.PAYSDKBoletoBancarioService().ObterCobrancaAmbienteProcessamento(resultCriaTransacao?.GetFirstData()?.IdTransacao);
             Assert.True(result.IsSuccessStatusCode());
         }
         

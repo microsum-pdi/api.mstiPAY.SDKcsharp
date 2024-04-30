@@ -25,7 +25,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnline.Debito
         [Fact]
         public async void TEST_ListaTodasTransacoesDebito()
         {
-            var result = await service.PAYSDKCartaoOnlineDebitoService().BuscaTodasAsTransacoes();
+            var result = await service.PAYSDKCartaoOnlineDebitoService().GetAll();
             Assert.True(result.IsSuccessStatusCode());
         }
 
@@ -35,7 +35,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnline.Debito
             var resultCriaTransacao = await service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(GeraPayload());
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().BuscaTransacaoPorID(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().ObterTransacao(resultCriaTransacao?.GetFirstData()?.IdTransacao);
             Assert.True(resultTransacao.IsSuccessStatusCode());
         }
 
@@ -47,7 +47,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnline.Debito
             var resultCriaTransacao = await service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(payload);
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().BuscaTransacaoPeloNumeroDaFatura(payload.IdFatura);
+            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().ObterTransacaoPeloNumeroDaFatura(payload.IdFatura);
             Assert.True(resultTransacao.IsSuccessStatusCode());
         }
 
@@ -59,7 +59,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.CartaoOnline.Debito
             var resultCriaTransacao = await service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(payload);
             Assert.True(resultCriaTransacao.IsSuccessStatusCode());
 
-            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().BuscaTransacoesPeloIntegrador(resultCriaTransacao?.GetFirstData()?.IdTransacao);
+            var resultTransacao = await service.PAYSDKCartaoOnlineDebitoService().PesquisaTransacaoAmbienteProcessamento(resultCriaTransacao?.GetFirstData()?.IdTransacao);
             Assert.True(resultTransacao.IsSuccessStatusCode());
         }
 

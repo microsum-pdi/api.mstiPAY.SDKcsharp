@@ -18,31 +18,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         }
 
         /// <summary>
-        /// Permite atualizar os dados de ambiente do consumidor.
-        /// </summary>
-        /// <param name="data">Novos dados para atualizar dados de ambiente.</param>
-        /// <returns>ResultVm com os dados atualizados.</returns>
-        public async Task<EPaySDKHttpStatusCode> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
-        {
-            try
-            {
-                var URL      = ambienteSDK.BuildUrl(URL_PATH);
-                var response = await PostAsync(data, URL);
-                var json     = await response.Content.ReadAsStringAsync();
-
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json).HttpStatusCode;
-
-                return EPaySDKHttpStatusCode.ServiceUnavailable;
-            }   
-            catch
-            {
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Busca os dados de ambiente do consumidor. 
+        /// Retorna o pagamento, através do id da fatura.
         /// </summary>
         /// <returns>ResultVM com os dados de configurações.</returns>
         public async Task<IPaySDKResultVM<PaySDKConfiguracoesViewModel>> GetConfiguracoes()
@@ -60,6 +36,30 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                     .WithStatusCode(EPaySDKHttpStatusCode.ServiceUnavailable)
                     .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
             }
+            catch
+            {
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Atualiza as configurações do ambiente da empresa.
+        /// </summary>
+        /// <param name="data">Novos dados para atualizar dados de ambiente.</param>
+        /// <returns>ResultVm com os dados atualizados.</returns>
+        public async Task<EPaySDKHttpStatusCode> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
+        {
+            try
+            {
+                var URL      = ambienteSDK.BuildUrl(URL_PATH);
+                var response = await PostAsync(data, URL);
+                var json     = await response.Content.ReadAsStringAsync();
+
+                if(!string.IsNullOrEmpty(json))
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json).HttpStatusCode;
+
+                return EPaySDKHttpStatusCode.ServiceUnavailable;
+            }   
             catch
             {
                 throw;

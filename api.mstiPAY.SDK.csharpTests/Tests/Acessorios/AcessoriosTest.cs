@@ -18,7 +18,7 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
         [Fact]
         public async void TEST_GeraLinkPagamento()
         {
-            var result      = await service.PAYSDKAcessoriosService().GerarLinkDePagamento(GeneratePayloadRequest());
+            var result      = await service.PAYSDKAcessoriosService().GerarCobranca(GeneratePayloadRequest());
             var UrlCheckout = result.GetFirstData()?.UrlCheckout;
 
             Assert.True(result.IsSuccessStatusCode());
@@ -29,9 +29,9 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
         [Fact]
         public async void TEST_DecodificaChavePagamento()
         {
-            var resultLinkPagamento     = await service.PAYSDKAcessoriosService().GerarLinkDePagamento(GeneratePayloadRequest());
+            var resultLinkPagamento     = await service.PAYSDKAcessoriosService().GerarCobranca(GeneratePayloadRequest());
             var ChavePagamento          = resultLinkPagamento?.GetFirstData()?.UrlCheckout?.Split("ChavePagamento=")[1];
-            var resultChaveDecodificada = await service.PAYSDKAcessoriosService().DecodificaChaveDePagamento(ChavePagamento);
+            var resultChaveDecodificada = await service.PAYSDKAcessoriosService().ObterPagamentoPelaChaveDePagamento(ChavePagamento);
             
             Assert.True(resultChaveDecodificada.IsSuccessStatusCode());
             Assert.Equal("Agatha Nicole Figueiredo", resultChaveDecodificada?.GetFirstData()?.Pagador?.Nome);
@@ -42,11 +42,11 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
         public async void TEST_BuscaDadosPagamentoPorIDFatura()
         {
             var payload = GeneratePayloadRequest();
-            var resultLinkPagamento = await service.PAYSDKAcessoriosService().GerarLinkDePagamento(payload);
+            var resultLinkPagamento = await service.PAYSDKAcessoriosService().GerarCobranca(payload);
             
             Assert.True(resultLinkPagamento.IsSuccessStatusCode());
             
-            var result  = await service.PAYSDKAcessoriosService().BuscaPagamentoPorIDFatura(payload[0]?.Fatura?.IdFatura);
+            var result  = await service.PAYSDKAcessoriosService().ObterPagamentoPeloIdDaFatura(payload[0]?.Fatura?.IdFatura);
 
             // # Só gerar dados de fatura quando o pagamento é efetuado ou gerado via checkout.
             // # Então neste caso, deve voltar NotFound.
@@ -55,47 +55,41 @@ namespace api.mstiPAY.SDKcsharpTests.Tests.Acessorios
         
         private List<PaySDKDadosPagamentoViewModel> GeneratePayloadRequest()
         {
-            PaySDKDadosPagadorViewModel pagador = new()
-            {
-                Nome     = "Agatha Nicole Figueiredo",
-                CPFCNPJ  = "536.572.537-939",
-                Telefone = "(21) 98658-1400",
-                Email    = "agathanicolefigueiredo@alemponte.com.br",
-                Endereco = new()
-                {
-                    Logradouro      = "Rua Cinquenta",
-                    Numero          = "670",
-                    Complemento     = "",
-                    Bairro          = "Campo Lindo",
-                    CidadeCodigo    = "3305554",
-                    CidadeDescricao = "Seropédica",
-                    UFDescricao     = "RJ",
-                    CEP             = "23898-305",
-                }
-            };
-
-            PaySDKFaturaViewModel fatura = new()
-            {
-                IdFatura   = Guid.NewGuid().ToString(),
-                Descricao  = "Fatura gera automaticamente via tests de SDK.",
-                Vencimento = DateTime.Now.AddDays(3).ToString(),
-                Valor      = 10000
-            };
-
-            PaySDKPagamentoOpcoesViewModel opcoes = new()
-            {
-                Parcelas = 10,
-                Tipos    = new List<EPaySDKTipoIntegrador>(){EPaySDKTipoIntegrador.BancoBrasil}
-            };
-
             var obj = new List<PaySDKDadosPagamentoViewModel>
             {
                 new()
                 {
                     Ambiente = EPaySDKTipoAmbiente.Homologação,
-                    Pagador = pagador,
-                    Fatura = fatura,
-                    Opcoes = opcoes
+                    Pagador = new()
+                    {
+                        Nome     = "Agatha Nicole Figueiredo",
+                        CPFCNPJ  = "536.572.537-939",
+                        Telefone = "(21) 98658-1400",
+                        Email    = "agathanicolefigueiredo@alemponte.com.br",
+                        Endereco = new()
+                        {
+                            Logradouro      = "Rua Cinquenta",
+                            Numero          = "670",
+                            Complemento     = "",
+                            Bairro          = "Campo Lindo",
+                            CidadeCodigo    = "3305554",
+                            CidadeDescricao = "Seropédica",
+                            UFDescricao     = "RJ",
+                            CEP             = "23898-305",
+                        }
+                    },
+                    Fatura = new()
+                    {
+                        IdFatura   = Guid.NewGuid().ToString(),
+                        Descricao  = "Fatura gera automaticamente via tests de SDK.",
+                        Vencimento = DateTime.Now.AddDays(3).ToString(),
+                        Valor      = 10000
+                    },
+                    Opcoes = new()
+                    {
+                        Parcelas = 10,
+                        Tipos    = new List<EPaySDKTipoIntegrador>(){EPaySDKTipoIntegrador.BancoBrasil}
+                    }
                 }
             };
 

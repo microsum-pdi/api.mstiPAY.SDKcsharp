@@ -17,11 +17,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         }
 
         /// <summary>
-        /// Gera uma lista de links de pagamento.
+        /// Gera uma lista de links de pagamento (Fatura)
         /// </summary>
         /// <param name="dados">Lista de dados para gerar os links de pagamento.</param>
         /// <returns>ResulVM com a lista de links gerados.</returns>
-        public async Task<IPaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarLinkDePagamento(List<PaySDKDadosPagamentoViewModel> dados)
+        public async Task<IPaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarCobranca(List<PaySDKDadosPagamentoViewModel> dados)
         {
             try
             {
@@ -40,12 +40,12 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
         }
         
-        /// <summary>
-        /// Decodifica a chave de pagamento e retorna as informações para gerar um novo pagamento.
+         /// <summary>
+        /// Decodifica a chave de pagamento e retorna as informações para gerar um novo pagamento
         /// </summary>
         /// <param name="chaveDePagamento">Chave que deseja decodificar.</param>
         /// <returns>ResultVM com os dados contidos na chave de pagamento.</returns>
-        public async Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> DecodificaChaveDePagamento(string chaveDePagamento)
+        public async Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> ObterPagamentoPelaChaveDePagamento(string chaveDePagamento)
         {
             try
             {
@@ -70,12 +70,12 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
         }
 
-        /// <summary>
-        /// Retorna o pagamento, atráves do ID da fatura.
+       /// <summary>
+        /// Retorna o pagamento, através do id da fatura
         /// </summary>
         /// <param name="idfatura">ID da fatura que deseja buscar</param>
         /// <returns>ResultVM com os dados de pagamento.</returns>
-        public async Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> BuscaPagamentoPorIDFatura(string idfatura)
+        public async Task<IPaySDKResultVM<PaySDKDadosPagamentoViewModel>> ObterPagamentoPeloIdDaFatura(string idfatura)
         {
             try
             {

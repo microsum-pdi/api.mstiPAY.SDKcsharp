@@ -5,39 +5,39 @@ namespace api.mstiPAY.SDK.csharp.Services
     public interface IPaySDKService
     {
         /// <summary>
-        /// Permite realizar operações relacionadas à link de pagamento.
+        /// Operações acessórias, relacionadas à pagamentos
         /// </summary>
         /// <returns>Instância do serviço de acessórios.</returns>
         IPaySDKAcessoriosService PAYSDKAcessoriosService();
 
         /// <summary>
-        /// Permite realizar operações relacionadas à boleto bancário. 
-        /// </summary>
-        /// <returns>Instância do serviço de boleto bancário.</returns>
-        IPaySDKBoletoBancarioService PAYSDKBoletoBancarioService();
-
-        /// <summary>
-        /// Permite realizar operações relacionadas ao cartão de crédito.
-        /// </summary>
-        /// <returns>Instância do serviço de cartão de crédito.</returns>
-        IPaySDKCartaoOnlineCreditoService PAYSDKCartaoOnlineCreditoService();
-
-        /// <summary>
-        /// Permite realizar operações relacionadas ao cartão de débito.
-        /// </summary>
-        /// <returns>Instância do serviço de cartão de débito.</returns>
-        IPaySDKCartaoOnlineDebitoService PAYSDKCartaoOnlineDebitoService();
-
-        /// <summary>
-        /// Permite realizar operações relacionadas à configurações do ambiente do consumidor. 
+        /// Operações relacionadas a cartão online
         /// </summary>
         /// <returns>Instância do serviço de configurações do ambiente.</returns>
         IPaySDKConfiguracoesService PAYSDKConfiguracoesAmbienteService();
 
         /// <summary>
-        /// Permite realizar operações relacionadas ao stataus da API e também dados do consumidor. 
+        /// Status do Serviço 
         /// </summary>
         /// <returns>Instância do serviço de status de serviço.</returns>
         IPaySDKStatusServicoService PAYSDKStatusServicoService();
+
+        /// <summary>
+        /// Operações relacionadas a cartão de débito online
+        /// </summary>
+        /// <returns>Instância do serviço de cartão de débito.</returns>
+        IPaySDKCartaoOnlineDebitoService PAYSDKCartaoOnlineDebitoService();
+
+        /// <summary>
+        /// Operações relacionadas a cartão de crédito online
+        /// </summary>
+        /// <returns>Instância do serviço de cartão de crédito.</returns>
+        IPaySDKCartaoOnlineCreditoService PAYSDKCartaoOnlineCreditoService();
+
+        /// <summary>
+        /// Operações relacionadas a pagamentos via boleto bancário
+        /// </summary>
+        /// <returns>Instância do serviço de boleto bancário.</returns>
+        IPaySDKBoletoBancarioService PAYSDKBoletoBancarioService();
     }
 }
