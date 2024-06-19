@@ -72,6 +72,33 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             /// 
             /// </summary>
             public long NumeroProximaCobranca { get; set; }
+
+        }
+
+        public bool IsValid()
+        {
+            return !string.IsNullOrEmpty(NumeroConvenio) ||
+                   !string.IsNullOrEmpty(NumeroCarteira) ||
+                   !string.IsNullOrEmpty(NumeroVariacaoCarteira) ||
+                   !string.IsNullOrEmpty(CodigoModalidade) ||
+                   !string.IsNullOrEmpty(Agencia) ||
+                   !string.IsNullOrEmpty(Conta);
+        }
+
+        public bool IsValidHomologacao()
+        {
+            return Homologacao != null ||
+                   !string.IsNullOrEmpty(Homologacao.Application_key) ||
+                   !string.IsNullOrEmpty(Homologacao.Client_id) ||
+                   !string.IsNullOrEmpty(Homologacao.Client_secret);
+        }
+
+        public bool IsValidProducao()
+        {
+            return Producao != null ||
+                   !string.IsNullOrEmpty(Producao.Application_key) ||
+                   !string.IsNullOrEmpty(Producao.Client_id) ||
+                   !string.IsNullOrEmpty(Producao.Client_secret);
         }
     }
 }

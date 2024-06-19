@@ -1,3 +1,4 @@
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
@@ -32,7 +33,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             }
         }
     ")]
-    public class PaySDKConfiguracoesViewModel
+    public class PaySDKConfiguracoesViewModel: PaySDKNotificavel
     {
         public PaySDKConfiguracoesViewModel()
         {
@@ -51,5 +52,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         public PaySDKConfigCartaoOnlineCielo_API_3_0_VM ConfigCartaoOnlineCielo_API_3_0 { get; set; }
 
         public PaySDKConfigAPIBancoDoBrasilVM ConfigAPIBancoDoBrasil { get; set; }
+
+        public bool IsValid()
+        {
+            return ConfigCartaoOnlineCielo_API_3_0 != null &&
+                   ConfigAPIBancoDoBrasil != null;
+        }
     }
 }

@@ -17,5 +17,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// Chave Publica para Autenticação Dupla na Cielo 
         /// </summary> 
         public string MerchantKey { get; set; }
+
+        public bool IsValid()
+        {
+            return !string.IsNullOrEmpty(MerchantKey) && !string.IsNullOrEmpty(MerchantId);
+        }
     }
 }
