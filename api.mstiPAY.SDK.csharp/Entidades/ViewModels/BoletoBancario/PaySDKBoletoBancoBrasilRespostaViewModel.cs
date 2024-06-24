@@ -8,6 +8,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
+
         [JsonProperty(Order = 2)]
         public EPaySDKSituacaoBoletoCobranca Situacao { get; set; }
 
