@@ -1,42 +1,16 @@
+using api.mstiPAY.SDK.csharp.Entidades.Enums;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
+    /// <summary>
+    /// **Configurações para integração com as API´s do Banco do Brasil**
+    ///  | Documentação da API do Banco do Brasil                                                                        |
+    ///  | ------------------------------------------------------------------------------------------------------------- |
+    ///  | [Documentação](https://apoio.developers.bb.com.br/referency/post/5f9c2149f39b8500120ab13c).                   |
+    ///  | [Dados fictícios para teste](https://apoio.developers.bb.com.br/referency/post/5ffc477c3b02bd0012ecaa1a).     |
+    /// </summary>
     public class PaySDKConfigAPIBancoDoBrasilVM
     {
-        /// <summary> 
-        /// Número do convênio de Cobrança do Cliente. 
-        /// Identificador determinado pelo sistema Cobrança para controlar a emissão de boletos, liquidação, crédito de valores 
-        /// ao Beneficiário e intercâmbio de dados com o cliente. 
-        /// </summary> 
-        public string NumeroConvenio { get; set; }
-
-        /// <summary> 
-        /// Características do serviço de boleto bancário e como ele deve ser tratado pelo banco 
-        /// </summary> 
-        public string NumeroCarteira { get; set; }
-
-        /// <summary> 
-        /// Número da variação da carteira do convênio de cobrança 
-        /// </summary> 
-        public string NumeroVariacaoCarteira { get; set; }
-
-        /// <summary> 
-        /// Identifica a característica dos boletos dentro das modalidades de cobrança existentes no banco. 
-        /// 
-        /// <para>01 - SIMPLES</para> 
-        /// <para>04 - VINCULADA</para> 
-        /// </summary> 
-        public string CodigoModalidade { get; set; }
-
-        /// <summary>
-        /// Número da agência do beneficiário, sem o dígito verificador. Ex: 452
-        /// </summary>
-        public string Agencia { get; set; }
-
-        /// <summary>
-        /// Número da conta do beneficiário, sem o dígito verificador. Ex: 123873
-        /// </summary>
-        public string Conta { get; set; }
-
         /// <summary> 
         /// Configurações do ambiente de teste (sandbox) 
         /// </summary> 
@@ -49,6 +23,41 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public class ConfigAPIBancoDoBrasilAmbienteVM
         {
+            /// <summary> 
+            /// Número do convênio de Cobrança do Cliente. 
+            /// Identificador determinado pelo sistema Cobrança para controlar a emissão de boletos, liquidação, crédito de valores 
+            /// ao Beneficiário e intercâmbio de dados com o cliente. 
+            /// </summary> 
+            public string NumeroConvenio { get; set; }
+
+            /// <summary> 
+            /// Características do serviço de boleto bancário e como ele deve ser tratado pelo banco 
+            /// </summary> 
+            public string NumeroCarteira { get; set; }
+
+            /// <summary> 
+            /// Número da variação da carteira do convênio de cobrança 
+            /// </summary> 
+            public string NumeroVariacaoCarteira { get; set; }
+
+            /// <summary> 
+            /// Identifica a característica dos boletos dentro das modalidades de cobrança existentes no banco. 
+            /// 
+            /// <para>01 - SIMPLES</para> 
+            /// <para>04 - VINCULADA</para> 
+            /// </summary> 
+            public string CodigoModalidade { get; set; }
+
+            /// <summary>
+            /// Número da agência do beneficiário, sem o dígito verificador. Ex: 452
+            /// </summary>
+            public string Agencia { get; set; }
+
+            /// <summary>
+            /// Número da conta do beneficiário, sem o dígito verificador. Ex: 123873
+            /// </summary>
+            public string Conta { get; set; }
+
             /// <summary> 
             /// É a credencial para acionar as APIS do Banco do Brasil 
             /// </summary> 
@@ -75,30 +84,34 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         }
 
-        public bool IsValid()
+        public bool IsValid(EPaySDKTipoAmbiente Ambiente)
         {
-            return !string.IsNullOrEmpty(NumeroConvenio) ||
-                   !string.IsNullOrEmpty(NumeroCarteira) ||
-                   !string.IsNullOrEmpty(NumeroVariacaoCarteira) ||
-                   !string.IsNullOrEmpty(CodigoModalidade) ||
-                   !string.IsNullOrEmpty(Agencia) ||
-                   !string.IsNullOrEmpty(Conta);
-        }
-
-        public bool IsValidHomologacao()
-        {
-            return Homologacao != null ||
-                   !string.IsNullOrEmpty(Homologacao.Application_key) ||
-                   !string.IsNullOrEmpty(Homologacao.Client_id) ||
-                   !string.IsNullOrEmpty(Homologacao.Client_secret);
-        }
-
-        public bool IsValidProducao()
-        {
-            return Producao != null ||
-                   !string.IsNullOrEmpty(Producao.Application_key) ||
-                   !string.IsNullOrEmpty(Producao.Client_id) ||
-                   !string.IsNullOrEmpty(Producao.Client_secret);
-        }
+            if (Ambiente == EPaySDKTipoAmbiente.Produção)
+            {
+                return Producao != null || 
+                    !string.IsNullOrEmpty(Producao?.NumeroConvenio) ||
+                    !string.IsNullOrEmpty(Producao?.NumeroCarteira) ||
+                    !string.IsNullOrEmpty(Producao?.NumeroVariacaoCarteira) ||
+                    !string.IsNullOrEmpty(Producao?.CodigoModalidade) ||
+                    !string.IsNullOrEmpty(Producao?.Agencia) ||
+                    !string.IsNullOrEmpty(Producao?.Conta) ||                    
+                    !string.IsNullOrEmpty(Producao?.Application_key) ||
+                    !string.IsNullOrEmpty(Producao?.Client_id) ||
+                    !string.IsNullOrEmpty(Producao?.Client_secret);
+            }
+            else
+            {
+                return Homologacao != null || 
+                    !string.IsNullOrEmpty(Homologacao?.NumeroConvenio) ||
+                    !string.IsNullOrEmpty(Homologacao?.NumeroCarteira) ||
+                    !string.IsNullOrEmpty(Homologacao?.NumeroVariacaoCarteira) ||
+                    !string.IsNullOrEmpty(Homologacao?.CodigoModalidade) ||
+                    !string.IsNullOrEmpty(Homologacao?.Agencia) ||
+                    !string.IsNullOrEmpty(Homologacao?.Conta) ||                   
+                    !string.IsNullOrEmpty(Homologacao?.Application_key) ||
+                    !string.IsNullOrEmpty(Homologacao?.Client_id) ||
+                    !string.IsNullOrEmpty(Homologacao?.Client_secret);
+            }
+        }       
     }
 }

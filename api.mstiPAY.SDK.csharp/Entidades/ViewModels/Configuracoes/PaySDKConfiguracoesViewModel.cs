@@ -3,45 +3,47 @@ using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
-    [JsonSchemaExtensionData("exemple", 
-    @"
-        {
-            ""UrlNotificacaoQuitacao"": ""http://192.168.1.250:8080/msti.newpro.WSSecurity/api/gruposempresariais/estabelecimentos/Faturas/webhook"",
-            ""ConfigCartaoOnlineCielo_API_3_0"": {
-                ""MerchantId"": ""4677aec3-9703-4e4e-a5a1-5ea0a23b282c"",
-                ""MerchantKey"": ""HYXVNJZMBIQDHCYVTDKYTXISIWEWGAGRWRDGBQLY""
-            },
-            ""ConfigAPIBancoDoBrasil"": {
-                ""NumeroConvenio"": ""3128557"",
-                ""NumeroCarteira"": ""17"",
-                ""NumeroVariacaoCarteira"": ""35"",
-                ""CodigoModalidade"": ""1"",
-                ""Agencia"": ""452"",
-                ""Conta"": ""123873"",
-                ""Homologacao"": {
-                ""Application_key"": ""835f0bce1b8a7dbaf5a6e55a0ddea4ad"",
-                ""Client_id"": ""eyJpZCI6ImY3ZCIsImNvZGlnb1B1YmxpY2Fkb3IiOjAsImNvZGlnb1NvZnR3YXJlIjo3NTAwMiwic2VxdWVuY2lhbEluc3RhbGFjYW8iOjF9"",
-                ""Client_secret"": ""eyJpZCI6ImI2OTJmZTEtY2Q1MC00YWRlLThmYjAtNTMxZDkwNTAzZDM3MDAiLCJjb2RpZ29QdWJsaWNhZG9yIjowLCJjb2RpZ29Tb2Z0d2FyZSI6NzUwMDIsInNlcXVlbmNpYWxJbnN0YWxhY2FvIjoxLCJzZXF1ZW5jaWFsQ3JlZGVuY2lhbCI6MSwiYW1iaWVudGUiOiJob21vbG9nYWNhbyIsImlhdCI6MTY5NTgxODM4MzM0N30"",
-                ""NumeroProximaCobranca"": 3100000001
-                },
-                ""Producao"": {
-                ""Application_key"": ""string"",
-                ""Client_id"": ""string"",
-                ""Client_secret"": ""string"",
-                ""NumeroProximaCobranca"": 1
-                }
-            }
-        }
-    ")]
-    public class PaySDKConfiguracoesViewModel: PaySDKNotificavel
+    [JsonSchemaExtensionData("example",
+@"{
+ ""UrlNotificacaoQuitacao"": ""http://192.168.1.250:8080/msti.newpro.WSSecurity/api/gruposempresariais/estabelecimentos/Faturas/webhook"",
+ ""ConfigCartaoOnlineCielo_API_3_0"":{
+         ""MerchantId"": ""4677aec3-9703-4e4e-a5a1-5ea0a23b282c"",
+         ""MerchantKey"": ""HYXVNJZMBIQDHCYVTDKYTXISIWEWGAGRWRDGBQLY""
+       },
+      ""ConfigAPIBancoDoBrasil"": {      
+        ""Homologacao"": {
+            ""NumeroConvenio"": ""3128557"",
+            ""NumeroCarteira"": ""17"",
+            ""NumeroVariacaoCarteira"": ""35"",
+            ""CodigoModalidade"": ""1"",
+            ""Agencia"": ""452"",
+            ""Conta"": ""123873"",
+            ""Application_key"": ""835f0bce1b8a7dbaf5a6e55a0ddea4ad"",
+            ""Client_id"": ""eyJpZCI6ImY3ZCIsImNvZGlnb1B1YmxpY2Fkb3IiOjAsImNvZGlnb1NvZnR3YXJlIjo3NTAwMiwic2VxdWVuY2lhbEluc3RhbGFjYW8iOjF9"",
+            ""Client_secret"": ""eyJpZCI6ImI2OTJmZTEtY2Q1MC00YWRlLThmYjAtNTMxZDkwNTAzZDM3MDAiLCJjb2RpZ29QdWJsaWNhZG9yIjowLCJjb2RpZ29Tb2Z0d2FyZSI6NzUwMDIsInNlcXVlbmNpYWxJbnN0YWxhY2FvIjoxLCJzZXF1ZW5jaWFsQ3JlZGVuY2lhbCI6MSwiYW1iaWVudGUiOiJob21vbG9nYWNhbyIsImlhdCI6MTY5NTgxODM4MzM0N30"",
+            ""NumeroProximaCobranca"": 3200000433
+        },
+        ""Producao"": {
+            ""NumeroConvenio"": ""3128557"",
+            ""NumeroCarteira"": ""17"",
+            ""NumeroVariacaoCarteira"": ""35"",
+            ""CodigoModalidade"": ""1"",
+            ""Agencia"": ""452"",
+            ""Conta"": ""123873"",
+            ""Application_key"": ""string"",
+            ""Client_id"": ""string"",
+            ""Client_secret"": ""string"",
+            ""NumeroProximaCobranca"": 1
+         }
+      }	   
+     }")]
+    public class PaySDKConfiguracoesViewModel : PaySDKNotificavel
     {
         public PaySDKConfiguracoesViewModel()
         {
             ConfigCartaoOnlineCielo_API_3_0 = new();
             ConfigAPIBancoDoBrasil          = new();
         }
-
-        public string IdConfig { get; set; }
 
         /// <summary>
         /// Esta url será acionada pela amiPay, sempre que um pagamento for baixado
