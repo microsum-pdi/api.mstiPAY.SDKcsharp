@@ -1,8 +1,9 @@
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using System.Globalization;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
-    public class PaySDKFaturaViewModel
+    public class PaySDKFaturaViewModel : PaySDKNotificavel
     {
         /// <summary> 
         /// Atributo identificador da fatura 
@@ -36,27 +37,31 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         {
             if (IsInvalidJurosMulta(opcoes)) return;
 
+            if (int.Parse(opcoes.Juro.Porcentagem) == 0 && int.Parse(opcoes.Multa.Porcentagem) == 0) return;
+
             // Cálculo dos dias vencidos
             DateTime dataAtual = DateTime.Now;
             DateTime dataVencimento = DateTime.ParseExact(Vencimento, "yyyy-MM-dd", CultureInfo.InvariantCulture);
             int diasVencidos = (dataAtual - dataVencimento).Days;
 
-            if (diasVencidos <= 0)
-            {
-                ValorAtualizado = Valor;
-                return;
-            }
-
             // Converte o valor para decimal considerando os dois últimos dígitos como centavos
             decimal valorOriginal = Valor / 100m;
 
             // Converte os valores de multa e juro para decimais (por exemplo, 200 para 2.00%)
-            decimal taxaMulta = int.Parse(opcoes.Multa) / 100m;
-            decimal taxaJuro  = int.Parse(opcoes.Juro) / 100m;
+            decimal taxaMulta = int.Parse(opcoes.Multa.Porcentagem) / 100m;
+            decimal taxaJuro = int.Parse(opcoes.Juro.Porcentagem) / 100m / 30m;
 
             // Calcula o valor da multa e do juro
-            decimal valorMulta = valorOriginal * (taxaMulta / 100);
-            decimal valorJuro  = (valorOriginal * (taxaJuro / 100)) * diasVencidos;
+            decimal valorMulta = 0;
+            // Só inclui a multa, se a data atual for maior ou igual à data de aplicação da multa
+            DateTime dataMulta = dataVencimento.AddDays(double.Parse(opcoes?.Multa?.Dias ?? "0"));
+
+            if (DateTime.Now.Date >= dataMulta)
+            {
+                valorMulta = valorOriginal * (taxaMulta / 100);
+            }
+
+            decimal valorJuro = (valorOriginal * (taxaJuro / 100)) * diasVencidos;
 
             // Atualiza o valor atualizado com o valor original, multa e juro
             ValorAtualizado = (int)((valorOriginal + valorMulta + valorJuro) * 100);
@@ -64,8 +69,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         internal bool IsInvalidJurosMulta(PaySDKPagamentoOpcoesViewModel opcoes)
         {
-            return opcoes == null || opcoes.Juro == null || opcoes.Multa == null || 
-                   int.Parse(opcoes.Juro) == 0 && int.Parse(opcoes.Multa) == 0; 
+            return opcoes == null || opcoes.Juro == null || opcoes.Multa == null ||
+                int.Parse(opcoes.Juro.Porcentagem) == 0 && int.Parse(opcoes.Multa.Porcentagem) == 0;
         }
     }
 }

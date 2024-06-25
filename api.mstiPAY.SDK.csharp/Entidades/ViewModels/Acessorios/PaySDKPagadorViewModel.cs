@@ -1,6 +1,9 @@
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDK.csharp.Resources;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
-    public class PaySDKDadosPagadorViewModel
+    public class PaySDKDadosPagadorViewModel: PaySDKNotificavel
     {
         public PaySDKDadosPagadorViewModel() { }
         
@@ -11,6 +14,39 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             Telefone = telefone;
             Email = email;
             Endereco = endereco;
+
+            //Lista de propriedades validaveis
+            AddNotifications(Endereco);
+
+            ExecutaValidacoes();
+        }
+
+        private void ExecutaValidacoes()
+        {
+            if (string.IsNullOrEmpty(Nome))
+            {
+                AddNotification("Pagador.Nome", PaySDKDicionario.LinkDePagamentoPagadorNome);
+            }
+
+            if (string.IsNullOrEmpty(CPFCNPJ))
+            {
+                AddNotification("Pagador.CPF_CNPJ", PaySDKDicionario.LinkDePagamentoPagadorCPF_CNPJ);
+            }
+
+            if (string.IsNullOrEmpty(Telefone))
+            {
+                AddNotification("Pagador.Telefone", PaySDKDicionario.LinkDePagamentoPagadorTelefone);
+            }
+
+            if (string.IsNullOrEmpty(Email))
+            {
+                AddNotification("Pagador.Email", PaySDKDicionario.LinkDePagamentoPagadorEmail);
+            }
+
+            if (Endereco == null)
+            {
+                AddNotification("Pagador.Endereço", PaySDKDicionario.LinkDePagamentoPagadorEndereco);
+            }
         }
 
         public string Nome { get; set; }

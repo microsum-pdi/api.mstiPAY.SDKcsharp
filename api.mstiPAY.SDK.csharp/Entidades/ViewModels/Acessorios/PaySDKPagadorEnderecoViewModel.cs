@@ -1,19 +1,56 @@
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDK.csharp.Resources;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
-    public class PaySDKPagadorEnderecoViewModel
+    public class PaySDKPagadorEnderecoViewModel : PaySDKNotificavel
     {
         public PaySDKPagadorEnderecoViewModel() { }
 
         public PaySDKPagadorEnderecoViewModel(string logradouro, string numero, string complemento, string bairro, string cidadeCodigo, string cidadeDescricao, string uFDescricao, string cEP)
         {
-            Logradouro      = logradouro;
-            Numero          = numero;
-            Complemento     = complemento;
-            Bairro          = bairro;
-            CidadeCodigo    = cidadeCodigo;
+            Logradouro = logradouro;
+            Numero = numero;
+            Complemento = complemento;
+            Bairro = bairro;
+            CidadeCodigo = cidadeCodigo;
             CidadeDescricao = cidadeDescricao;
-            UFDescricao     = uFDescricao;
-            CEP             = cEP;
+            UFDescricao = uFDescricao;
+            CEP = cEP;
+
+            ExecutaValidacoes();
+        }
+
+        private void ExecutaValidacoes()
+        {
+            if (string.IsNullOrEmpty(Logradouro))
+            {
+                AddNotification("Pagador.Endereço.Logradouro", PaySDKDicionario.LinkDePagamentoPagadorEnderecoLogradouro);
+            }
+            if (string.IsNullOrEmpty(Numero) && string.IsNullOrEmpty(Complemento))
+            {
+                AddNotification("Pagador.Endereço.Numero/Complemento", PaySDKDicionario.LinkDePagamentoPagadorEnderecoNumeroOuComplemento);
+            }
+            if (string.IsNullOrEmpty(Bairro))
+            {
+                AddNotification("Pagador.Endereço.Bairro", PaySDKDicionario.LinkDePagamentoPagadorEnderecoBairro);
+            }
+            if (string.IsNullOrEmpty(CidadeCodigo))
+            {
+                AddNotification("Pagador.Endereço.CidadeCodigo", PaySDKDicionario.LinkDePagamentoPagadorEnderecoCidadeCodigo);
+            }
+            if (string.IsNullOrEmpty(CidadeDescricao))
+            {
+                AddNotification("Pagador.Endereço.CidadeDescricao", PaySDKDicionario.LinkDePagamentoPagadorEnderecoCidadeDescricao);
+            }
+            if (string.IsNullOrEmpty(UFDescricao))
+            {
+                AddNotification("Pagador.Endereço.UFDescricao", PaySDKDicionario.LinkDePagamentoPagadorEnderecoUFDescricao);
+            }
+            if (string.IsNullOrEmpty(CEP))
+            {
+                AddNotification("Pagador.Endereço", PaySDKDicionario.LinkDePagamentoPagadorEnderecoCEP);
+            }
         }
 
         public string Logradouro { get; set; }

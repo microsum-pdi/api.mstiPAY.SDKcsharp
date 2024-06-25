@@ -16,7 +16,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
             PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoCreditoOnline = null,
             PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoDebitoOnline = null
             )
-            : base(ambiente, "", pagador, fatura, opcoes)
+            : base(ambiente, pagador, fatura, opcoes)
         {
             TokenClienteAmiPayCriptografadoAes = tokenClienteAmiPayCriptografadoAes;
             Boleto = boleto;

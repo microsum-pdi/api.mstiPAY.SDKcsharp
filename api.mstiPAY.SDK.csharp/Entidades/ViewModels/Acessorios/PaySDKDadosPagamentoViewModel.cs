@@ -1,10 +1,11 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDK.csharp.Resources;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
-    [JsonSchemaExtensionData("example", 
+    [JsonSchemaExtensionData("example",
     @"{
         ""Ambiente"": 1,
         ""Pagador"": {
@@ -24,47 +25,29 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             }
         },
         ""Fatura"": {
-            ""IdFatura"": ""123456789"",
-            ""Descricao"": ""Exemplo"",
-            ""Vencimento"": ""2026-03-23"",
-            ""Valor"": 10000
+            ""IdFatura"": ""ABC45_123415454"",
+            ""Descricao"": ""Descricao da fatura gerada pelo gerador de links de pagamento"",
+            ""Vencimento"": ""2024-04-29"",
+            ""Valor"": ""10000""
         },
         ""Opcoes"": {
             ""Tipos"": [
-                2,
-                0
+                ""Cielo_API_eCommerce"", ""BancoBrasil""
             ],
-            ""Parcelas"": 3,
-            ""Multa"": ""100"",
-            ""Juro"": ""033""
+            ""Parcelas"": 10,
+            ""Multa"": {
+                ""Porcentagem"": ""100"",
+                ""Dias"": ""1""
+            },
+            ""Juro"": {
+                ""Porcentagem"": ""033""
+            }
         }
     }")]
     public class PaySDKDadosPagamentoViewModel : PaySDKNotificavel
     {   
         public EPaySDKTipoAmbiente Ambiente { get; set; }
-
-        /// <summary> 
-        /// URL através da qual o sistema gerador do link de pagamentos será informado sobre quando e como o pagamento da fatura foi efetuado. 
-        /// 
-        /// <para>A amiPay, fará uma requisição do tipo POST, assim que o pagamento for efetuado, no seguinte formato:</para> 
-        /// 
-        /// <para>curl --location --request POST 'http://endereço_notificacao_pagamento_do_sistema_gerador_da_fatura' \</para> 
-        /// <para>--header 'Content-Type: application/json' \</para> 
-        /// <para>--data-raw '{</para> 
-        /// <para>    "IdFatura": "Id_da_Fatura",</para> 
-        /// <para>    "PayID": "6220da0ec912781016a1fa27",</para> 
-        /// <para>    "Data": "yyyy-MM-dd",</para> 
-        /// <para>    "Hora": "hh:mm:ss",</para> 
-        /// <para>    "Valor": "150099",</para> 
-        /// <para>    "Forma": "boleto/credito/debito"</para> 
-        /// <para>}'</para> 
-        /// <para></para> 
-        /// <para>Atenção:</para> 
-        /// <para> - O endpoint não deverá exigir nenhum tipo de autenticação;</para> 
-        /// <para> - Não haverá retentativas de notificação. Portanto o serviço deve estar disponível a maior parte possível do tempo</para> 
-        /// </summary> 
-        public string UrlWebHook { get; set; }  
-        
+       
         public PaySDKDadosPagadorViewModel Pagador { get; set; }
         
         public PaySDKFaturaViewModel Fatura { get; set; }
@@ -73,17 +56,45 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKDadosPagamentoViewModel() { }
 
-        public PaySDKDadosPagamentoViewModel(EPaySDKTipoAmbiente ambiente,
-                                             string urlWebHook,
-                                             PaySDKDadosPagadorViewModel pagador,
-                                             PaySDKFaturaViewModel fatura,
-                                             PaySDKPagamentoOpcoesViewModel opcoes)
+        public PaySDKDadosPagamentoViewModel(
+            EPaySDKTipoAmbiente ambiente,
+            PaySDKDadosPagadorViewModel pagador,
+            PaySDKFaturaViewModel fatura,
+            PaySDKPagamentoOpcoesViewModel opcoes
+        )
         {
-            Ambiente   = ambiente;
-            UrlWebHook = urlWebHook;
-            Pagador    = pagador;
-            Fatura     = fatura;
-            Opcoes     = opcoes;
+            Ambiente = ambiente;
+            Pagador = pagador;
+            Fatura = fatura;
+            Opcoes = opcoes;
+
+            //Lista de propriedades validaveis
+            if (Pagador != null)
+                AddNotifications(Pagador);
+            if (Fatura != null)
+                AddNotifications(Fatura);
+            if (Opcoes != null)
+                AddNotifications(Opcoes);
+
+            ExecutaValidacoes();
+        }
+
+        private void ExecutaValidacoes()
+        {
+            if (Pagador == null)
+            {
+                AddNotification("Pagador", PaySDKDicionario.LinkDePagamentoPagadorNaoInformado);
+            }
+
+            if (Fatura == null)
+            {
+                AddNotification("Fatura", PaySDKDicionario.LinkDePagamentoFaturaNaoInformada);
+            }
+
+            if (Opcoes == null)
+            {
+                AddNotification("Opções", PaySDKDicionario.LinkDePagamentoOpcoesNaoInformadas);
+            }
         }
     }
 
