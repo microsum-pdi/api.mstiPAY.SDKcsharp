@@ -12,10 +12,6 @@ namespace api.mstiPAY.SDK.csharp.Services
         public PaySDKService(PaySDKConfigAmbiente ambienteSDK)
         {
             this.ambienteSDK = ambienteSDK;
-
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
         }
 
         /// <summary>
