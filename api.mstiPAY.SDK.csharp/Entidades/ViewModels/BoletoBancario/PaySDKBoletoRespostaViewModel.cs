@@ -24,6 +24,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
                 var barcode = new Barcode(CodigoBarraNumerico, false, 600, 70);
                 return barcode.GetBase64Image();
             }
-        }
+        }        
     }
 }
