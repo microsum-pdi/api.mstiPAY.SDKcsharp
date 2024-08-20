@@ -4,6 +4,8 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
 using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
@@ -51,14 +53,14 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             try
             {
                 // # Cria uma propriedade no headers com a chave para decodificar.
-                httpClient.AddHeaderContent("ChaveDePagamento", chaveDePagamento);
+                _httpClient.AddHeaderContent("ChaveDePagamento", chaveDePagamento);
 
                 var URL      = Ambiente.BuildUrl($"/api/accessorios/linkdepagamento/chavedepagamento");
                 var response = await GetAsync(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 // # Remove header da instância.
-                httpClient.RemoveHeaderContent("ChaveDePagamento");
+                _httpClient.RemoveHeaderContent("ChaveDePagamento");
 
                 if(!string.IsNullOrEmpty(json))
                     return JsonConvert.DeserializeObject<PaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>>(json);

@@ -1,3 +1,5 @@
+using System;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
     public class PaySDKTransacaoCartaoOnlineCancelamentoViewModel

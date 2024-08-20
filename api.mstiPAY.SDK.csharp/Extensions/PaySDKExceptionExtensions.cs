@@ -1,4 +1,6 @@
-﻿namespace api.mstiEFD.SDK.csharp.Extensions
+﻿using System;
+
+namespace api.mstiEFD.SDK.csharp.Extensions
 {
     public static class PaySDKExceptionExtensions
     {

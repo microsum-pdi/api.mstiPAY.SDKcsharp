@@ -1,11 +1,11 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.Serialization;
 using Flunt.Notifications;
-using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base
 {
-    [ApiExplorerSettings(IgnoreApi = true)]
     [JsonObject(MemberSerialization = MemberSerialization.OptOut)]
     public class PaySDKNotificavel : Notifiable<Notification>
     {

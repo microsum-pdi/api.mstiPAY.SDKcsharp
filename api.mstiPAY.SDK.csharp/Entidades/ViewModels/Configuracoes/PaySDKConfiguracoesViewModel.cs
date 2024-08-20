@@ -41,8 +41,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
     {
         public PaySDKConfiguracoesViewModel()
         {
-            ConfigCartaoOnlineCielo_API_3_0 = new();
-            ConfigAPIBancoDoBrasil          = new();
+            ConfigCartaoOnlineCielo_API_3_0 = new PaySDKConfigCartaoOnlineCielo_API_3_0_VM();
+            ConfigAPIBancoDoBrasil          = new PaySDKConfigAPIBancoDoBrasilVM();
         }
 
         /// <summary>

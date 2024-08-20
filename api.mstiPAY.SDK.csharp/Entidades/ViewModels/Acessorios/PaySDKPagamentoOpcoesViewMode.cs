@@ -1,6 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDK.csharp.Resources;
+using System.Collections.Generic;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
@@ -9,7 +10,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// <summary> 
         /// Tipos de pagamento aceitos 
         /// </summary> 
-        public List<EPaySDKTipoIntegrador>? Tipos { get; set; }
+        public List<EPaySDKTipoIntegrador> Tipos { get; set; }
 
         /// <summary>
         /// Quantidade máxima de parcelas

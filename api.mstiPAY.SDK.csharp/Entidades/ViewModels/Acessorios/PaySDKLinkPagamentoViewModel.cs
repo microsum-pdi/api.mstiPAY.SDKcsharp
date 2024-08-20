@@ -4,11 +4,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
     {
         public PaySDKLinkPagamentoViewModel()
         {
-            Fatura = new();
+            Fatura = new PaySDKFaturaViewModel();
         }
 
-        public PaySDKFaturaViewModel? Fatura { get; set; }
+        public PaySDKFaturaViewModel Fatura { get; set; }
 
-        public string? UrlCheckout { get; set; }
+        public string UrlCheckout { get; set; }
     }
 }

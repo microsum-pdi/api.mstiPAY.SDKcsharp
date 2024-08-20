@@ -1,4 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using System;
 using System.Globalization;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
@@ -8,17 +9,17 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// <summary> 
         /// Atributo identificador da fatura 
         /// </summary> 
-        public string? IdFatura { get; set; }
+        public string IdFatura { get; set; }
 
         /// <summary>
         /// Descrição da fatura. Texto livre informativo para o pagador
         /// </summary>
-        public string? Descricao { get; set; }
+        public string Descricao { get; set; }
 
         /// <summary> 
         /// Data de vencimento da fatura (formato "yyyy-MM-dd") 
         /// </summary> 
-        public string? Vencimento { get; set; }
+        public string Vencimento { get; set; }
 
         /// <summary> 
         /// Valor da fatura (dois últimos caracteres representam os centavos) 
