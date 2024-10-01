@@ -33,13 +33,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         public EPaySDKCartaoOnlineIntegradora? Integradora { get; set; }
 
         [JsonProperty(Order = 3)]
-        public PaySDKCartaoCreditoViewModel? Cartao { get; set; }
+        public PaySDKCartaoCreditoViewModel Cartao { get; set; }
 
         public PaySDKTokenizarCartaoCreditoViewModel() { }
         
         public PaySDKTokenizarCartaoCreditoViewModel(EPaySDKTipoAmbiente? ambiente, 
                                                       EPaySDKCartaoOnlineIntegradora? integradora, 
-                                                      PaySDKCartaoCreditoViewModel? cartao)
+                                                      PaySDKCartaoCreditoViewModel cartao)
         {
             Ambiente    = ambiente;
             Integradora = integradora;

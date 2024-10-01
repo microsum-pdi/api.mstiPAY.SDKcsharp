@@ -1,6 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario;
+using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Interfaces
 {

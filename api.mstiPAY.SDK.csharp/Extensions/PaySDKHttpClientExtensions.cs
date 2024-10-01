@@ -1,4 +1,6 @@
-﻿namespace api.mstiEFD.SDK.csharp.Extensions
+﻿using System.Net.Http;
+
+namespace api.mstiEFD.SDK.csharp.Extensions
 {
     public static class PaySDKHttpClientExtensions
     {

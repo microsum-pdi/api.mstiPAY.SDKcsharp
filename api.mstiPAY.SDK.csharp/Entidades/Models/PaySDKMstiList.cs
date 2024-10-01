@@ -1,4 +1,6 @@
-﻿namespace api.mstiPAY.SDK.csharp.Entidades.Models
+﻿using System.Collections.Generic;
+
+namespace api.mstiPAY.SDK.csharp.Entidades.Models
 {
     public class PaySDKMstiList<T>: List<T>
     {

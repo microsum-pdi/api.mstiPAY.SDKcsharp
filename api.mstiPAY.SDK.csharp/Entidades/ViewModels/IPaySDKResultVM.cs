@@ -1,6 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.Models;
 using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {

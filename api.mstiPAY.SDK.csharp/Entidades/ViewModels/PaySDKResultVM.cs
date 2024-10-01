@@ -1,6 +1,8 @@
 ﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.Models;
 using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
@@ -61,9 +63,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// Retorna o primeiro item da lista "Data", convertido para o tipo passado no parâmetro "T"
         /// </summary>
         /// <returns></returns>
-        public T? GetFirstData()
+        public T GetFirstData()
         {
-            T? Dado = Data.FirstOrDefault();
+            T Dado = Data.FirstOrDefault();
 
             if (Dado != null)
                 return Dado;

@@ -3,6 +3,7 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
 using Newtonsoft.Json;
+using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {

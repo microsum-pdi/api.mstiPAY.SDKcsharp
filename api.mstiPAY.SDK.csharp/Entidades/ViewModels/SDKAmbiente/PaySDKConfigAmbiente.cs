@@ -1,3 +1,5 @@
+using System.Net.Http;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
     public class PaySDKConfigAmbiente
@@ -18,7 +20,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public string BuildUrl(string externalUrl)
         {
-            if(URL.EndsWith('/') && externalUrl.StartsWith('/'))
+            if(URL.EndsWith("/") && externalUrl.StartsWith("/"))
                 URL = URL.Remove(URL.Length - 1);
 
             return $"{URL}{externalUrl}";
@@ -29,5 +31,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             return !string.IsNullOrEmpty(ApiKey) &&
                    !string.IsNullOrEmpty(URL)    ;
         }
+
+        public HttpClient HttpClient { get; set; }
     }
 }

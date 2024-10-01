@@ -4,49 +4,52 @@ using api.mstiPAY.SDK.csharp.Resources;
 using api.mstiEFD.SDK.csharp.Extensions;
 using Newtonsoft.Json;
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
-using Microsoft.Extensions.DependencyInjection;
+using System.Threading.Tasks;
+using System.Net.Http;
+using System;
 
 namespace api.mstiPAY.SDK.csharp.Services.Shared
 {
     public class PaySDKHttpService
     {
-        protected readonly HttpClient httpClient;
+        protected readonly HttpClient _httpClient;
         protected readonly PaySDKConfigAmbiente ambienteSDK;
 
         public PaySDKHttpService(PaySDKConfigAmbiente ambiente)
         {
             ambienteSDK = ambiente;
             ValidaAmbiente(ambiente);
-            IServiceCollection services = new ServiceCollection();
-
-            services.AddHttpClient();
-
-            var serviceProvider   = services.BuildServiceProvider();
-            var HttpClientFactory = serviceProvider.GetService<IHttpClientFactory>();
-
-            httpClient = HttpClientFactory.CreateClient();
+           
+            if(ambiente.HttpClient == null)
+            {
+                _httpClient = new HttpClient();
+            }
+            else
+            {
+                _httpClient = ambiente.HttpClient;
+            }
         }
 
         protected async Task<HttpResponseMessage> PostAsync<T>(T data, string url)
         {
-            return await httpClient.SendAsync(ConfigHeaderBodyContent(data, "POST", url));
+            return await _httpClient.SendAsync(ConfigHeaderBodyContent(data, "POST", url));
         }
 
         protected async Task<HttpResponseMessage> DeleteAsync(string url)
         {
             ConfigHeaderUrlRequest();
-            return await httpClient.DeleteAsync(url);
+            return await _httpClient.DeleteAsync(url);
         }
 
         protected async Task<HttpResponseMessage> GetAsync(string url)
         {
             ConfigHeaderUrlRequest();
-            return await httpClient.GetAsync(url);
+            return await _httpClient.GetAsync(url);
         }
 
         protected async Task<HttpResponseMessage> PutAsync<T>(T data, string url)
         {
-            return await httpClient.SendAsync(ConfigHeaderBodyContent(data, "PUT", url));
+            return await _httpClient.SendAsync(ConfigHeaderBodyContent(data, "PUT", url));
         }
 
         protected void ValidaAmbiente(PaySDKConfigAmbiente ambiente)
@@ -57,9 +60,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Shared
 
         private void ConfigHeaderUrlRequest()
         {
-            httpClient.DefaultRequestHeaders.Accept.Clear();
-            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            httpClient.AddXApiKey(ambienteSDK.ApiKey);
+            _httpClient.DefaultRequestHeaders.Accept.Clear();
+            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            _httpClient.AddXApiKey(ambienteSDK.ApiKey);
         }
 
         private HttpRequestMessage ConfigHeaderBodyContent<T>(T data, string verb, string url)

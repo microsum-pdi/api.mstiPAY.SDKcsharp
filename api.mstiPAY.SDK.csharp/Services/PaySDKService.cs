@@ -2,6 +2,7 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Resources;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Services;
+using System;
 
 namespace api.mstiPAY.SDK.csharp.Services
 {
