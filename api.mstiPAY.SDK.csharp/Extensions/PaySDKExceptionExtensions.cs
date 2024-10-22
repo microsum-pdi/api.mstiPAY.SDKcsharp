@@ -7,14 +7,18 @@ namespace api.mstiEFD.SDK.csharp.Extensions
         /// <summary>
         /// Obtém todas as messagens de erro das InnerException encadeadas
         /// </summary>
-        /// <param name="e">InnerException</param>
         /// <returns>retorna a ultima mensagem</returns>
-        public static string GetAllInnerExceptionMessage(this Exception e)
+        public static string PayGetAllInnerExceptionMessages(this Exception ex)
         {
-            if (e?.InnerException == null)
-                return e?.Message;
+            if (ex == null) { return ""; }
+            if (ex?.InnerException == null)
+            {
+                return ex?.Message;
+            }
             else
-                return e?.Message + "\n" + GetAllInnerExceptionMessage(e?.InnerException);
+            {
+                return ex?.Message + "\n" + PayGetAllInnerExceptionMessages(ex?.InnerException);
+            }
         }
     }
 }
