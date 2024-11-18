@@ -9,7 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Path = System.IO.Path;
 
-namespace api.mstiEFD.SDK.csharp.Extensions
+namespace api.mstiPAY.SDK.csharp.Extensions
 {
     public static class PaySDKStringExtensions
     {
