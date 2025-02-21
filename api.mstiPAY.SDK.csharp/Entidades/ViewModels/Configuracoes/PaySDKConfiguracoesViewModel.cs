@@ -1,48 +1,70 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
     [JsonSchemaExtensionData("example",
-@"{
- ""UrlNotificacaoQuitacao"": ""http://192.168.1.250:8080/msti.newpro.WSSecurity/api/gruposempresariais/estabelecimentos/Faturas/webhook"",
- ""ConfigCartaoOnlineCielo_API_3_0"":{
-         ""MerchantId"": ""4677aec3-9703-4e4e-a5a1-5ea0a23b282c"",
-         ""MerchantKey"": ""HYXVNJZMBIQDHCYVTDKYTXISIWEWGAGRWRDGBQLY""
-       },
-      ""ConfigAPIBancoDoBrasil"": {      
-        ""Homologacao"": {
-            ""NumeroConvenio"": ""3128557"",
-            ""NumeroCarteira"": ""17"",
-            ""NumeroVariacaoCarteira"": ""35"",
-            ""CodigoModalidade"": ""1"",
-            ""Agencia"": ""452"",
-            ""Conta"": ""123873"",
-            ""Application_key"": ""835f0bce1b8a7dbaf5a6e55a0ddea4ad"",
-            ""Client_id"": ""eyJpZCI6ImY3ZCIsImNvZGlnb1B1YmxpY2Fkb3IiOjAsImNvZGlnb1NvZnR3YXJlIjo3NTAwMiwic2VxdWVuY2lhbEluc3RhbGFjYW8iOjF9"",
-            ""Client_secret"": ""eyJpZCI6ImI2OTJmZTEtY2Q1MC00YWRlLThmYjAtNTMxZDkwNTAzZDM3MDAiLCJjb2RpZ29QdWJsaWNhZG9yIjowLCJjb2RpZ29Tb2Z0d2FyZSI6NzUwMDIsInNlcXVlbmNpYWxJbnN0YWxhY2FvIjoxLCJzZXF1ZW5jaWFsQ3JlZGVuY2lhbCI6MSwiYW1iaWVudGUiOiJob21vbG9nYWNhbyIsImlhdCI6MTY5NTgxODM4MzM0N30"",
-            ""NumeroProximaCobranca"": 3200000433
+    @"{
+        ""UrlNotificacaoQuitacao"": ""http://192.168.1.250:8080/msti.newpro.WSSecurity/api/gruposempresariais/estabelecimentos/Faturas/webhook"",
+        ""ConfigCartaoOnlineCielo_API_3_0"":{
+            ""MerchantId"": ""4677aec3-9703-4e4e-a5a1-5ea0a23b282c"",
+            ""MerchantKey"": ""HYXVNJZMBIQDHCYVTDKYTXISIWEWGAGRWRDGBQLY""
         },
-        ""Producao"": {
-            ""NumeroConvenio"": ""3128557"",
-            ""NumeroCarteira"": ""17"",
-            ""NumeroVariacaoCarteira"": ""35"",
-            ""CodigoModalidade"": ""1"",
-            ""Agencia"": ""452"",
-            ""Conta"": ""123873"",
-            ""Application_key"": ""string"",
-            ""Client_id"": ""string"",
-            ""Client_secret"": ""string"",
-            ""NumeroProximaCobranca"": 1
-         }
-      }	   
-     }")]
+        ""ConfigAPIBancoDoBrasil"": {      
+            ""Homologacao"": {
+                ""NumeroConvenio"": ""3128557"",
+                ""NumeroCarteira"": ""17"",
+                ""NumeroVariacaoCarteira"": ""35"",
+                ""CodigoModalidade"": ""1"",
+                ""Agencia"": ""452"",
+                ""Conta"": ""123873"",
+                ""Application_key"": ""835f0bce1b8a7dbaf5a6e55a0ddea4ad"",
+                ""Client_id"": ""eyJpZCI6ImY3ZCIsImNvZGlnb1B1YmxpY2Fkb3IiOjAsImNvZGlnb1NvZnR3YXJlIjo3NTAwMiwic2VxdWVuY2lhbEluc3RhbGFjYW8iOjF9"",
+                ""Client_secret"": ""eyJpZCI6ImI2OTJmZTEtY2Q1MC00YWRlLThmYjAtNTMxZDkwNTAzZDM3MDAiLCJjb2RpZ29QdWJsaWNhZG9yIjowLCJjb2RpZ29Tb2Z0d2FyZSI6NzUwMDIsInNlcXVlbmNpYWxJbnN0YWxhY2FvIjoxLCJzZXF1ZW5jaWFsQ3JlZGVuY2lhbCI6MSwiYW1iaWVudGUiOiJob21vbG9nYWNhbyIsImlhdCI6MTY5NTgxODM4MzM0N30"",
+                ""NumeroProximaCobranca"": 3200000433
+            },
+            ""Producao"": {
+                ""NumeroConvenio"": ""3128557"",
+                ""NumeroCarteira"": ""17"",
+                ""NumeroVariacaoCarteira"": ""35"",
+                ""CodigoModalidade"": ""1"",
+                ""Agencia"": ""452"",
+                ""Conta"": ""123873"",
+                ""Application_key"": ""string"",
+                ""Client_id"": ""string"",
+                ""Client_secret"": ""string"",
+                ""NumeroProximaCobranca"": 1
+            }
+       },
+       ""ConfigAPIBradesco"": {
+            ""Homologacao"": {
+                ""Id_organizacao"": ""731683089484291"",
+                ""Client_key"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
+                ""Client_secret"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
+                ""Carteira"": ""09"",
+                ""Agencia"": ""2856"",
+                ""Conta"": ""222652-9"",
+                ""nuNegociacao"": ""285600000000222652""
+            },
+            ""Producao"": {
+                ""Id_organizacao"": ""string"",
+                ""Client_key"": ""string"",
+                ""Client_secret"": ""string"",
+                ""Carteira"": ""09"",
+                ""Agencia"": ""2856"",
+                ""Conta"": ""222652-9"",
+                ""nuNegociacao"": ""285600000000222652""
+            }
+       }
+    }")]
     public class PaySDKConfiguracoesViewModel : PaySDKNotificavel
     {
         public PaySDKConfiguracoesViewModel()
         {
             ConfigCartaoOnlineCielo_API_3_0 = new PaySDKConfigCartaoOnlineCielo_API_3_0_VM();
             ConfigAPIBancoDoBrasil          = new PaySDKConfigAPIBancoDoBrasilVM();
+            ConfigAPIBradesco               = new PaySDKConfigAPIBradescoViewModel();
         }
 
         /// <summary>
@@ -54,6 +76,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         public PaySDKConfigCartaoOnlineCielo_API_3_0_VM ConfigCartaoOnlineCielo_API_3_0 { get; set; }
 
         public PaySDKConfigAPIBancoDoBrasilVM ConfigAPIBancoDoBrasil { get; set; }
+
+        public PaySDKConfigAPIBradescoViewModel ConfigAPIBradesco { get; set; }
 
         public bool IsValid()
         {

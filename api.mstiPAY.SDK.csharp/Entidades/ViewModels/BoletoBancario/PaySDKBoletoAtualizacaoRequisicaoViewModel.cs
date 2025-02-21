@@ -2,7 +2,7 @@ using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
-    [JsonSchemaExtensionData("example", 
+    [JsonSchemaExtensionData("example",
     @"{
         ""IdTransacao"": ""61fa98432551a6a5cac06640"",
         ""Ambiente"": ""Homologação"",
@@ -64,12 +64,22 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
             ""TipoInscricao"": 1,
             ""NumeroInscricao"": ""96050176876"",
             ""Nome"": ""VALERIO DE AGUIAR ZORZATO"",
-            ""Endereco"": ""Avenida Dias Gomes 1970"",
-            ""Cep"": ""77458000"",
-            ""Cidade"": ""Sucupira"",
-            ""Bairro"": ""Centro"",
-            ""Uf"": ""TO"",
-            ""Telefone"": ""63987654321""
+            ""Telefone"": ""63987654321"",
+            ""Email"": ""emailcliente@gmail.com.br"",
+            ""Endereco"": {
+                ""Logradouro"": ""Avenida Dias Gomes"",
+                ""Numero"": ""197"",
+                ""Complemento"": ""Quadra 77"",
+                ""Bairro"": ""Centro"",
+                ""CidadeCodigo"": ""5208707"",
+                ""CidadeDescricao"": ""Goiania"",
+                ""UFDescricao"": ""Goiás"",
+                ""UFCodigo"": ""5208905"",
+                ""Cep"": ""77458000"",
+                ""PaisCodigo"": ""1058"",
+                ""PaisDescricao"": ""Brasil"",
+                ""UFSigla"": ""GO""
+            }
         },
         ""BeneficiarioFinal"": {
             ""TipoInscricao"": 2,

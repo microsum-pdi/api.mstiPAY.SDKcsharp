@@ -1,70 +1,8 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using Newtonsoft.Json;
-using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
-    [JsonSchemaExtensionData("exemple", 
-    @"
-    {
-        ""Ambiente"": ""Homologação"",
-        ""Banco"": ""BancoBrasil"",
-        ""DataEmissao"": ""2023-09-28"",
-        ""DataVencimento"": ""2023-11-15"",
-        ""ValorOriginal"": 12345,
-        ""ValorAbatimento"": 1234,
-        ""QuantidadeDiasProtesto"": 0,
-        ""QuantidadeDiasNegativacao"": 0,
-        ""IndicadorAceiteTituloVencido"": ""S"",
-        ""NumeroDiasLimiteRecebimento"": 0,
-        ""CodigoAceite"": ""A"",
-        ""IndicadorPermissaoRecebimentoParcial"": ""N"",
-        ""NumeroTituloBeneficiario"": ""11PL39321422847"",
-        ""CampoUtilizacaoBeneficiario"": ""TESTE"",
-        ""NumeroTituloCliente"": """",
-        ""MensagemBloquetoOcorrencia"": ""Texto livre beneficiário para ser impresso no boleto"",
-        ""Desconto"": {
-            ""Tipo"": 2,
-            ""DataExpiracao"": ""2023-10-15"",
-            ""Porcentagem"": 700
-        },
-        ""SegundoDesconto"": {
-            ""DataExpiracao"": ""2023-10-20"",
-            ""Porcentagem"": ""600""
-        },
-        ""TerceiroDesconto"": {
-            ""DataExpiracao"": ""2023-10-30"",
-            ""Porcentagem"": ""500""
-        },
-        ""JurosMora"": {
-            ""Tipo"": 2,
-            ""Porcentagem"": ""500""
-        },
-        ""Multa"": {
-            ""Tipo"": 2,
-            ""Data"": ""2023-11-16"",
-            ""Porcentagem"": ""500""
-        },
-        ""IdFatura"": ""Numero_Da_Fatura"",
-        ""Pagador"": {
-            ""TipoInscricao"": 1,
-            ""NumeroInscricao"": ""96050176876"",
-            ""Nome"": ""VALERIO DE AGUIAR ZORZATO"",
-            ""Endereco"": ""Avenida Dias Gomes 1970"",
-            ""Cep"": ""77458000"",
-            ""Cidade"": ""Sucupira"",
-            ""Bairro"": ""Centro"",
-            ""Uf"": ""TO"",
-            ""Telefone"": ""63987654321""
-        },
-        ""BeneficiarioFinal"": {
-            ""TipoInscricao"": 2,
-            ""NumeroInscricao"": ""98959112000179"",
-            ""Nome"": ""Dirceu Borboleta""
-        },
-        ""IndicadorPix"": ""S""
-        }
-    ")]
     public class PaySDKBoletoRequisicaoViewModel
     {
         [JsonProperty(Order = 1)]
@@ -104,6 +42,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// </summary> 
         [JsonProperty(Order = 6)]
         public int ValorAbatimento { get; set; }
+
+        /// <summary>
+        /// Valor do IOF (Imposto sobre Operações Financeiras)
+        /// </summary>
+        [JsonProperty(Order = 29)]
+        public long IOF { get; set; }
 
         /// <summary>
         /// Quantos dias após a data de vencimento do boleto para iniciar o processo de cobrança através de protesto. (valor inteiro >= 0).
@@ -154,6 +98,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string IndicadorPermissaoRecebimentoParcial { get; set; }
 
         /// <summary>
+        /// No Bradesco é obrigatório informar quando 'IndicadorPermissaoRecebimentoParcial' = 'S'
+        /// </summary>
+        public int QuantidadeDePagamentosParciais { get; set; }
+
+        /// <summary>
         /// Número de identificação do boleto (correspondente ao SEU NÚMERO), no formato STRING (Limitado a 15 caracteres - Letras Maiúsculas).
         /// </summary>
         [JsonProperty(Order = 13)]
@@ -166,7 +115,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string CampoUtilizacaoBeneficiario { get; set; }
 
         /// <summary>
-        /// Número de identificação do boleto (correspondente ao NOSSO NÚMERO). Gerado automaticamente pela API. Não deve ser preenchido na geração de novas cobranças.
+        /// Número de identificação do boleto (correspondente ao NOSSO NÚMERO)
+        /// <para>No Banco do Brasil, é gerado automaticamente pela API. Não deve ser preenchido na geração de novas cobranças.</para>
+        /// <para>No Bradesco, pode ser informado pelo cliente ou gerado pelo banco.</para>
         /// </summary>
         [JsonProperty(Order = 15)]
         public string NumeroTituloCliente { get; set; }
@@ -210,22 +161,31 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         [JsonProperty(Order = 21)]
         public PaySDKBoletoMulta Multa { get; set; }
 
+        [JsonProperty(Order = 22)]
+        public PaySDKBoletoBonificacao Bonificacao { get; set; }
+
         /// <summary>
         /// Número da fatura - Número de controle do cliente
         /// </summary>
-        [JsonProperty(Order = 22)]
+        [JsonProperty(Order = 23)]
         public string IdFatura { get; set; }
 
         /// <summary>
         /// Informações do pagador do boleto
         /// </summary>
-        [JsonProperty(Order = 23)]
+        [JsonProperty(Order = 24)]
         public PaySDKBoletoPagador Pagador { get; set; }
+        
+        /// <summary>
+        /// Informações do sacador/avalista do boleto
+        /// </summary>
+        [JsonProperty(Order = 25)]
+        public PaySDKBoletoPagador SacadorAvalista { get; set; }
 
         /// <summary>
         /// Informações do beneficiário. Quem receberá o valor da cobrança
         /// </summary>
-        [JsonProperty(Order = 24)]
+        [JsonProperty(Order = 26)]
         public PaySDKBoletoBeneficiarioFinal BeneficiarioFinal { get; set; }
 
         /// <summary> 
@@ -233,8 +193,15 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>'S' - QRCODE DINAMICO</para> 
         /// <para>'N' - SEM PIX; OUTRO - SEM PIX</para> 
         /// </summary> 
-        [JsonProperty(Order = 25)]
+        [JsonProperty(Order = 27)]
         public string IndicadorPix { get; set; }
+
+        /// <summary>
+        /// Prazo para baixa automática da cobrança
+        /// <para>No Bradesco para uso do campo Decurso de prazo “tipoPrazoDecursoTres” na requisição, o indicador no contrato de cobrança precisa estar cadastrado como ZERO.</para>
+        /// </summary>
+        [JsonProperty(Order = 28)]
+        public string PrazoDecurso { get; set; }
 
         public PaySDKBoletoRequisicaoViewModel() { }
     }
@@ -291,11 +258,16 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public int Tipo { get; set; }
 
         /// <summary>
-        /// Se tipo = 2, definir uma porcentagem de juros >= 000 ((dois últimos caracteres representam os centavos)
-        /// 
-        /// <para>Ex.: "15700" => "R$ 157,00"</para> 
+        /// Data a partir da qual será calculado juros, no formato "yyyy-MM-dd"
+        /// <para>No Bradesco, não pode ter um intervalo maior que 100 dias após a Data de Vencimento</para>
         /// </summary>
         [JsonProperty(Order = 2)]
+        public string Data { get; set; }
+
+        /// <summary>
+        /// Se tipo = 2, definir uma porcentagem de juros >= 000 ((dois últimos caracteres representam as casas decimais)
+        /// </summary>
+        [JsonProperty(Order = 3)]
         public string Porcentagem { get; set; }
 
         /// <summary>
@@ -303,7 +275,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// 
         /// <para>Ex.: "15700" => "R$ 157,00"</para> 
         /// </summary>
-        [JsonProperty(Order = 3)]
+        [JsonProperty(Order = 4)]
         public string Valor { get; set; }
     }
 
@@ -329,12 +301,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         /// <summary>
         /// Se tipo > 0, Definir uma data de multa, no formato "yyyy-MM-dd"
+        /// <para>No Bradesco, não pode ter um intervalo maior que 100 dias após a Data de Vencimento</para>
         /// </summary>
         [JsonProperty(Order = 2)]
         public string Data { get; set; }
 
         /// <summary>
-        /// Se tipo = 2, definir porcentagem >= 0.00 (formato decimal separado por ".").
+        /// Se tipo = 2, definir uma porcentagem de multa >= 000 ((dois últimos caracteres representam as casas decimais)
         /// </summary>
         [JsonProperty(Order = 3)]
         public string Porcentagem { get; set; }
@@ -344,6 +317,23 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// </summary>
         [JsonProperty(Order = 4)]
         public string Valor { get; set; }
+    }
+
+    public class PaySDKBoletoBonificacao
+    {
+        /// <summary>
+        /// Para o Bradesco Fixo “2” – dias úteis
+        /// </summary>
+        public int Prazo { get; set; }
+
+        public string Porcentagem { get; set; }
+
+        public string Valor { get; set; }
+
+        /// <summary>
+        /// Data Limite para Bonificação (formato "yyyy-MM-dd").
+        /// </summary>
+        public string Data { get; set; }
     }
 
     public class PaySDKBoletoPagador
@@ -370,40 +360,44 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string Nome { get; set; }
 
         /// <summary>
-        /// Endereço do pagador.
-        /// </summary>public string Endereco { get; set; }
-        [JsonProperty(Order = 4)]
-        public string Endereco { get; set; }
-
-        /// <summary>
-        /// Código postal do pagador.
-        /// </summary>public string Endereco { get; set; }
-        [JsonProperty(Order = 5)]
-        public string Cep { get; set; }
-
-        /// <summary>
-        /// Cidade do pagador.
-        /// </summary>
-        [JsonProperty(Order = 6)]
-        public string Cidade { get; set; }
-
-        /// <summary>
-        /// Bairro do pagador.
-        /// </summary>
-        [JsonProperty(Order = 7)]
-        public string Bairro { get; set; }
-
-        /// <summary>
-        /// Sigla do unidade federativa em que o pagador vive.
-        /// </summary>
-        [JsonProperty(Order = 8)]
-        public string Uf { get; set; }
-
-        /// <summary>
-        /// Número de telefone do pagador.
+        /// Número de telefone do pagador
+        /// <para>No Bradesco, utilizar formato: 62991234567</para>
         /// </summary>
         [JsonProperty(Order = 9)]
         public string Telefone { get; set; }
+
+        public string Email { get; set; }
+
+        public EnderecoVM Endereco { get; set;}
+    }
+
+    public class EnderecoVM
+    {
+        public string TipoEndereco { get; set; }
+
+        public string Logradouro { get; set; }
+
+        public string Numero { get; set; }
+
+        public string Complemento { get; set; }
+
+        public string Bairro { get; set; }
+
+        public string CidadeCodigo { get; set; }
+
+        public string CidadeDescricao { get; set; }
+
+        public string UFDescricao { get; set; }
+
+        public string UFCodigo { get; set; }
+
+        public string Cep { get; set; }
+
+        public string PaisCodigo { get; set; }
+
+        public string PaisDescricao { get; set; }
+
+        public string UFSigla { get; set; }
     }
 
     public class PaySDKBoletoBeneficiarioFinal
@@ -415,7 +409,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>2 - CNPJ</para> 
         /// </summary> 
         [JsonProperty(Order = 1)]
-        public int TipoInscricao { get; set; }
+        public string TipoInscricao { get; set; }
 
         /// <summary>
         /// Número de registro do beneficiário final. Para o tipo = 1, informar numero do CPF. Para o tipo = 2, informar numero do CNPJ.
