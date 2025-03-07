@@ -138,13 +138,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o segundo desconto
         /// </summary>
         [JsonProperty(Order = 18)]
-        public PaySDKBoletoDescontoBase SegundoDesconto { get; set; }
+        public PaySDKBoletoDescontoPadrao SegundoDesconto { get; set; }
 
         /// <summary>
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o terceiro desconto
         /// </summary>
         [JsonProperty(Order = 19)]
-        public PaySDKBoletoDescontoBase TerceiroDesconto { get; set; }
+        public PaySDKBoletoDescontoPadrao TerceiroDesconto { get; set; }
 
         /// <summary> 
         /// Código utilizado pela FEBRABAN para identificar o tipo de taxa de juros, sendo: 
@@ -213,6 +213,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Como o desconto será concedido
+        /// <para>NO BRADESCO:</para>
+        /// <para>1 - VALOR</para>
+        /// <para>2 - PERCENTUAL</para>
+        /// <para>NO BANCO DO BRASIL:</para>
         /// <para>0 - SEM DESCONTO</para> 
         /// <para>1 - VLR FIXO ATE A DATA INFORMADA</para> 
         /// <para>2 - PERCENTUAL ATE A DATA INFORMADA</para> 
@@ -246,9 +250,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     public class PaySDKBoletoJurosMora
     {
         /// <summary> 
-        /// Código utilizado pela FEBRABAN para identificar o tipo de taxa de juros.
-        /// 
-        /// <para>Domínios: </para> 
+        /// Tipo de taxa de juros.
+        /// <para>NO BRADESCO: </para>
+        /// <para>1 - VALOR;</para>
+        /// <para>2 - PERCENTUAL;</para>
+        /// <para>NO BANCO DO BRASIL: </para> 
         /// <para>0 - DISPENSAR;</para> 
         /// <para>1 - VALOR DIA ATRASO;</para> 
         /// <para>2 - TAXA MENSAL;</para> 
@@ -291,6 +297,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Como a multa será concedida, inteiro >= 0. 
+        /// <para>NO BRADESCO:</para>
+        /// <para>1 - VALOR</para>
+        /// <para>2 - PERCENTUAL</para>
+        /// <para>NO BANCO DO BRASIL:</para>
         /// <para>0 - DISPENSAR</para> 
         /// <para>1 - VALOR DIA ATRASO</para>  
         /// <para>2 - TAXA MENSAL</para> 
@@ -391,6 +401,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         public string UFCodigo { get; set; }
 
+        /// <summary>
+        /// No Bradesco, Deve ser preechido no formato (11122333)
+        /// </summary>
         public string Cep { get; set; }
 
         public string PaisCodigo { get; set; }

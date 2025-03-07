@@ -19,8 +19,6 @@
             public string Agencia { get; set; }
 
             public string Conta { get; set; }
-
-            public string NuNegociacao { get; set; }
         }
     }
 }

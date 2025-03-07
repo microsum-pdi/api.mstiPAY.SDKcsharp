@@ -1,7 +1,8 @@
-using System.Runtime.Serialization;
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario;
 using NetBarcode;
 using Newtonsoft.Json;
+using System.Runtime.Serialization;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
@@ -98,9 +99,15 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public PaySDKRespostaConsultaBoletoCobrancaBancoBrasilViewModel DetalhePagamentoBaixaBancoBrasil { get; set; }
 
         /// <summary>
-        /// Número da fatura - Número de controle do cliente
+        /// Detalhamento de ações específicas para boletos de cobrança do Bradesco
         /// </summary>
         [JsonProperty(Order = 21)]
+        public RespostaConsultaBoletoBradescoViewModel DetalhePagamentoBaixaBradesco { get; set; }
+
+        /// <summary>
+        /// Número da fatura - Número de controle do cliente
+        /// </summary>
+        [JsonProperty(Order = 22)]
         public string IdFatura { get; set; }
 
         public class BeneficiarioOutputViewModel
@@ -111,18 +118,19 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
             [JsonProperty(Order = 2)]
             public string ContaCorrente { get; set; }
 
-            [JsonProperty(Order = 10)]
+            [JsonProperty(Order = 3)]
             public string IndicadorComprovacao { get; set; }
 
-            [JsonProperty(Order = 11)]
+            [JsonProperty(Order = 4)]
             public string Nome { get; set; }
 
-            [JsonProperty(Order = 12)]
+            [JsonProperty(Order = 5)]
             public string TipoInscricao { get; set; }
 
-            [JsonProperty(Order = 3)]
+            [JsonProperty(Order = 6)]
             public string NumeroInscricao { get; set; }
 
+            [JsonProperty(Order = 7)]
             public EnderecoVM Endereco { get; set; }
         }
 
