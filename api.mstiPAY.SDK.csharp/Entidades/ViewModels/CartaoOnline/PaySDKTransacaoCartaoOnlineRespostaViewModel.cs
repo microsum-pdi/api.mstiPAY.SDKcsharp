@@ -1,3 +1,4 @@
+using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
@@ -9,6 +10,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// é por meio deste id que o cliente da API consultará o status da solicitação
         /// </summary>
         [JsonProperty(Order = 1)]
+        [BsonIgnore]
         public string IdTransacao { get; set; }
 
         /// <summary>

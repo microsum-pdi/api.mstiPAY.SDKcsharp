@@ -1,5 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
 using NetBarcode;
 using Newtonsoft.Json;
 using System.Runtime.Serialization;
@@ -13,6 +15,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// é por meio deste id que o cliente da API consultará o status da solicitação
         /// </summary>
         [JsonProperty(Order = -1)]
+        [BsonIgnore]
         public string IdTransacao { get; set; }
 
         [JsonProperty(Order = 0)]
@@ -29,13 +32,15 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         }
 
         [JsonProperty(Order = 1)]
+        [BsonRepresentation(BsonType.String)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
-
         [JsonProperty(Order = 2)]
+        [BsonRepresentation(BsonType.String)]
         public EPaySDKSituacaoBoletoCobranca Situacao { get; set; }
 
         [JsonProperty(Order = 3)]
+        [BsonRepresentation(BsonType.String)]
         public EPaySDKBancoBoleto Banco { get; set; }
 
         /// <summary>

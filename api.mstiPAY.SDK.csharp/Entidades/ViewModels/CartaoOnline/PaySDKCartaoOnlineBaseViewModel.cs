@@ -1,5 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using MongoDB.Bson.Serialization.Attributes;
+using MongoDB.Bson;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
@@ -7,18 +9,21 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
     public abstract class PaySDKCartaoOnlineBaseViewModel : PaySDKNotificavel
     {
         [JsonProperty(Order = 2)]
+        [BsonRepresentation(BsonType.String)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
         /// <summary>
         /// Integradora que processará a transação
         /// </summary>
         [JsonProperty(Order = 3)]
+        [BsonRepresentation(BsonType.String)]
         public EPaySDKCartaoOnlineIntegradora? Integradora { get; set; }
 
         /// <summary>
         /// Situação atual da transação
         /// </summary>
         [JsonProperty(Order = 4)]
+        [BsonRepresentation(BsonType.String)]
         public EPaySDKSituacaoCartaoOnline? Situacao { get; set; }
 
         /// <summary>
