@@ -138,23 +138,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o segundo desconto
         /// </summary>
         [JsonProperty(Order = 18)]
-        public PaySDKBoletoDescontoPadrao SegundoDesconto { get; set; }
+        public PaySDKBoletoDescontoBase SegundoDesconto { get; set; }
 
         /// <summary>
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o terceiro desconto
         /// </summary>
         [JsonProperty(Order = 19)]
-        public PaySDKBoletoDescontoPadrao TerceiroDesconto { get; set; }
+        public PaySDKBoletoDescontoBase TerceiroDesconto { get; set; }
 
-        /// <summary> 
-        /// Código utilizado pela FEBRABAN para identificar o tipo de taxa de juros, sendo: 
-        /// <para>0 - DISPENSAR</para> 
-        /// <para>1 - VALOR DIA ATRASO</para> 
-        /// <para>2 - TAXA MENSAL</para> 
-        /// <para>3 - ISENTO</para> 
-        /// Se informado ‘0’ (zero) ou ‘3’ (três), os campos “PERCENTUAL DE JUROS DO TÍTULO” e “VALOR DO JUROS DO TÍTULO” não devem ser informados ou ser informados igual a ‘0’ (zero). 
-        /// O valor de juros e multa incidem sobre o valor atual do boleto(valor do boleto - valor de abatimento). 
-        /// </summary> 
         [JsonProperty(Order = 20)]
         public PaySDKBoletoJurosMora JurosMora { get; set; }
 
@@ -206,9 +197,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public PaySDKBoletoRequisicaoViewModel() { }
     }
 
-    /// <summary>
-    /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança.
-    /// </summary>
     public class PaySDKBoletoDescontoPadrao : PaySDKBoletoDescontoBase
     {
         /// <summary> 
@@ -231,26 +219,26 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <summary>
         /// Se tipo > 0, Definir uma data de expiração do desconto, no formato "yyyy-MM-dd".
         /// </summary>
-        [JsonProperty(Order = 2)]
+        [JsonProperty(Order = 1)]
         public string DataExpiracao { get; set; }
 
         /// <summary>
-        /// Se tipo = 2, definir uma porcentagem de desconto >= 000, (sem casas decimais. Dois últimos caracteres simbolizam os centavos).
+        /// Se tipo = 2, definir uma porcentagem de desconto >= 000 (dois últimos caracteres representam as casas decimais).
         /// </summary>
-        [JsonProperty(Order = 3)]
+        [JsonProperty(Order = 2)]
         public string Porcentagem { get; set; }
 
         /// <summary>
         /// Se tipo = 1, definir um valor de desconto >= 000, (sem casas decimais. Dois últimos caracteres simbolizam os centavos).
         /// </summary>
-        [JsonProperty(Order = 4)]
+        [JsonProperty(Order = 3)]
         public string Valor { get; set; }
     }
 
     public class PaySDKBoletoJurosMora
     {
         /// <summary> 
-        /// Tipo de taxa de juros.
+        /// Código utilizado pela FEBRABAN para identificar o tipo de taxa de juros, sendo: 
         /// <para>NO BRADESCO: </para>
         /// <para>1 - VALOR;</para>
         /// <para>2 - PERCENTUAL;</para>
@@ -259,6 +247,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>1 - VALOR DIA ATRASO;</para> 
         /// <para>2 - TAXA MENSAL;</para> 
         /// <para>3 - ISENTO.</para> 
+        /// Se informado ‘0’ (zero) ou ‘3’ (três), os campos “PERCENTUAL DE JUROS DO TÍTULO” e “VALOR DO JUROS DO TÍTULO” não devem ser informados ou ser informados igual a ‘0’ (zero). 
+        /// O valor de juros e multa incidem sobre o valor atual do boleto(valor do boleto - valor de abatimento). 
+        /// Tipo de taxa de juros.
         /// </summary> 
         [JsonProperty(Order = 1)]
         public int Tipo { get; set; }
@@ -271,7 +262,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string Data { get; set; }
 
         /// <summary>
-        /// Se tipo = 2, definir uma porcentagem de juros >= 000 ((dois últimos caracteres representam as casas decimais)
+        /// Se tipo = 2, definir uma porcentagem de juros >= 000 (dois últimos caracteres representam as casas decimais)
         /// </summary>
         [JsonProperty(Order = 3)]
         public string Porcentagem { get; set; }
@@ -285,26 +276,20 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string Valor { get; set; }
     }
 
-    /// <summary> 
-    /// Código para identificação do tipo de multa para o Título de Cobrança, inteiro >= 0, sendo: 
-    /// <para>0 - Sem multa</para> 
-    /// <para>1 - Valor da Multa</para> 
-    /// <para>2 - Percentual da Multa</para> 
-    /// Se informado ‘0’ (zero) os campos “DATA DE MULTA”, “PERCENTUAL DE MULTA” e “VALOR DA MULTA” não devem ser informados ou ser informados iguais a ‘0’ (zero). 
-    /// O valor de juros e multa incidem sobre o valor atual do boleto(valor do boleto - valor de abatimento). 
-    /// </summary> 
     public class PaySDKBoletoMulta
     {
         /// <summary> 
-        /// Como a multa será concedida, inteiro >= 0. 
+        /// Código para identificação do tipo de multa para o Título de Cobrança, inteiro >= 0, sendo: 
         /// <para>NO BRADESCO:</para>
         /// <para>1 - VALOR</para>
         /// <para>2 - PERCENTUAL</para>
         /// <para>NO BANCO DO BRASIL:</para>
-        /// <para>0 - DISPENSAR</para> 
-        /// <para>1 - VALOR DIA ATRASO</para>  
-        /// <para>2 - TAXA MENSAL</para> 
-        /// <para>3 - ISENTO</para> 
+        /// <para>0 - Sem multa</para> 
+        /// <para>1 - Valor da Multa</para> 
+        /// <para>2 - Percentual da Multa</para> 
+        /// Se informado ‘0’ (zero) os campos “DATA DE MULTA”, “PERCENTUAL DE MULTA” e “VALOR DA MULTA” não devem ser informados ou ser informados iguais a ‘0’ (zero). 
+        /// O valor de juros e multa incidem sobre o valor atual do boleto(valor do boleto - valor de abatimento). 
+        /// Como a multa será concedida, inteiro >= 0. 
         /// </summary> 
         [JsonProperty(Order = 1)]
         public int Tipo { get; set; }
@@ -332,18 +317,28 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     public class PaySDKBoletoBonificacao
     {
         /// <summary>
-        /// Para o Bradesco Fixo “2” – dias úteis
-        /// </summary>
-        public int Prazo { get; set; }
-
-        public string Porcentagem { get; set; }
-
-        public string Valor { get; set; }
-
-        /// <summary>
         /// Data Limite para Bonificação (formato "yyyy-MM-dd").
         /// </summary>
+        [JsonProperty(Order = 1)]
         public string Data { get; set; }
+
+        /// <summary>
+        /// Para o Bradesco, caso não informado assumirá o valor: 2 – dias úteis
+        /// </summary>
+        [JsonProperty(Order = 2)]
+        public int Prazo { get; set; }
+
+        /// <summary>
+        /// Porcentagem da Bonificação, não deve ser preechido se "Valor" também for preechido
+        /// </summary>
+        [JsonProperty(Order = 3)]
+        public string Porcentagem { get; set; }
+
+        /// <summary>
+        /// Valor da Bonificação, não deve ser preechido se "Porcentagem" também for preechida
+        /// </summary>
+        [JsonProperty(Order = 4)]
+        public string Valor { get; set; }
     }
 
     public class PaySDKBoletoPagador
@@ -371,46 +366,104 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         /// <summary>
         /// Número de telefone do pagador
-        /// <para>No Bradesco, utilizar formato: 62991234567</para>
+        /// <para>No Bradesco, utilizar formato: 01234567891</para>
         /// </summary>
-        [JsonProperty(Order = 9)]
+        [JsonProperty(Order = 4)]
         public string Telefone { get; set; }
 
+        /// <summary>
+        /// Email do Pagador
+        /// </summary>
+        [JsonProperty(Order = 5)]
         public string Email { get; set; }
 
+        /// <summary>
+        /// Dados de Endereço do Pagador
+        /// </summary>
+        [JsonProperty(Order = 6)]
         public EnderecoVM Endereco { get; set;}
     }
 
     public class EnderecoVM
     {
+        /// <summary>
+        /// Para o Banco do Brasil, Tipo do endereço
+        /// </summary>        
+        [JsonProperty(Order = 1)]
         public string TipoEndereco { get; set; }
 
+        /// <summary>
+        /// Logradouro (Avenida, Rua, Viela, etc...)
+        /// </summary>
+        [JsonProperty(Order = 2)]
         public string Logradouro { get; set; }
 
+        /// <summary>
+        /// Número
+        /// </summary>
+        [JsonProperty(Order = 3)]
         public string Numero { get; set; }
 
-        public string Complemento { get; set; }
-
+        /// <summary>
+        /// Nome do Bairro
+        /// </summary>
+        [JsonProperty(Order = 4)]
         public string Bairro { get; set; }
 
+        /// <summary>
+        /// Complemento
+        /// </summary>
+        [JsonProperty(Order = 5)]
+        public string Complemento { get; set; }
+
+        /// <summary>
+        /// Cep do Endereço
+        /// No Bradesco, Deve ser preechido no formato (11122333)
+        /// </summary>
+        [JsonProperty(Order = 6)]
+        public string Cep { get; set; }
+
+        /// <summary>
+        /// Código da Cidade
+        /// </summary>
+        [JsonProperty(Order = 7)]
         public string CidadeCodigo { get; set; }
 
+        /// <summary>
+        /// Descrição/Nome da Cidade
+        /// </summary>
+        [JsonProperty(Order = 8)]
         public string CidadeDescricao { get; set; }
 
+        /// <summary>
+        /// Descrição/Nome da UF
+        /// </summary>
+        [JsonProperty(Order = 9)]
         public string UFDescricao { get; set; }
 
+        /// <summary>
+        /// Código da UF
+        /// </summary>
+        [JsonProperty(Order = 10)]
         public string UFCodigo { get; set; }
 
         /// <summary>
-        /// No Bradesco, Deve ser preechido no formato (11122333)
+        /// Sigla da UF
         /// </summary>
-        public string Cep { get; set; }
+        [JsonProperty(Order = 11)]
+        public string UFSigla { get; set; }
 
+        /// <summary>
+        /// Código do País
+        /// </summary>
+        [JsonProperty(Order = 12)]
         public string PaisCodigo { get; set; }
 
+        /// <summary>
+        /// Descrição/Nome do País
+        /// </summary>
+        [JsonProperty(Order = 13)]
         public string PaisDescricao { get; set; }
-
-        public string UFSigla { get; set; }
     }
 
     public class PaySDKBoletoBeneficiarioFinal
@@ -425,7 +478,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string TipoInscricao { get; set; }
 
         /// <summary>
-        /// Número de registro do beneficiário final. Para o tipo = 1, informar numero do CPF. Para o tipo = 2, informar numero do CNPJ.
+        /// Número de registro do beneficiário final. 
+        /// <para>Para o tipo = 1, informar numero do CPF.</para>
+        /// <para>Para o tipo = 2, informar numero do CNPJ.</para>
         /// </summary>
         [JsonProperty(Order = 2)]
         public string NumeroInscricao { get; set; }

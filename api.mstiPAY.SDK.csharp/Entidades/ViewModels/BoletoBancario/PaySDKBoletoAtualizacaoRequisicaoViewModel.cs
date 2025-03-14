@@ -3,98 +3,72 @@ using NJsonSchema.Annotations;
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
     [JsonSchemaExtensionData("example",
-    @"{
-        ""IdTransacao"": ""67caf7e7ee474d31b1b8f713"",
-        ""Ambiente"": ""Homologação"",
-        ""Banco"": ""Bradesco"",
-        ""DataEmissao"": ""2021-12-03"",
-        ""DataVencimento"": ""2025-05-07"",
-        ""ValorOriginal"": 12345,
-        ""ValorAbatimento"": 1234,
-        ""QuantidadeDiasProtesto"": 5,
-        ""QuantidadeDiasNegativacao"": 5,
-        ""IndicadorAceiteTituloVencido"": ""S"",
-        ""NumeroDiasLimiteRecebimento"": 0,
-        ""CodigoAceite"": ""A"",
-        ""IndicadorPermissaoRecebimentoParcial"": ""N"",
-        ""NumeroTituloBeneficiario"": ""11PL39321422847"",
-        ""CampoUtilizacaoBeneficiario"": ""TESTE"",
-        ""NumeroTituloCliente"": ""00031285572119120098"",
-        ""MensagemBloquetoOcorrencia"": ""Texto livre beneficiário para ser impresso no boleto"",
-        ""IndicadorNovaDataVencimento"": ""S"",
-        ""IndicadorAtribuirDesconto"": ""S"",
-        ""IndicadorAlterarDesconto"": ""S"",
-        ""IndicadorAlterarDataDesconto"": ""S"",
-        ""IndicadorAlterarDecursoDePrazo"": ""S"",
-        ""IndicadorAlterarDataDeProtesto"": ""S"",
-        ""IndicadorProtestar"": ""S"",
-        ""IndicadorSustacaoProtesto"": ""S"",
-        ""IndicadorCancelarProtesto"": ""S"",
-        ""IndicadorAlterarDecursoDePrazo"": ""S"",
-        ""IndicadorIncluirAbatimento"": ""S"",
-        ""IndicadorAlterarAbatimento"": ""S"",
-        ""IndicadorAlterarJuros"": ""S"",
-        ""IndicadorDispensarJuros"": ""S"",
-        ""IndicadorDispensarMulta"": ""S"",
-        ""IndicadorAlterarMulta"": ""S"",
-        ""IndicadorNegativar"": ""S"",
-        ""IndicadorAlterarSeuNumero"": ""S"",
-        ""IndicadorAlterarEnderecoPagador"": ""S"",
-        ""IndicadorAlterarPrazoBoletoVencido"": ""S"",
-        ""Desconto"": {
-          ""Tipo"": 2,
-          ""DataExpiracao"": ""2025-04-07"",
-          ""Porcentagem"": ""700""
-        },
-        ""SegundoDesconto"": {
-          ""Tipo"": 2,
-          ""DataExpiracao"": ""2025-04-09"",
-          ""Porcentagem"": ""600""
-        },
-        ""TerceiroDesconto"": {
-          ""Tipo"": 2,
-          ""DataExpiracao"": ""2025-04-11"",
-          ""Porcentagem"": ""500""
-        },
-        ""JurosMora"": {
-          ""Tipo"": 2,
-          ""Data"": ""2025-06-07"",
-          ""Porcentagem"": ""500""
-        },
-        ""Multa"": {
-          ""Tipo"": 2,
-          ""Data"": ""2025-06-07"",
-          ""Porcentagem"": ""500""
-        },
-        ""Pagador"": {
-          ""TipoInscricao"": 1,
-          ""NumeroInscricao"": ""96050176876"",
-          ""Nome"": ""VALERIO DE AGUIAR ZORZATO"",
-          ""Telefone"": ""63987654321"",
-          ""Email"": ""emailcliente@gmail.com.br"",
-          ""Endereco"": {
-            ""Logradouro"": ""Avenida Dias Gomes"",
-            ""Numero"": ""197"",
-            ""Complemento"": ""Quadra 77"",
-            ""Bairro"": ""Centro"",
-            ""CidadeCodigo"": ""5208707"",
-            ""CidadeDescricao"": ""Goiania"",
-            ""UFDescricao"": ""Goiás"",
-            ""UFCodigo"": ""5208905"",
-            ""Cep"": ""77458000"",
-            ""PaisCodigo"": ""1058"",
-            ""PaisDescricao"": ""Brasil"",
-            ""UFSigla"": ""GO""
-          }
-        },
-        ""BeneficiarioFinal"": {
-          ""TipoInscricao"": 2,
-          ""NumeroInscricao"": ""98959112000179"",
-          ""Nome"": ""Dirceu Borboleta""
-        },
-        ""IndicadorPix"": ""S""
+@"{
+    ""IdTransacao"": ""67caf7e7ee474d31b1b8f713"",
+    ""Ambiente"": ""Homologação"",
+    ""Banco"": ""Bradesco"",
+    ""DataVencimento"": ""2025-05-20"",
+    ""ValorAbatimento"": 1234,
+    ""QuantidadeDiasProtesto"": 0,
+    ""QuantidadeDiasNegativacao"": 0,
+    ""NumeroDiasLimiteRecebimento"": 0,
+    ""NumeroTituloBeneficiario"": ""11PL39321422847"",
+    ""NumeroTituloCliente"": ""00031285572119120098"",
+    ""IndicadorNovaDataVencimento"": ""S"",
+    ""IndicadorAtribuirDesconto"": ""N"",
+    ""IndicadorAlterarDesconto"": ""S"",
+    ""IndicadorAlterarDataDesconto"": ""S"",
+    ""IndicadorAlterarDecursoDePrazo"": ""S"",
+    ""IndicadorAlterarDataDeProtesto"": ""S"",
+    ""IndicadorProtestar"": ""N"",
+    ""IndicadorSustacaoProtesto"": ""N"",
+    ""IndicadorCancelarProtesto"": ""N"",
+    ""IndicadorIncluirAbatimento"": ""S"",
+    ""IndicadorAlterarAbatimento"": ""S"",
+    ""IndicadorAlterarJuros"": ""S"",
+    ""IndicadorDispensarJuros"": ""S"",
+    ""IndicadorDispensarMulta"": ""S"",
+    ""IndicadorAlterarMulta"": ""S"",
+    ""IndicadorNegativar"": ""N"",
+    ""IndicadorAlterarSeuNumero"": ""S"",
+    ""IndicadorAlterarEnderecoPagador"": ""S"",
+    ""IndicadorAlterarPrazoBoletoVencido"": ""S"",
+    ""Desconto"": {
+      ""Tipo"": 2,
+      ""DataExpiracao"": ""2025-04-07"",
+      ""Porcentagem"": ""700""
+    },
+    ""SegundoDesconto"": {
+      ""DataExpiracao"": ""2025-04-09"",
+      ""Porcentagem"": ""600""
+    },
+    ""TerceiroDesconto"": {
+      ""DataExpiracao"": ""2025-04-11"",
+      ""Porcentagem"": ""500""
+    },
+    ""JurosMora"": {
+      ""Tipo"": 2,
+      ""Data"": ""2025-06-07"",
+      ""Porcentagem"": ""500""
+    },
+    ""Multa"": {
+      ""Tipo"": 2,
+      ""Data"": ""2025-06-07"",
+      ""Porcentagem"": ""500""
+    },
+    ""Pagador"": {
+      ""Nome"": ""VALERIO DE AGUIAR ZORZATO"",
+      ""Email"": ""emailcliente@gmail.com.br"",
+      ""Endereco"": {
+        ""Logradouro"": ""Avenida Dias Gomes"",
+        ""Bairro"": ""Centro"",
+        ""CidadeDescricao"": ""Goiania"",
+        ""Cep"": ""74475500"",
+        ""UFSigla"": ""GO""
+      }
     }
-    ")]
+}
+")]
     public class PaySDKBoletoAtualizacaoRequisicaoViewModel : PaySDKBoletoRequisicaoViewModel
     {
         /// <summary> 
@@ -208,7 +182,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string IndicadorDispensarMulta { get; set; }
 
         /// <summary> 
-        /// Indica a intenção de negativar ou cancelar negativação boleto. 
+        /// No Banco do Brasil, Indica a intenção de negativar ou cancelar negativação boleto. 
         /// <para>S - SIM</para> 
         /// <para>N - NÃO</para> 
         /// </summary> 
