@@ -8,16 +8,20 @@
 
         public class ConfigAPIBradescoAmbienteVM
         {
-            public string Id_organizacao { get; set; }
-
             public string Client_key { get; set; }
 
             public string Client_secret { get; set; }
 
             public string Carteira { get; set; }
 
+            /// <summary>
+            /// Se houver Dígito verificador deve ser Preechido no formato (1111-1)
+            /// </summary>
             public string Agencia { get; set; }
 
+            /// <summary>
+            /// Se houver DV (Dígito verificador) deve ser Preechido no formato (123456-1)
+            /// </summary>
             public string Conta { get; set; }
         }
     }

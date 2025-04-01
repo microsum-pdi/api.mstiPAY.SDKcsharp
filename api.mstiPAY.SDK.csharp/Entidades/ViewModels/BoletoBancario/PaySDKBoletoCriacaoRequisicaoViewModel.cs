@@ -71,27 +71,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
                 ""UFSigla"": ""GO""
             }
         },
-        ""SacadorAvalista"": {
-            ""TipoInscricao"": 1,
-            ""NumeroInscricao"": ""96050176876"",
-            ""Nome"": ""VALERIA DE AGUIAR ZORZATO"",
-            ""Telefone"": ""63987654321"",
-            ""Email"": ""emailavalista@gmail.com.br"",
-            ""Endereco"": {
-                ""Logradouro"": ""Avenida Dias Gomes"",
-                ""Numero"": ""197"",
-                ""Complemento"": ""Quadra 77"",
-                ""Bairro"": ""Centro"",
-                ""CidadeCodigo"": ""5208707"",
-                ""CidadeDescricao"": ""Goiania"",
-                ""UFDescricao"": ""Goiás"",
-                ""UFCodigo"": ""5208905"",
-                ""Cep"": ""77458000"",
-                ""PaisCodigo"": ""1058"",
-                ""PaisDescricao"": ""Brasil"",
-                ""UFSigla"": ""GO""
-            }
-        },
         ""BeneficiarioFinal"": {
             ""TipoInscricao"": 2,
             ""NumeroInscricao"": ""31759488000055"",
