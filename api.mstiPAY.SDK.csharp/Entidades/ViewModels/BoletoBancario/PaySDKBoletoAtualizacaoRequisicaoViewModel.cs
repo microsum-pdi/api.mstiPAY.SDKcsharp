@@ -13,7 +13,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     ""QuantidadeDiasNegativacao"": 0,
     ""NumeroDiasLimiteRecebimento"": 0,
     ""NumeroTituloBeneficiario"": ""11PL39321422847"",
-    ""NumeroTituloCliente"": ""00031285572119120098"",
     ""IndicadorNovaDataVencimento"": ""S"",
     ""IndicadorAtribuirDesconto"": ""N"",
     ""IndicadorAlterarDesconto"": ""S"",

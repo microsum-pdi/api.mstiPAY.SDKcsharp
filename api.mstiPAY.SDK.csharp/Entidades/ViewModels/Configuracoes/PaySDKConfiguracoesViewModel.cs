@@ -39,22 +39,20 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
        },
        ""ConfigAPIBradesco"": {
             ""Homologacao"": {
-                ""Id_organizacao"": ""731683089484291"",
                 ""Client_key"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
                 ""Client_secret"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
-                ""nuNegociacao"": ""285600000000222652""
+                ""NumeroProximaCobranca"": 50000000000
             },
             ""Producao"": {
-                ""Id_organizacao"": ""string"",
                 ""Client_key"": ""string"",
                 ""Client_secret"": ""string"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
-                ""nuNegociacao"": ""285600000000222652""
+                ""NumeroProximaCobranca"": 1
             }
        }
     }")]

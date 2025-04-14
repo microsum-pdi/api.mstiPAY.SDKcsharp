@@ -20,7 +20,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         ""IndicadorPermissaoRecebimentoParcial"": ""N"",
         ""NumeroTituloBeneficiario"": ""11PL39321422847"",
         ""CampoUtilizacaoBeneficiario"": ""TESTE"",
-        ""NumeroTituloCliente"": """",
         ""MensagemBloquetoOcorrencia"": ""Texto livre beneficiário para ser impresso no boleto"",
         ""Desconto"": {
             ""Tipo"": 2,

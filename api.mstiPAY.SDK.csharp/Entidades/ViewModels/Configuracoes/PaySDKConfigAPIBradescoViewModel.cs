@@ -23,6 +23,13 @@
             /// Se houver DV (Dígito verificador) deve ser Preechido no formato (123456-1)
             /// </summary>
             public string Conta { get; set; }
+
+            /// <summary>
+            /// Número sequencial, utilizado para a geração do NOSSO NÚMERO dos boletos
+            /// <para>Limite de 11 caracteres</para>
+            /// <para>Exemplo: 3100000275</para> 
+            /// </summary>
+            public long NumeroProximaCobranca { get; set; }
         }
     }
 }

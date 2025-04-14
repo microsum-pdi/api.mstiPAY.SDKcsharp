@@ -115,14 +115,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string CampoUtilizacaoBeneficiario { get; set; }
 
         /// <summary>
-        /// Número de identificação do boleto (correspondente ao NOSSO NÚMERO)
-        /// <para>No Banco do Brasil, é gerado automaticamente pela API. Não deve ser preenchido na geração de novas cobranças.</para>
-        /// <para>No Bradesco, pode ser informado pelo cliente ou gerado pelo banco.</para>
-        /// </summary>
-        [JsonProperty(Order = 15)]
-        public string NumeroTituloCliente { get; set; }
-
-        /// <summary>
         /// Mensagem definida pelo beneficiário para ser impressa no boleto. (Limitado a 30 caracteres)
         /// </summary>
         [JsonProperty(Order = 16)]
