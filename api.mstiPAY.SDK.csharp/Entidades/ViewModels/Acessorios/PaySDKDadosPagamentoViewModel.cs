@@ -9,30 +9,30 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
     @"{
         ""Ambiente"": 1,
         ""Pagador"": {
-            ""Nome"": ""Osvaldo Luís Alexandre Fogaça"",
+            ""Nome"": ""Osvaldo Luis Alexandre Fogaca"",
             ""CPFCNPJ"": ""353.728.317-23"",
             ""Telefone"": ""(83) 99904-0373"",
             ""Email"": ""osvaldo_luis_fogaca@pozzer.net"",
             ""Endereco"": {
-                ""Logradouro"": ""Rua Garibaldi Teixeira de Carvalho"",
+                ""Logradouro"": ""Rua Garibaldi"",
                 ""Numero"": ""580"",
                 ""Complemento"": ""Sem Complemento"",
                 ""Bairro"": ""Jardim Oceania"",
                 ""CidadeCodigo"": ""2507507"",
-                ""CidadeDescricao"": ""João Pessoa"",
+                ""CidadeDescricao"": ""Joao Pessoa"",
                 ""UFDescricao"": ""PB"",
                 ""CEP"": ""58037-615""
             }
         },
         ""Fatura"": {
             ""IdFatura"": ""ABC45_123415454"",
-            ""Descricao"": ""Descricao da fatura gerada pelo gerador de links de pagamento"",
+            ""Descricao"": ""Descricao da fatura"",
             ""Vencimento"": ""2024-04-29"",
             ""Valor"": ""10000""
         },
         ""Opcoes"": {
             ""Tipos"": [
-                ""Cielo_API_eCommerce"", ""BancoBrasil""
+                ""Cielo_API_eCommerce"", ""BancoBrasil_Cobranca""
             ],
             ""Parcelas"": 10,
             ""Multa"": {

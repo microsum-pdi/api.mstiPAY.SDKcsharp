@@ -26,6 +26,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
         /// Pagamento via boleto, utilizando a API do Banco do Brasil
         /// <para>https://apoio.developers.bb.com.br/referency/post/5f4f8342b71fb5001268c9ac</para>
         /// </summary>
-        BancoBrasil
+        BancoBrasil_Cobranca,
+
+        /// <summary>
+        /// Pagamento via boleto, utilizando a API do Bradesco
+        /// <para>https://developers.bradesco.com.br/#</para>
+        /// </summary>
+        Bradesco_Cobranca
     }
 }
