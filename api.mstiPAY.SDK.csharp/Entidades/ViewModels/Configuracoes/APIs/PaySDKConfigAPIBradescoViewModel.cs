@@ -1,9 +1,9 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
+﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     public class PaySDKConfigAPIBradescoViewModel
     {
         public ConfigAPIBradescoAmbienteVM Homologacao { get; set; }
-        
+
         public ConfigAPIBradescoAmbienteVM Producao { get; set; }
 
         public class ConfigAPIBradescoAmbienteVM

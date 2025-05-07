@@ -1,36 +1,6 @@
 ﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
 {
-    public class PaySDKRespostaConsultaBoletoCobrancaBradescoViewModel
-    {
-        /// <summary>
-        /// Código do Status HTTP
-        /// <para>200 - Operação realizada com sucesso</para>
-        /// <para>400 - Parâmetros informados inválidos</para>
-        /// <para>412 - Falha ao atender a requisição</para>
-        /// <para>500 - Erro inesperado na solicitação</para>
-        /// </summary>
-        public int Status { get; set; }
-
-        /// <summary>
-        /// Código da Transação executada
-        /// </summary>
-        public string Transacao { get; set; }
-
-        /// <summary>
-        /// <para>Quando o campo status for 400, 412 ou 500 serão demonstrados código e mensagem de erro técnica gerado no mainframe/API</para>
-        /// <para>Quando o campo status for 200 serão demonstrados código e mensagem de sucesso</para>
-        /// </summary>
-        public string Mensagem { get; set; }
-
-        /// <summary>
-        /// Quando status for 400, 412 ou 500 serão formatados código e mensagem de erro técnica gerado no mainframe/API
-        /// </summary>
-        public string Causa { get; set; }
-
-        public RespostaConsultaBoletoBradescoViewModel Titulo { get; set; }
-    }
-
-    public class RespostaConsultaBoletoBradescoViewModel
+    public class PaySDKRespostaConsultaBoletoCobrancaBradescoVM
     {
         /// <summary>
         /// Agência de Crédito do Beneficiário

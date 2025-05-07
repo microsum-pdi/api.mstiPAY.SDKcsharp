@@ -193,10 +193,18 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Como o desconto será concedido
-        /// <para>NO BRADESCO:</para>
+        /// <para>SICOOB:</para>
+        /// <para>0 - SEM DESCONTO</para> 
+        /// <para>1 - VLR FIXO ATÉ A DATA INFORMADA</para> 
+        /// <para>2 - PERCENTUAL ATÉ A DATA INFORMADA</para> 
+        /// <para>3 - VLR POR ANTECIPAÇÃO DIA CORRIDO</para> 
+        /// <para>4 - VLR POR ANTECIPAÇÃO DIA ÚTIL</para> 
+        /// <para>5 - PERCENTUAL POR ANTECIPAÇÃO DIA CORRIDO</para> 
+        /// <para>6 - PERCENTUAL POR ANTECIPAÇÃO DIA ÚTIL</para>
+        /// <para>BRADESCO:</para>
         /// <para>1 - VALOR</para>
         /// <para>2 - PERCENTUAL</para>
-        /// <para>NO BANCO DO BRASIL:</para>
+        /// <para>BANCO DO BRASIL:</para>
         /// <para>0 - SEM DESCONTO</para> 
         /// <para>1 - VLR FIXO ATE A DATA INFORMADA</para> 
         /// <para>2 - PERCENTUAL ATE A DATA INFORMADA</para> 
@@ -231,13 +239,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Código utilizado pela FEBRABAN para identificar o tipo de taxa de juros, sendo: 
-        /// <para>NO BRADESCO: </para>
-        /// <para>1 - VALOR;</para>
-        /// <para>2 - PERCENTUAL;</para>
-        /// <para>NO BANCO DO BRASIL: </para> 
-        /// <para>0 - DISPENSAR;</para> 
-        /// <para>1 - VALOR DIA ATRASO;</para> 
-        /// <para>2 - TAXA MENSAL;</para> 
+        /// <para>BRADESCO: </para>
+        /// <para>1 - VALOR</para>
+        /// <para>2 - PERCENTUAL</para>
+        /// <para>BANCO DO BRASIL / SICOOB: </para> 
+        /// <para>0 - DISPENSAR</para> 
+        /// <para>1 - VALOR DIA ATRASO</para> 
+        /// <para>2 - TAXA MENSAL</para> 
         /// <para>3 - ISENTO.</para> 
         /// Se informado ‘0’ (zero) ou ‘3’ (três), os campos “PERCENTUAL DE JUROS DO TÍTULO” e “VALOR DO JUROS DO TÍTULO” não devem ser informados ou ser informados igual a ‘0’ (zero). 
         /// O valor de juros e multa incidem sobre o valor atual do boleto(valor do boleto - valor de abatimento). 
@@ -248,7 +256,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         /// <summary>
         /// Data a partir da qual será calculado juros, no formato "yyyy-MM-dd"
-        /// <para>No Bradesco, não pode ter um intervalo maior que 100 dias após a Data de Vencimento</para>
+        /// <para>Bradesco: Não pode ter um intervalo maior que 100 dias após a Data de Vencimento</para>
+        /// <para>Sicoob: Deve ser maior que a data de vencimento do boleto e menor ou igual que data limite de pagamento</para>
         /// </summary>
         [JsonProperty(Order = 2)]
         public string Data { get; set; }
@@ -272,10 +281,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Código para identificação do tipo de multa para o Título de Cobrança, inteiro >= 0, sendo: 
-        /// <para>NO BRADESCO:</para>
+        /// <para>BRADESCO:</para>
         /// <para>1 - VALOR</para>
         /// <para>2 - PERCENTUAL</para>
-        /// <para>NO BANCO DO BRASIL:</para>
+        /// <para>BANCO DO BRASIL / SICOOB:</para>
         /// <para>0 - Sem multa</para> 
         /// <para>1 - Valor da Multa</para> 
         /// <para>2 - Percentual da Multa</para> 
@@ -410,7 +419,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         /// <summary>
         /// Cep do Endereço
-        /// No Bradesco, Deve ser preechido no formato (11122333)
+        /// <para>Bradesco: Deve ser preechido no formato (11122333)</para>
+        /// <para>Sicoob: Tamanho máximo 8</para>
         /// </summary>
         [JsonProperty(Order = 6)]
         public string Cep { get; set; }

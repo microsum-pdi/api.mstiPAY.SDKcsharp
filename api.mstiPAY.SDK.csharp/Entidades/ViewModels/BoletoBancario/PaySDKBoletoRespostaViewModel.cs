@@ -88,32 +88,38 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         [JsonProperty(Order = 16)]
         public string Instrucoes { get; set; }
 
+        /// <summary>
+        /// Número da fatura - Número de controle do cliente
+        /// </summary>
         [JsonProperty(Order = 17)]
-        public BeneficiarioOutputViewModel Beneficiario { get; set; }
+        public string IdFatura { get; set; }
 
         [JsonProperty(Order = 18)]
-        public PaySDKBoletoPagador Pagador { get; set; }
+        public BeneficiarioOutputViewModel Beneficiario { get; set; }
 
         [JsonProperty(Order = 19)]
+        public PaySDKBoletoPagador Pagador { get; set; }
+
+        [JsonProperty(Order = 20)]
         public QrCodeOutputVM QrCode { get; set; }
 
         /// <summary>
         /// Detalhamento de ações específicas para boletos de cobrança do Banco do Brasil
         /// </summary>
-        [JsonProperty(Order = 20)]
-        public PaySDKRespostaConsultaBoletoCobrancaBancoBrasilViewModel DetalhePagamentoBaixaBancoBrasil { get; set; }
+        [JsonProperty(Order = 21)]
+        public PaySDKRespostaConsultaBoletoCobrancaBancoBrasilVM DetalhePagamentoBaixaBancoBrasil { get; set; }
 
         /// <summary>
         /// Detalhamento de ações específicas para boletos de cobrança do Bradesco
         /// </summary>
-        [JsonProperty(Order = 21)]
-        public RespostaConsultaBoletoBradescoViewModel DetalhePagamentoBaixaBradesco { get; set; }
+        [JsonProperty(Order = 22)]
+        public PaySDKRespostaConsultaBoletoCobrancaBradescoVM DetalhePagamentoBaixaBradesco { get; set; }
 
         /// <summary>
-        /// Número da fatura - Número de controle do cliente
+        /// Detalhamento de ações específicas para boletos de cobrança do Sicoob
         /// </summary>
-        [JsonProperty(Order = 22)]
-        public string IdFatura { get; set; }
+        [JsonProperty(Order = 23)]
+        public PaySDKRespostaConsultaBoletoCobrancaSicoobVM DetalhePagamentoBaixaSicoob { get; set; }
 
         public class BeneficiarioOutputViewModel
         {

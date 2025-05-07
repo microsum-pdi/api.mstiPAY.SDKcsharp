@@ -17,6 +17,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 
         /// 2 = BancoBrasil
         [XmlEnum("BancoBrasil")]
-        BancoBrasil = 2
+        BancoBrasil = 2,
+
+        /// 3 = Sicoob
+        [XmlEnum("Sicoob")]
+        Sicoob = 3
     }
 }
