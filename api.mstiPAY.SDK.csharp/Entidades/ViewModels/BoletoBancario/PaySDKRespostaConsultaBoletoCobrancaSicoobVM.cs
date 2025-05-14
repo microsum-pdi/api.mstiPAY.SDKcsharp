@@ -110,7 +110,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
         /// <summary>
         /// Valor nominal do boleto.
         /// </summary>
-        public double Valor { get; set; }
+        public decimal Valor { get; set; }
 
         /// <summary>
         /// Data de vencimento do boleto.

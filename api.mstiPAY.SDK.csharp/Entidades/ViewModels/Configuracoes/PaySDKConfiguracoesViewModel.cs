@@ -65,11 +65,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""WebHookHabilitado"": ""SIM""
             },
             ""Producao"": {
-                ""Client_id"": ""a6066311-59f4-46d7-af55"",
-                ""NumeroCliente"": ""25546454"",
+                ""Client_id"": ""string"",
+                ""NumeroCliente"": ""string"",
                 ""NumeroContaCorrente"": ""0"",
                 ""NumeroProximaCobranca"": 1,
-                ""WebHookHabilitado"": ""SIM""
+                ""WebHookHabilitado"": ""NÃO""
             }
        }
     }")]
@@ -79,8 +79,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         {
             ConfigCartaoOnlineCielo_API_3_0 = new PaySDKConfigCartaoOnlineCielo_API_3_0_VM();
             ConfigAPIBancoDoBrasil          = new PaySDKConfigAPIBancoDoBrasilVM();
-            ConfigAPIBradesco               = new PaySDKConfigAPIBradescoViewModel();
-            ConfigAPISicoob                 = new PaySDKConfigAPISicoobViewModel();
+            ConfigAPIBradesco               = new PaySDKConfigAPIBradescoVM();
+            ConfigAPISicoob                 = new PaySDKConfigAPISicoobVM();
         }
 
         /// <summary>
@@ -93,9 +93,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKConfigAPIBancoDoBrasilVM ConfigAPIBancoDoBrasil { get; set; }
 
-        public PaySDKConfigAPIBradescoViewModel ConfigAPIBradesco { get; set; }
+        public PaySDKConfigAPIBradescoVM ConfigAPIBradesco { get; set; }
 
-        public PaySDKConfigAPISicoobViewModel ConfigAPISicoob { get; set; }
+        public PaySDKConfigAPISicoobVM ConfigAPISicoob { get; set; }
 
         public bool IsValid()
         {

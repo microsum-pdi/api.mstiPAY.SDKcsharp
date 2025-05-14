@@ -1,6 +1,8 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
-    public class PaySDKConfigAPISicoobViewModel
+    public class PaySDKConfigAPISicoobVM
     {
         public ConfigAPISicoobAmbienteVM Homologacao { get; set; }
 
@@ -12,13 +14,6 @@
             /// Credencial obtida no portal: "https://developers.sicoob.com.br/"
             /// </summary>
             public string Client_id { get; set; }
-
-            /// <summary>
-            /// Credencial obtida no portal: "https://developers.sicoob.com.br/"
-            /// <para>Em ambiente de homologação/sandbox do banco Sicoob, o bearer token é estático, 
-            /// sendo obtido juntamente com o Client_id</para>
-            /// </summary>
-            public string TokenHomologacao { get; set; }
 
             /// <summary>
             /// Número que identifica o contrato do beneficiário no Sisbr.
@@ -42,6 +37,15 @@
             /// <para>SIM/NÃO</para>
             /// </summary>
             public string WebHookHabilitado { get; set; }
+
+            public bool IsValid()
+            {
+                return
+                    !string.IsNullOrWhiteSpace(NumeroCliente) &&
+                    !string.IsNullOrWhiteSpace(NumeroContaCorrente) &&
+                    !string.IsNullOrWhiteSpace(Client_id) &&
+                    !string.IsNullOrWhiteSpace(WebHookHabilitado);
+            }
         }
     }
 }
