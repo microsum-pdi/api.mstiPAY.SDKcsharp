@@ -1,7 +1,32 @@
-﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
-
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
+    /// <summary>
+    /// Para consumir as API's do banco sicoob em ambiente de produção e obter as credenciais de acesso 
+    /// <para></para>
+    /// 
+    /// É necessário realizar seu cadastro no portal developers do banco: 
+    /// <para></para>
+    /// 
+    /// https://developers.sicoob.com.br/portal/cadastro
+    /// <para></para>
+    /// 
+    /// Após logar na sua conta, deve-se criar um aplicativo de produção, para criação desse aplicativo seguir os seguintes requisitos:
+    /// <para></para>
+    /// 
+    /// 1. Possuir seus dados de acesso do aplicativo sicoob mobile banking.
+    /// <para></para>
+    /// 
+    /// 2. Possuir a chave pública do certificado digital. (link com exemplo de como extrair chave pública do certificado: https://developers.sicoob.com.br/portal/documentacao?slugitem=seguranca&amp;slugsubitem=certificado-digital).
+    /// <para></para>
+    /// 
+    /// Após a geração do aplicativo, as aplicações de acesso e as credenciais geradas estarão disponíveis no menu meus aplicativos para cada aplicativo criado.
+    /// <para></para>
+    /// 
+    /// Link com manual em vídeo completo disponibilizado pela equipe sicoob com passo a passo para criação de aplicativo de produção:
+    /// <para></para>
+    /// 
+    /// https://developers.sicoob.com.br/portal/documentacao?slugitem=apis-do-sicoob&amp;slugsubitem=aplicativos-de-producao
+    /// </summary>
     public class PaySDKConfigAPISicoobVM
     {
         public ConfigAPISicoobAmbienteVM Homologacao { get; set; }
@@ -17,6 +42,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 
             /// <summary>
             /// Número que identifica o contrato do beneficiário no Sisbr.
+            /// <para>- É obtido entrando em contato com a cooperativa, por meio do contrato de cobrança</para>
             /// </summary>
             public string NumeroCliente { get; set; }
 
