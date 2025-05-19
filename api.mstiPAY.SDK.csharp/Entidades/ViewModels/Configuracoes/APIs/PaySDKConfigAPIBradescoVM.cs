@@ -2,8 +2,14 @@
 {
     public class PaySDKConfigAPIBradescoVM
     {
+        /// <summary> 
+        /// Configurações do ambiente de teste (sandbox) 
+        /// </summary> 
         public ConfigAPIBradescoAmbienteVM Homologacao { get; set; }
 
+        /// <summary> 
+        /// Configurações do ambiente de produção 
+        /// </summary> 
         public ConfigAPIBradescoAmbienteVM Producao { get; set; }
 
         public class ConfigAPIBradescoAmbienteVM

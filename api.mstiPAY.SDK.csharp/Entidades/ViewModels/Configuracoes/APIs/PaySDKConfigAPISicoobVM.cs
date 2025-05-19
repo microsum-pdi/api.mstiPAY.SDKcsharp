@@ -29,8 +29,14 @@
     /// </summary>
     public class PaySDKConfigAPISicoobVM
     {
+        /// <summary> 
+        /// Configurações do ambiente de teste (sandbox) 
+        /// </summary> 
         public ConfigAPISicoobAmbienteVM Homologacao { get; set; }
 
+        /// <summary> 
+        /// Configurações do ambiente de produção 
+        /// </summary> 
         public ConfigAPISicoobAmbienteVM Producao { get; set; }
 
         public class ConfigAPISicoobAmbienteVM
