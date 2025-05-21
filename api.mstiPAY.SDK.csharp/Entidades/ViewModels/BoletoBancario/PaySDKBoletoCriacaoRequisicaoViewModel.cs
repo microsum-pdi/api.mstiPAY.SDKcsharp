@@ -6,12 +6,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""Sicoob"",
+        ""Banco"": ""Sicredi"",
         ""DataEmissao"": ""2025-02-17"",
         ""DataVencimento"": ""2025-03-17"",
         ""ValorOriginal"": 12345,
         ""ValorAbatimento"": 1234,
-        ""IOF"": 0,
         ""TipoProtesto"": 3,
         ""QuantidadeDiasProtesto"": 0,
         ""TipoNegativacao"": 3,
@@ -20,7 +19,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         ""NumeroDiasLimiteRecebimento"": 0,
         ""CodigoAceite"": ""A"",
         ""IndicadorPermissaoRecebimentoParcial"": ""N"",
-        ""NumeroTituloBeneficiario"": ""11PL39321422847"",
+        ""NumeroTituloBeneficiario"": ""23568451"",
         ""CampoUtilizacaoBeneficiario"": ""TESTE"",
         ""MensagemBloquetoOcorrencia"": ""Texto livre beneficiário para ser impresso no boleto"",
         ""Desconto"": {
@@ -62,19 +61,15 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
                 ""Numero"": ""197"",
                 ""Complemento"": ""Quadra 77"",
                 ""Bairro"": ""Centro"",
-                ""CidadeCodigo"": ""5208707"",
                 ""CidadeDescricao"": ""Goiania"",
-                ""UFDescricao"": ""Goiás"",
-                ""UFCodigo"": ""5208905"",
                 ""Cep"": ""77458000"",
-                ""PaisCodigo"": ""1058"",
                 ""PaisDescricao"": ""Brasil"",
                 ""UFSigla"": ""GO""
             }
         },
         ""BeneficiarioFinal"": {
             ""TipoInscricao"": 2,
-            ""NumeroInscricao"": ""31759488000055"",
+            ""NumeroInscricao"": ""44019356000142"",
             ""Nome"": ""Dirceu Borboleta""
         },
         ""IndicadorPix"": ""S""
