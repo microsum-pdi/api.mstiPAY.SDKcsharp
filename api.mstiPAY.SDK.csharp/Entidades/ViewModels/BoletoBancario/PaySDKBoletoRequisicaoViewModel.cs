@@ -1,9 +1,10 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
-    public class PaySDKBoletoRequisicaoViewModel
+    public class PaySDKBoletoRequisicaoViewModel : PaySDKNotificavel
     {
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
