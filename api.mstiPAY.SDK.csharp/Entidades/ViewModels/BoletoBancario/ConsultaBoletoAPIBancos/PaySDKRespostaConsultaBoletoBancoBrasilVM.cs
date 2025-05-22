@@ -1,6 +1,6 @@
-namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
-    public class PaySDKRespostaConsultaBoletoCobrancaBancoBrasilVM
+    public class PaySDKRespostaConsultaBoletoBancoBrasilVM
     {
         public string CodigoLinhaDigitavel { get; set; }
         public string TextoEmailPagador { get; set; }
@@ -36,7 +36,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>21 - TITULO AGENDADO OUTROS BANCOS</para>
         /// </summary> 
         public int CodigoEstadoTituloCobranca { get; set; }
-        
+
         public int CodigoTipoTituloCobranca { get; set; }
         public int CodigoModalidadeTitulo { get; set; }
         public string CodigoAceiteTituloCobranca { get; set; }

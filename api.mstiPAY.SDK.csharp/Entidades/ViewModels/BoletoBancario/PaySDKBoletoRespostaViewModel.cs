@@ -1,5 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using NetBarcode;
@@ -107,19 +107,25 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// Detalhamento de ações específicas para boletos de cobrança do Banco do Brasil
         /// </summary>
         [JsonProperty(Order = 21)]
-        public PaySDKRespostaConsultaBoletoCobrancaBancoBrasilVM DetalhePagamentoBaixaBancoBrasil { get; set; }
+        public PaySDKRespostaConsultaBoletoBancoBrasilVM DetalhePagamentoBaixaBancoBrasil { get; set; }
 
         /// <summary>
         /// Detalhamento de ações específicas para boletos de cobrança do Bradesco
         /// </summary>
         [JsonProperty(Order = 22)]
-        public PaySDKRespostaConsultaBoletoCobrancaBradescoVM DetalhePagamentoBaixaBradesco { get; set; }
+        public PaySDKRespostaConsultaBoletoBradescoVM DetalhePagamentoBaixaBradesco { get; set; }
 
         /// <summary>
         /// Detalhamento de ações específicas para boletos de cobrança do Sicoob
         /// </summary>
         [JsonProperty(Order = 23)]
-        public PaySDKRespostaConsultaBoletoCobrancaSicoobVM DetalhePagamentoBaixaSicoob { get; set; }
+        public PaySDKRespostaConsultaBoletoSicoobVM DetalhePagamentoBaixaSicoob { get; set; }
+        
+        /// <summary>
+        /// Detalhamento de ações específicas para boletos de cobrança do Sicredi
+        /// </summary>
+        [JsonProperty(Order = 24)]
+        public PaySDKRespostaConsultaBoletoSicrediVM DetalhePagamentoBaixaSicredi { get; set; }
 
         public class BeneficiarioOutputViewModel
         {
