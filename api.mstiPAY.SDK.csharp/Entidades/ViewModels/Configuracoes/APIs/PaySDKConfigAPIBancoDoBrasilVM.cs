@@ -4,10 +4,25 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
     /// **Configurações para integração com as API´s do Banco do Brasil**
-    ///  | Documentação da API do Banco do Brasil                                                                        |
-    ///  | ------------------------------------------------------------------------------------------------------------- |
-    ///  | [Documentação](https://apoio.developers.bb.com.br/referency/post/5f9c2149f39b8500120ab13c).                   |
-    ///  | [Dados fictícios para teste](https://apoio.developers.bb.com.br/referency/post/5ffc477c3b02bd0012ecaa1a).     |
+    /// <para></para>
+    ///  Documentação da API do Banco do Brasil
+    ///  <para></para>
+    ///  [Documentação](https://apoio.developers.bb.com.br/referency/post/5f9c2149f39b8500120ab13c).
+    ///  <para></para>
+    ///  [Dados fictícios para teste](https://apoio.developers.bb.com.br/referency/post/5ffc477c3b02bd0012ecaa1a).
+    ///  
+    /// <para></para>
+    /// -----------------------------------------------------------------
+    /// <para></para>
+    /// - Para consumir as API´s do Banco do Brasil, é necessário se cadastrar como desenvolvedor no seguinte site, utilizando o CPF do correntista (da empresa que fará a integração com a "amiPay"): https://accounts.bb.com.br/conta.html?urlretorno=https:%2f%2fdevelopers.bb.com.br&amp;servico=cadastrar-nao-correntista
+    /// <para></para>
+    /// - Após isto, deve ser gerada uma nova aplicação para cada cliente que desejar acessar as API´s do banco do brasil.
+    /// <para></para>
+    /// - Após o cadastro, deve ser criada uma nova aplicação, e utilizar os dados da página "credenciais" da aplicação, para configurar o acesso feito pela "amiPay" no seguinte endpoint: ...amiPay/api/config
+    /// <para></para>
+    /// - Serão geradas, inicialmente, as credenciais para acesso apenas ao ambiente de teste(sandbox).
+    /// <para></para>
+    /// - Para colocar a empresa em produção, utilize as instruções da página: https://apoio.developers.bb.com.br/referency/post/6050dda3737e1c0012e2d00e
     /// </summary>
     public class PaySDKConfigAPIBancoDoBrasilVM
     {

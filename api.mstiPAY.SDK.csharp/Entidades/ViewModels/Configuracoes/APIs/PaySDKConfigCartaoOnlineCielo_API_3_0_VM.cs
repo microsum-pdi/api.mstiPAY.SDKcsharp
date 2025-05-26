@@ -4,6 +4,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// **Configurações para integração com a API Cielo Ecommerce 3.0**
     ///  | Documentação da API API Cielo Ecommerce 3.0                               |
     ///  | ------------------------------------------------------------------------- |
+    ///  <para></para>
     ///  | [Documentação](https://developercielo.github.io/manual/cielo-ecommerce).  |
     /// </summary>
     public class PaySDKConfigCartaoOnlineCielo_API_3_0_VM

@@ -7,7 +7,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
     [JsonSchemaExtensionData("example",
     @"{
-        ""Ambiente"": 1,
+        ""Ambiente"": ""Homologação"",
         ""Pagador"": {
             ""Nome"": ""Osvaldo Luis Alexandre Fogaca"",
             ""CPFCNPJ"": ""353.728.317-23"",

@@ -1,13 +1,13 @@
 ﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
-    /// Para consumir as API's do banco sicoob em ambiente de produção e obter as credenciais de acesso 
+    /// **Para consumir as API's do banco sicoob em ambiente de produção e obter as credenciais de acesso**
     /// <para></para>
     /// 
     /// É necessário realizar seu cadastro no portal developers do banco: 
     /// <para></para>
     /// 
-    /// https://developers.sicoob.com.br/portal/cadastro
+    /// [Portal Developers](https://developers.sicoob.com.br/portal/cadastro)
     /// <para></para>
     /// 
     /// Após logar na sua conta, deve-se criar um aplicativo de produção, para criação desse aplicativo seguir os seguintes requisitos:
@@ -20,12 +20,15 @@
     /// <para></para>
     /// 
     /// Após a geração do aplicativo, as aplicações de acesso e as credenciais geradas estarão disponíveis no menu meus aplicativos para cada aplicativo criado.
+    ///
     /// <para></para>
-    /// 
+    /// -----------------------------------------------------------------
+    /// <para></para>
+    ///  
     /// Link com manual em vídeo completo disponibilizado pela equipe sicoob com passo a passo para criação de aplicativo de produção:
     /// <para></para>
     /// 
-    /// https://developers.sicoob.com.br/portal/documentacao?slugitem=apis-do-sicoob&amp;slugsubitem=aplicativos-de-producao
+    /// [Manual em vídeo](https://developers.sicoob.com.br/portal/documentacao?slugitem=apis-do-sicoob&amp;slugsubitem=aplicativos-de-producao)
     /// </summary>
     public class PaySDKConfigAPISicoobVM
     {
