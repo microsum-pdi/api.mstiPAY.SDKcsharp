@@ -57,19 +57,16 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
        },
        ""ConfigAPISicoob"": {
             ""Homologacao"": {
-                ""Client_id"": ""a6066311-59f4-46d7-af55"",
-                ""TokenHomologacao"": ""8d33949d-197b-4430-b7a5"",
+                ""Client_id"": ""9b5e603e428cc477a2841e2683c92d21"",
                 ""NumeroCliente"": ""25546454"",
                 ""NumeroContaCorrente"": ""0"",
-                ""NumeroProximaCobranca"": 50000000,
-                ""WebHookHabilitado"": ""SIM""
+                ""NumeroProximaCobranca"": 50000000
             },
             ""Producao"": {
                 ""Client_id"": ""string"",
                 ""NumeroCliente"": ""string"",
                 ""NumeroContaCorrente"": ""0"",
-                ""NumeroProximaCobranca"": 1,
-                ""WebHookHabilitado"": ""NÃO""
+                ""NumeroProximaCobranca"": 1
             }
        },
        ""ConfigAPISicredi"": {
@@ -87,7 +84,25 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""ApiKey"": """",
                 ""Cooperativa"": ""0"",
                 ""Posto"": ""0"",
-                ""NumeroProximaCobranca"": ""SIM""
+                ""NumeroProximaCobranca"": 10000
+            }
+       },
+       ""ConfigAPISantander"": {
+            ""Homologacao"": {
+                ""NumeroConvenio"": ""1234567"",
+                ""ClientId"": ""GZLzgMVg2bRH6NNv83dKTiVEODaUn20B"",
+                ""ClientSecret"": ""K52WiNkNPUSwFbM5"",
+                ""ChavePix"": ""suachavepix@email.com.br"",
+                ""TipoChavePix"": ""EMAIL"",
+                ""NumeroProximaCobranca"": 50000000000
+            },
+            ""Producao"": {
+                ""NumeroConvenio"": """",
+                ""ClientId"": """",
+                ""ClientSecret"": """",
+                ""ChavePix"": ""suachavepix@email.com.br"",
+                ""TipoChavePix"": ""EMAIL"",
+                ""NumeroProximaCobranca"": 50000000000
             }
        }
     }")]
@@ -100,6 +115,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             ConfigAPIBradesco = new PaySDKConfigAPIBradescoVM();
             ConfigAPISicoob = new PaySDKConfigAPISicoobVM();
             ConfigAPISicredi = new PaySDKConfigAPISicrediVM();
+            ConfigAPISantander = new PaySDKConfigAPISantanderVM();
         }
 
         /// <summary>
@@ -118,13 +134,16 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKConfigAPISicrediVM ConfigAPISicredi { get; set; }
 
+        public PaySDKConfigAPISantanderVM ConfigAPISantander { get; set; }
+
         public bool IsValid()
         {
-            return ConfigCartaoOnlineCielo_API_3_0 != null && 
-                   ConfigAPIBancoDoBrasil != null && 
-                   ConfigAPIBradesco != null && 
-                   ConfigAPISicoob != null && 
-                   ConfigAPISicredi != null;
+            return ConfigCartaoOnlineCielo_API_3_0 != null &&
+                   ConfigAPIBancoDoBrasil != null &&
+                   ConfigAPIBradesco != null &&
+                   ConfigAPISicoob != null &&
+                   ConfigAPISicredi != null &&
+                   ConfigAPISantander != null;
         }
     }
 }
