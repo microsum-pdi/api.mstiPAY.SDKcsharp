@@ -20,16 +20,23 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         public class ConfigAPISantanderAmbienteVM
         {
             /// <summary>
-            /// Código do Convênio de Cobrança do Cliente. 
+            /// Código do convênio de cobrança do cliente, utilizado para identificação do beneficiário junto ao banco.
             /// <para></para>
-            /// OBS.: Apesar de em alguns contextos o código do convênio de Cobrança mantido em Banco e Cliente ser informado com 20 caracteres (no Internet Banking, por exemplo), 
-            /// nas requisições realizadas para API Santander, deve-se utilizar apenas os 7 algarismos que representam o código do beneficiário:
+            /// <b>Atenção:</b> embora o código do convênio possa ser apresentado com 20 caracteres em sistemas como o Internet Banking, 
+            /// para integrações via API Santander, deve-se considerar apenas os 7 dígitos numéricos finais que identificam o beneficiário.
             /// <para></para>
-            /// - Ex1: Convênio completo: 00332271001912345674 Convenio a ser informado na Configuração: 1234567
-            /// <para></para>
-            /// - Ex2: Convênio completo: 00333689001901123447 Convenio a ser informado na Configuração: 0112344
-            /// <para></para>
-            /// - Ex3: Convênio completo: 00330001001900556778 Convenio a ser informado na Configuração: 0055677
+            /// <b>Exemplos:</b>
+            /// <list type="bullet">
+            /// <item>
+            /// <description>Convênio completo: 00332271001912345674 → Código a ser informado: 1234567</description>
+            /// </item>
+            /// <item>
+            /// <description>Convênio completo: 00333689001901123447 → Código a ser informado: 0112344</description>
+            /// </item>
+            /// <item>
+            /// <description>Convênio completo: 00330001001900556778 → Código a ser informado: 0055677</description>
+            /// </item>
+            /// </list>
             /// </summary>
             public string NumeroConvenio { get; set; }
 
