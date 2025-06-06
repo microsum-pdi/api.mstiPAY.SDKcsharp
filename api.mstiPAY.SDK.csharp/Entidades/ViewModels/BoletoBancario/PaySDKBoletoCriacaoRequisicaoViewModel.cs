@@ -14,7 +14,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         ""IndicadorAceiteTituloVencido"": ""S"",
         ""NumeroDiasLimiteRecebimento"": 0,
         ""CodigoAceite"": ""A"",
-        ""IndicadorPermissaoRecebimentoParcial"": ""N"",
         ""NumeroTituloBeneficiario"": ""23568451"",
         ""CampoUtilizacaoBeneficiario"": ""TESTE"",
         ""MensagemBloquetoOcorrencia"": ""Texto livre beneficiário para ser impresso no boleto"",
