@@ -3,6 +3,26 @@
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
+    /// **Para consumir a API de Cobrança do Banco Santander em ambiente de produção**
+    /// <para></para>
+    /// **e obter as credenciais de acesso, é necessário seguir os seguintes passos:**
+    /// 
+    /// <para></para>
+    /// 
+    /// 1. O cliente deve acessar o [Portal do Desenvolvedor](https://developer.santander.com.br/login) utilizando os dados da sua conta PJ associada ao 
+    /// Banco Santander. Para isso clicar em "Entrar como administrador" na tela de login e seguir os passos indicados.
+    /// 
+    /// <para></para>
+    /// 
+    /// 2. Após logar no portal, o cliente deve Criar uma aplicação com parceiro em produção, esse fluxo é bem intuitivo 
+    /// dentro do portal do desenvolvedor, o Santander disponibiliza um manual explicando esse processo dentro do portal, 
+    /// para acessar esse manual basta estar logado no portal, acessar a página [Documentos de apoio](https://developer.santander.com.br/logged/support-documents)
+    /// e realizar o download do manual "Manual de Instruções - Área logada", esse manual possui o tópico "Criar aplicação com parceiro em produção".
+    /// 
+    /// <para></para>
+    /// 
+    /// 3. Após criar a aplicação em produção o cliente poderá acessar dentro do portal as credenciais necessárias para realizar 
+    /// a configuração da integração da api.Pay com a API Cobrança do Santander.
     /// 
     /// </summary>
     public class PaySDKConfigAPISantanderVM
