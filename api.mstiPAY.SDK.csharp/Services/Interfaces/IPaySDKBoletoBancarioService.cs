@@ -67,7 +67,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <param name="situacao">Define a situação das transações que deseja listar.</param>
         /// <param name="banco">Define qual banco deseja pesquisar.</param>
         /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoBoleto banco);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco);
 
         /// <summary>
         /// Executa o processo de conciliação de boletos pendentes, de forma síncrona

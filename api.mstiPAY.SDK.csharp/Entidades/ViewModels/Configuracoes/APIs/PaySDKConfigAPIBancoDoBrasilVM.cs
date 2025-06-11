@@ -1,4 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
@@ -91,12 +92,24 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             public string Client_secret { get; set; }
 
             /// <summary>
+            /// Chave PIX da empresa
+            /// </summary>
+            public string ChavePIX { get; set; }
+
+            /// <summary>
             /// Número sequencial, utilizado para a geração do "numeroTituloCliente" (correspondente ao NOSSO NÚMERO)
             /// <para>Exemplo: 3100000275</para> 
             /// 
             /// </summary>
             public long NumeroProximaCobranca { get; set; }
 
+            /// <summary>
+            /// Configuração de WebHook PIX habilitado
+            /// <para>SIM/NÃO</para>
+            /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
+            /// </summary>
+            [JsonIgnore]
+            public string WebHookPIXHabilitado { get; set; }
         }
 
         public bool IsValid(EPaySDKTipoAmbiente Ambiente)

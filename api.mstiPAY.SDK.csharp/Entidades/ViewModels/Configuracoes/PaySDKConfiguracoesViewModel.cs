@@ -22,6 +22,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""Application_key"": ""835f0bce1b8a7dbaf5a6e55a0ddea4ad"",
                 ""Client_id"": ""eyJpZCI6ImY3ZCIsImNvZGlnb1B1YmxpY2Fkb3IiOjAsImNvZGlnb1NvZnR3YXJlIjo3NTAwMiwic2VxdWVuY2lhbEluc3RhbGFjYW8iOjF9"",
                 ""Client_secret"": ""eyJpZCI6ImI2OTJmZTEtY2Q1MC00YWRlLThmYjAtNTMxZDkwNTAzZDM3MDAiLCJjb2RpZ29QdWJsaWNhZG9yIjowLCJjb2RpZ29Tb2Z0d2FyZSI6NzUwMDIsInNlcXVlbmNpYWxJbnN0YWxhY2FvIjoxLCJzZXF1ZW5jaWFsQ3JlZGVuY2lhbCI6MSwiYW1iaWVudGUiOiJob21vbG9nYWNhbyIsImlhdCI6MTY5NTgxODM4MzM0N30"",
+                ""ChavePix"": ""95127446000198"",
                 ""NumeroProximaCobranca"": 3200000433
             },
             ""Producao"": {
@@ -34,6 +35,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""Application_key"": ""string"",
                 ""Client_id"": ""string"",
                 ""Client_secret"": ""string"",
+                ""ChavePix"": ""95127446000198"",
                 ""NumeroProximaCobranca"": 1
             }
        },

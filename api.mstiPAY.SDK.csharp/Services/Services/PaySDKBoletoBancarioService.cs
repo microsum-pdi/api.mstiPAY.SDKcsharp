@@ -139,7 +139,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <param name="situacao">Define a situação das transações que deseja listar.</param>
         /// <param name="banco">Define qual banco deseja pesquisar.</param>
         /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
-        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoBoleto banco)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco)
         {
             return await ExecuteGetAsync($"/api/pagar/boleto/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
         }

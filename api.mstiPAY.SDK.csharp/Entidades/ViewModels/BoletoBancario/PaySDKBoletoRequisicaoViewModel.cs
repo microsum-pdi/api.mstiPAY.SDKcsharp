@@ -1,5 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
@@ -10,7 +11,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
         [JsonProperty(Order = 2)]
-        public EPaySDKBancoBoleto Banco { get; set; }
+        public EPaySDKBancoIntegrador Banco { get; set; }
 
         /// <summary>
         /// Data de emissão do boleto (formato "yyyy-MM-dd").
@@ -178,13 +179,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// Informações do pagador do boleto
         /// </summary>
         [JsonProperty(Order = 26)]
-        public PaySDKBoletoPagador Pagador { get; set; }
+        public PaySDKPagadorSharedVM Pagador { get; set; }
         
         /// <summary>
         /// Informações do sacador/avalista do boleto
         /// </summary>
         [JsonProperty(Order = 27)]
-        public PaySDKBoletoPagador SacadorAvalista { get; set; }
+        public PaySDKPagadorSharedVM SacadorAvalista { get; set; }
 
         /// <summary>
         /// Informações do beneficiário. Quem receberá o valor da cobrança
@@ -404,130 +405,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// </summary>
         [JsonProperty(Order = 5)]
         public string MaximoPagamentoParcialBoleto { get; set; }
-    }
-
-    public class PaySDKBoletoPagador
-    {
-        /// <summary> 
-        /// Código que identifica o tipo de inscrição do Pagador. 
-        /// Domínios: 
-        /// <para>1 - CPF</para>  
-        /// <para>2 - CNPJ</para> 
-        /// </summary> 
-        [JsonProperty(Order = 1)]
-        public int TipoInscricao { get; set; }
-
-        /// <summary>
-        /// Número de inscrição do pagador. Para o tipo = 1, informar numero do CPF. Para o tipo = 2, informar numero do CNPJ.
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string NumeroInscricao { get; set; }
-
-        /// <summary>
-        /// Nome do pagador.
-        /// </summary>
-        [JsonProperty(Order = 3)]
-        public string Nome { get; set; }
-
-        /// <summary>
-        /// Número de telefone do pagador
-        /// <para>No Bradesco, utilizar formato: 01234567891</para>
-        /// </summary>
-        [JsonProperty(Order = 4)]
-        public string Telefone { get; set; }
-
-        /// <summary>
-        /// Email do Pagador
-        /// </summary>
-        [JsonProperty(Order = 5)]
-        public string Email { get; set; }
-
-        /// <summary>
-        /// Dados de Endereço do Pagador
-        /// </summary>
-        [JsonProperty(Order = 6)]
-        public EnderecoVM Endereco { get; set;}
-    }
-
-    public class EnderecoVM
-    {
-        /// <summary>
-        /// Para o Banco do Brasil, Tipo do endereço
-        /// </summary>        
-        [JsonProperty(Order = 1)]
-        public string TipoEndereco { get; set; }
-
-        /// <summary>
-        /// Logradouro (Avenida, Rua, Viela, etc...)
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string Logradouro { get; set; }
-
-        /// <summary>
-        /// Número
-        /// </summary>
-        [JsonProperty(Order = 3)]
-        public string Numero { get; set; }
-
-        /// <summary>
-        /// Nome do Bairro
-        /// </summary>
-        [JsonProperty(Order = 4)]
-        public string Bairro { get; set; }
-
-        /// <summary>
-        /// Complemento
-        /// </summary>
-        [JsonProperty(Order = 5)]
-        public string Complemento { get; set; }
-
-        /// <summary>
-        /// Cep do Endereço
-        /// </summary>
-        [JsonProperty(Order = 6)]
-        public string Cep { get; set; }
-
-        /// <summary>
-        /// Código da Cidade
-        /// </summary>
-        [JsonProperty(Order = 7)]
-        public string CidadeCodigo { get; set; }
-
-        /// <summary>
-        /// Descrição/Nome da Cidade
-        /// </summary>
-        [JsonProperty(Order = 8)]
-        public string CidadeDescricao { get; set; }
-
-        /// <summary>
-        /// Descrição/Nome da UF
-        /// </summary>
-        [JsonProperty(Order = 9)]
-        public string UFDescricao { get; set; }
-
-        /// <summary>
-        /// Código da UF
-        /// </summary>
-        [JsonProperty(Order = 10)]
-        public string UFCodigo { get; set; }
-
-        /// <summary>
-        /// Sigla da UF
-        /// </summary>
-        [JsonProperty(Order = 11)]
-        public string UFSigla { get; set; }
-
-        /// <summary>
-        /// Código do País
-        /// </summary>
-        [JsonProperty(Order = 12)]
-        public string PaisCodigo { get; set; }
-
-        /// <summary>
-        /// Descrição/Nome do País
-        /// </summary>
-        [JsonProperty(Order = 13)]
-        public string PaisDescricao { get; set; }
     }
 
     public class PaySDKBoletoBeneficiarioFinal
