@@ -102,7 +102,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public PaySDKPagadorSharedVM Pagador { get; set; }
 
         [JsonProperty(Order = 20)]
-        public QrCodeOutputVM QrCode { get; set; }
+        public PaySDKQrCodeOutputVM QrCode { get; set; }
 
         /// <summary>
         /// Detalhamento de ações específicas para boletos de cobrança do Banco do Brasil
@@ -159,7 +159,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public PaySDKEnderecoSharedVM Endereco { get; set; }
     }
 
-    public class QrCodeOutputVM
+    public class PaySDKQrCodeOutputVM
     {
         [JsonProperty(Order = 1)]
         public string Url { get; set; }

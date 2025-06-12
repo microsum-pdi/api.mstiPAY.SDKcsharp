@@ -140,25 +140,25 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança
         /// </summary>
         [JsonProperty(Order = 18)]
-        public PaySDKBoletoDescontoPadrao Desconto { get; set; }
+        public PaySDKDescontoPadraoShared Desconto { get; set; }
 
         /// <summary>
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o segundo desconto
         /// </summary>
         [JsonProperty(Order = 19)]
-        public PaySDKBoletoDescontoBase SegundoDesconto { get; set; }
+        public PaySDKDescontoBaseShared SegundoDesconto { get; set; }
 
         /// <summary>
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o terceiro desconto
         /// </summary>
         [JsonProperty(Order = 20)]
-        public PaySDKBoletoDescontoBase TerceiroDesconto { get; set; }
+        public PaySDKDescontoBaseShared TerceiroDesconto { get; set; }
 
         [JsonProperty(Order = 21)]
-        public PaySDKBoletoJurosMora JurosMora { get; set; }
+        public PaySDKJurosShared JurosMora { get; set; }
 
         [JsonProperty(Order = 22)]
-        public PaySDKBoletoMulta Multa { get; set; }
+        public PaySDKMultaShared Multa { get; set; }
 
         [JsonProperty(Order = 23)]
         public PaySDKBoletoBonificacao Bonificacao { get; set; }
@@ -209,137 +209,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string PrazoDecurso { get; set; }
 
         public PaySDKBoletoRequisicaoViewModel() { }
-    }
-
-    public class PaySDKBoletoDescontoPadrao : PaySDKBoletoDescontoBase
-    {
-        /// <summary> 
-        /// Como o desconto será concedido
-        /// <para>SANTANDER:</para>
-        /// <para>0 - ISENTO</para>
-        /// <para>1 - VLR FIXO ATÉ A DATA INFORMADA</para>
-        /// <para>2 - VLR POR ANTECIPAÇÃO DIA CORRIDO</para>
-        /// <para>3 - VLR POR ANTECIPAÇÃO DIA ÚTIL</para>
-        /// <para>SICOOB:</para>
-        /// <para>0 - SEM DESCONTO</para> 
-        /// <para>1 - VLR FIXO ATÉ A DATA INFORMADA</para> 
-        /// <para>2 - PERCENTUAL ATÉ A DATA INFORMADA</para> 
-        /// <para>3 - VLR POR ANTECIPAÇÃO DIA CORRIDO</para> 
-        /// <para>4 - VLR POR ANTECIPAÇÃO DIA ÚTIL</para> 
-        /// <para>5 - PERCENTUAL POR ANTECIPAÇÃO DIA CORRIDO</para> 
-        /// <para>6 - PERCENTUAL POR ANTECIPAÇÃO DIA ÚTIL</para>
-        /// <para>BRADESCO / SICREDI:</para>
-        /// <para>1 - VALOR</para>
-        /// <para>2 - PERCENTUAL</para>
-        /// <para>BANCO DO BRASIL:</para>
-        /// <para>0 - SEM DESCONTO</para> 
-        /// <para>1 - VLR FIXO ATE A DATA INFORMADA</para> 
-        /// <para>2 - PERCENTUAL ATE A DATA INFORMADA</para> 
-        /// <para>3 - DESCONTO POR DIA DE ANTECIPACAO</para> 
-        /// </summary> 
-        [JsonProperty(Order = 1)]
-        public int Tipo { get; set; }
-    }
-
-    public class PaySDKBoletoDescontoBase
-    {
-        /// <summary>
-        /// Se tipo > 0, Definir uma data de expiração do desconto, no formato "yyyy-MM-dd".
-        /// </summary>
-        [JsonProperty(Order = 1)]
-        public string DataExpiracao { get; set; }
-
-        /// <summary>
-        /// Se tipo = 2, definir uma porcentagem de desconto >= 000 (dois últimos caracteres representam as casas decimais).
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string Porcentagem { get; set; }
-
-        /// <summary>
-        /// Se tipo = 1, definir um valor de desconto >= 000, (sem casas decimais. Dois últimos caracteres simbolizam os centavos).
-        /// </summary>
-        [JsonProperty(Order = 3)]
-        public string Valor { get; set; }
-    }
-
-    public class PaySDKBoletoJurosMora
-    {
-        /// <summary> 
-        /// Código utilizado pela FEBRABAN para identificar o tipo de taxa de juros, sendo: 
-        /// <para>BRADESCO / SICREDI: </para>
-        /// <para>1 - VALOR</para>
-        /// <para>2 - PERCENTUAL</para>
-        /// <para>BANCO DO BRASIL / SICOOB: </para> 
-        /// <para>0 - DISPENSAR</para> 
-        /// <para>1 - VALOR DIA ATRASO</para> 
-        /// <para>2 - TAXA MENSAL</para> 
-        /// <para>3 - ISENTO.</para> 
-        /// Se informado ‘0’ (zero) ou ‘3’ (três), os campos “PERCENTUAL DE JUROS DO TÍTULO” e “VALOR DO JUROS DO TÍTULO” não devem ser informados ou ser informados igual a ‘0’ (zero). 
-        /// O valor de juros e multa incidem sobre o valor atual do boleto(valor do boleto - valor de abatimento). 
-        /// Tipo de taxa de juros.
-        /// </summary> 
-        [JsonProperty(Order = 1)]
-        public int Tipo { get; set; }
-
-        /// <summary>
-        /// Data a partir da qual será calculado juros, no formato "yyyy-MM-dd"
-        /// <para>Bradesco: Não pode ter um intervalo maior que 100 dias após a Data de Vencimento</para>
-        /// <para>Sicoob: Deve ser maior que a data de vencimento do boleto e menor ou igual que data limite de pagamento</para>
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string Data { get; set; }
-
-        /// <summary>
-        /// Se tipo = 2, definir uma porcentagem de juros >= 000 (dois últimos caracteres representam as casas decimais)
-        /// </summary>
-        [JsonProperty(Order = 3)]
-        public string Porcentagem { get; set; }
-
-        /// <summary>
-        /// Se tipo = 1, definir um valor de juros >= 000 (dois últimos caracteres representam os centavos)
-        /// 
-        /// <para>Ex.: "15700" => "R$ 157,00"</para> 
-        /// </summary>
-        [JsonProperty(Order = 4)]
-        public string Valor { get; set; }
-    }
-
-    public class PaySDKBoletoMulta
-    {
-        /// <summary> 
-        /// Código para identificação do tipo de multa para o Título de Cobrança, inteiro >= 0, sendo: 
-        /// <para>BRADESCO / SICREDI:</para>
-        /// <para>1 - VALOR</para>
-        /// <para>2 - PERCENTUAL</para>
-        /// <para>BANCO DO BRASIL / SICOOB:</para>
-        /// <para>0 - Sem multa</para> 
-        /// <para>1 - Valor da Multa</para> 
-        /// <para>2 - Percentual da Multa</para> 
-        /// Se informado ‘0’ (zero) os campos “DATA DE MULTA”, “PERCENTUAL DE MULTA” e “VALOR DA MULTA” não devem ser informados ou ser informados iguais a ‘0’ (zero). 
-        /// O valor de juros e multa incidem sobre o valor atual do boleto(valor do boleto - valor de abatimento). 
-        /// Como a multa será concedida, inteiro >= 0. 
-        /// </summary> 
-        [JsonProperty(Order = 1)]
-        public int Tipo { get; set; }
-
-        /// <summary>
-        /// Se tipo > 0, Definir uma data de multa, no formato "yyyy-MM-dd"
-        /// <para>No Bradesco, não pode ter um intervalo maior que 100 dias após a Data de Vencimento</para>
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string Data { get; set; }
-
-        /// <summary>
-        /// Se tipo = 2, definir uma porcentagem de multa >= 000 ((dois últimos caracteres representam as casas decimais)
-        /// </summary>
-        [JsonProperty(Order = 3)]
-        public string Porcentagem { get; set; }
-
-        /// <summary>
-        /// Se tipo = 1, definir valor do juros >= 0.00 (formato decimal separado por ".").
-        /// </summary>
-        [JsonProperty(Order = 4)]
-        public string Valor { get; set; }
     }
 
     public class PaySDKBoletoBonificacao

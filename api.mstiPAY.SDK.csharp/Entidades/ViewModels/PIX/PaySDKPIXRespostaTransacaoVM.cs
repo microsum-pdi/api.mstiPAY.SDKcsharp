@@ -81,7 +81,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Os campos aninhados sob o identificador calendário organizam informações a respeito de controle de tempo da cobrança.
         /// </summary>
         [JsonProperty(Order = 9)]
-        public CalendarioResposta Calendario { get; set; }
+        public PaySDKPIXCalendarioResposta Calendario { get; set; }
 
         /// <summary>
         /// Dados do Devedor da Transação
@@ -121,10 +121,12 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public string QrCodeEMV { get; set; }
     }
 
-    public class CalendarioResposta
+    public class PaySDKPIXCalendarioResposta
     {
         /// <summary>
-        /// Indica o momento em que foi criada a cobrança. (Formato: yyyy-MM-dd HH-mm-ss)
+        /// Indica o momento em que foi criada a cobrança.
+        /// <para>Formato Cob: yyyy-MM-dd HH-mm-ss</para>
+        /// <para>Formato CobV: yyyy-MM-dd</para>
         /// </summary>
         [JsonProperty(Order = 1)]
         public string Criacao { get; set; }

@@ -13,9 +13,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         ""Expiracao"": 3600,
         ""SolicitacaoPagador"": ""Transação PIX Teste"",
         ""IdFatura"": ""ABCDEF12345"",
-        ""Valor"": {
-            ""Original"": ""12345""
-        },
+        ""ValorOriginal"": ""12345"",
         ""Pagador"": {
             ""TipoInscricao"": 2,
             ""NumeroInscricao"": ""05462662000105"",
@@ -29,103 +27,14 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         ]
     }
     ")]
-    public class PaySDKPIXImediatoCriarTransacaoVM
+    public class PaySDKPIXImediatoCriarTransacaoVM : PaySDKPIXBaseCriarTransacaoVM
     {
-        [JsonProperty(Order = 1)]
-        public EPaySDKTipoAmbiente Ambiente { get; set; }
-
-        [JsonProperty(Order = 2)]
-        public EPaySDKBancoIntegrador Banco { get; set; }
-
         /// <summary>
-        /// Tempo de vida da cobrança, especificado em segundos a partir da data de criação
+        /// Tempo de vida da cobrança imediata, especificado em segundos a partir da data de criação.
+        /// <para>- Valor padrão: 86400 -> 1 Hora</para>
         /// </summary>
-        [JsonProperty(Order = 3)]
+        [JsonProperty(Order = 1)]
         public int Expiracao { get; set; }
-
-        /// <summary>
-        /// O campo solicitacaoPagador, opcional, determina um texto a ser apresentado ao pagador para que ele possa digitar uma informação correlata, 
-        /// em formato livre, a ser enviada ao recebedor. 
-        /// <para></para>
-        /// Esse texto será preenchido, na pacs.008, pelo PSP do pagador, no campo RemittanceInformation. 
-        /// O tamanho do campo na pacs.008 está limitado a 140 caracteres.
-        /// </summary>
-        [JsonProperty(Order = 4)]
-        public string SolicitacaoPagador { get; set; }
-
-        /// <summary>
-        /// Número da fatura - Número de controle do cliente
-        /// </summary>
-        [JsonProperty(Order = 5)]
-        public string IdFatura { get; set; }
-
-        /// <summary>
-        /// Valores monetários referentes à cobrança.
-        /// </summary>
-        [JsonProperty(Order = 6)]
-        public Valor Valor { get; set; }
-
-        /// <summary>
-        /// Identificador da localização do payload.
-        /// </summary>
-        [JsonProperty(Order = 7)]
-        public Loc Loc { get; set; }
-
-        /// <summary>
-        /// Os campos aninhados sob o objeto pagador são opcionais e identificam o devedor, 
-        /// ou seja, a pessoa ou a instituição a quem a cobrança está endereçada. 
-        /// <para></para>
-        /// Em transações PIX imediatas, é utilizado somente os valores dos campos: 'TipoInscricao', 'NumeroInscricao' e 'Nome';
-        /// </summary>
-        [JsonProperty(Order = 8)]
-        public PaySDKPagadorSharedVM Pagador { get; set; }
-
-        /// <summary>
-        /// Informações adicionais
-        /// <para></para>
-        /// Cada respectiva informação adicional contida na lista (nome e valor) deve ser apresentada ao pagador.
-        /// </summary>
-        [JsonProperty(Order = 9)]
-        public InfoAdicionais[] InfoAdicionais { get; set; }
-    }
-
-    public class Loc
-    {
-        /// <summary>
-        /// Id da location
-        /// </summary>
-        [JsonProperty(Order = 1)]
-        public int Id { get; set; }
-
-        /// <summary>
-        /// Localização do Payload a ser informada na criação da cobrança.
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string Location { get; set; }
-
-        /// <summary>
-        /// Tipo da cobrança
-        /// </summary>
-        [JsonProperty(Order = 3)]
-        public string TipoCob { get; set; }
-
-        /// <summary>
-        /// Data em que a location foi criada. (Formato: yyyy-MM-dd)
-        /// </summary>
-        [JsonProperty(Order = 4)]
-        public string Criacao { get; set; }
-    }
-
-    public class Valor
-    {
-        /// <summary>
-        /// Valor original da cobrança. 
-        /// (dois últimos caracteres representam os centavos) 
-        /// 
-        /// <para>Ex.: "15700" => "R$ 157,00"</para> 
-        /// </summary>
-        [JsonProperty(Order = 1)]
-        public string Original { get; set; }
 
         /// <summary>
         /// Trata-se de um campo que determina se o valor final do documento pode ser alterado pelo pagador. 
@@ -140,11 +49,12 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// <para></para>
         /// 1 - Pagador pode alterar o valor.
         /// </summary>
-        [JsonProperty(Order = 2)]
+        [JsonProperty(Order = 3)]
         public int ModalidadeAlteracao { get; set; }
 
         /// <summary>
-        /// É uma estrutura opcional relacionada ao conceito de recebimento de numerário. 
+        /// ***Definição de PIX Saque ou PIX Troco.***
+        /// <remarks>
         /// <para></para>
         /// Apenas um agrupamento por vez é permitido, quando há saque não há troco e vice-versa.
         /// <para></para>
@@ -153,15 +63,16 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Para que o preenchimento do objeto retirada seja considerado válido as seguintes regras se aplicam:
         /// <para>1. Os campos modalidadeAgente e prestadorDoServicoDeSaque são de preenchimento obrigatório;</para>
         /// <para>2. Quando o saque estiver presente a cobrança deve respeitar as seguintes condições:
-        /// - O campo valor.original deve ser preenchido com valor igual a 0.00 (zero);
-        /// - O campo valor.modalidadeAlteracao deve possuir o valor 0 (zero) explicitamente, ou implicitamente(pelo não preenchimento).</para>
+        /// <para></para>- O campo ValorOriginal deve ser preenchido com valor igual a 0.00 (zero);
+        /// <para></para>- O campo ModalidadeAlteracao deve possuir o valor 0 (zero) explicitamente, ou implicitamente(pelo não preenchimento).</para>
         /// <para>3. Quando o troco estiver presente a cobrança deve respeitar as seguintes condições:</para>
-        /// <para>- O campo valor.original deve ser preenchido com valor maior que 0.00 (zero);</para>
-        /// <para>- O campo valor.modalidadeAlteracao deve possuir o valor 0 (zero) explicitamente, ou implicitamente(pelo não preenchimento).</para>
-        /// <para>4. IMPORTANTE: Quando usados o saque ou troco não será permitida a alteração do valor.original recebido.
-        /// Na presença de saque ou troco o recebimento do campo valor.modalidadeAlteracao com valor 1 (um) é considerado erro.</para>
+        /// <para>- O campo ValorOriginal deve ser preenchido com valor maior que 0.00 (zero);</para>
+        /// <para>- O campo ModalidadeAlteracao deve possuir o valor 0 (zero) explicitamente, ou implicitamente(pelo não preenchimento).</para>
+        /// <para>4. IMPORTANTE: Quando usados o saque ou troco não será permitida a alteração do ValorOriginal recebido.
+        /// Na presença de saque ou troco o recebimento do campo ModalidadeAlteracao com valor 1 (um) é considerado erro.</para>
+        /// </remarks>
         /// </summary>
-        [JsonProperty(Order = 3)]
+        [JsonProperty(Order = 4)]
         public Retirada Retirada { get; set; }
     }
 
@@ -256,20 +167,5 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </summary>
         [JsonProperty(Order = 4)]
         public string PrestadorDoServicoDeSaque { get; set; }
-    }
-
-    public class InfoAdicionais
-    {
-        /// <summary>
-        /// Nome do campo.
-        /// </summary>
-        [JsonProperty(Order = 1)]
-        public string Nome { get; set; }
-
-        /// <summary>
-        /// Dados do campo.
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string Valor { get; set; }
     }
 }

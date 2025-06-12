@@ -1,28 +1,29 @@
-﻿using System.Xml.Serialization;
+﻿using Newtonsoft.Json;
+using System.Xml.Serialization;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.Enums
 {
     /// <summary>
     /// Tipo da Transação PIX
     /// 
-    /// <para>1 - Cob</para>
-    /// <para>2 - CobV</para>
+    /// <para>1 - CobrancaImediata</para>
+    /// <para>2 - CobrancaComVencimento</para>
     /// 
     /// </summary>
     public enum EPaySDKTipoTransacaoPIX
     {
         /// <summary>
-        /// 1 = Cob
+        /// 1 = CobrancaImediata
         /// <para>Cobranca imediata</para>
         /// </summary>
-        [XmlEnum("Cob")]
-        Cob = 1,
+        [XmlEnum("CobrancaImediata")]
+        CobrancaImediata = 1,
 
         /// <summary>
-        /// 2 = CobV
+        /// 2 = CobrancaComVencimento
         /// <para>Cobranca com vencimento</para>
         /// </summary>
-        [XmlEnum("CobV")]
-        CobV = 2
+        [XmlEnum("CobrancaComVencimento")]
+        CobrancaComVencimento = 2
     }
 }
