@@ -73,25 +73,25 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </remarks>
         /// </summary>
         [JsonProperty(Order = 4)]
-        public Retirada Retirada { get; set; }
+        public PaySDKPIXRetiradaVM Retirada { get; set; }
     }
 
-    public class Retirada
+    public class PaySDKPIXRetiradaVM
     {
         /// <summary>
         /// Informações relacionadas ao saque.
         /// </summary>
         [JsonProperty(Order = 1)]
-        public Saque Saque { get; set; }
+        public PaySDKPIXSaqueVM Saque { get; set; }
 
         /// <summary>
         /// Informações relacionadas ao troco.
         /// </summary>
         [JsonProperty(Order = 2)]
-        public Troco Troco { get; set; }
+        public PaySDKPIXTrocoVM Troco { get; set; }
     }
 
-    public class Saque
+    public class PaySDKPIXSaqueVM
     {
         /// <summary>
         /// Valor do saque efetuado. (dois últimos caracteres representam os centavos) 
@@ -132,7 +132,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public string PrestadorDoServicoDeSaque { get; set; }
     }
 
-    public class Troco
+    public class PaySDKPIXTrocoVM
     {
         /// <summary>
         /// Valor do troco efetuado. (dois últimos caracteres representam os centavos) 

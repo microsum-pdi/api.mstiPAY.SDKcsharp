@@ -40,7 +40,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Identificador da localização do payload.
         /// </summary>
         [JsonProperty(Order = 6)]
-        public Loc Loc { get; set; }
+        public PaySDKPIXLocVM Loc { get; set; }
 
         /// <summary>
         /// Os campos aninhados sob o objeto pagador são opcionais e identificam o devedor, 
@@ -57,10 +57,10 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Cada respectiva informação adicional contida na lista (nome e valor) deve ser apresentada ao pagador.
         /// </summary>
         [JsonProperty(Order = 8)]
-        public InfoAdicionais[] InfoAdicionais { get; set; }
+        public PaySDKPIXInfoAdicionaisVM[] InfoAdicionais { get; set; }
     }
 
-    public class Loc
+    public class PaySDKPIXLocVM
     {
         /// <summary>
         /// Id da location
@@ -87,7 +87,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public string Criacao { get; set; }
     }
 
-    public class InfoAdicionais
+    public class PaySDKPIXInfoAdicionaisVM
     {
         /// <summary>
         /// Nome do campo.

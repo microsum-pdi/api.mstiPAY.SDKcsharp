@@ -93,7 +93,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Identificador da localização do payload.
         /// </summary>
         [JsonProperty(Order = 11)]
-        public Loc Loc { get; set; }
+        public PaySDKPIXLocVM Loc { get; set; }
 
         /// <summary>
         /// Id da Transação PIX, utilizado para conciliação da transação nas APIs integradas.
