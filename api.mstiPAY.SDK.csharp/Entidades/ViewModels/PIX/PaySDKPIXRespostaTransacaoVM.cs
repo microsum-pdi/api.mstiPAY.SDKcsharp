@@ -46,108 +46,99 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Status da Transação PIX:
         /// <para>1 - Ativa</para>
         /// <para>2 - Concluida</para>
-        /// <para>3 - Removida_Recebedor</para>
-        /// <para>4 - Removida_PSP</para>
+        /// <para>3 - CanceladaRecebedor</para>
+        /// <para>4 - CanceladaPagador</para>
         /// </summary>
         [BsonRepresentation(BsonType.String)]
         [JsonProperty(Order = 4)]
         public EPaySDKSituacaoTransacaoPIX Situacao { get; set; }
 
         /// <summary>
-        /// Valor original da cobrança.
+        /// Indica o momento em que foi criada a cobrança.
+        /// <para>Formato Cob: yyyy-MM-dd HH-mm-ss</para>
+        /// <para>Formato CobV: yyyy-MM-dd</para>
         /// </summary>
         [JsonProperty(Order = 5)]
+        public string DataCriacao { get; set; }
+
+        /// <summary>
+        /// Momento de expiração da Transação PIX. (Formato: yyyy-MM-dd HH-mm-ss)
+        /// <para>Obs.: Para Cobrança PIX Imediata.</para>
+        /// </summary>
+        [JsonProperty(Order = 6)]
+        [BsonIgnoreIfNull]
+        public string DataExpiracao { get; set; }
+
+        /// <summary>
+        /// Data de vencimento da cobrança, para cobranças com vencimento.
+        /// <para>(Formato: yyyy-MM-dd)</para>
+        /// <para>Obs.: Para Cobrança PIX com Vencimento.</para>
+        /// </summary>
+        [JsonProperty(Order = 7)]
+        [BsonIgnoreIfNull]
+        public string DataVencimento { get; set; }
+
+        /// <summary>
+        /// Quantidade de dias corridos após calendario.dataDeVencimento, em que a cobrança poderá ser paga.
+        /// </summary>
+        [JsonProperty(Order = 8)]
+        [BsonIgnoreIfDefault]
+        public int ValidadeAposVencimento { get; set; }
+
+        /// <summary>
+        /// Valor original da cobrança.
+        /// </summary>
+        [JsonProperty(Order = 9)]
         public string ValorOriginal { get; set; }
 
         /// <summary>
         /// Valor pago
         /// </summary>
-        [JsonProperty(Order = 6)]
+        [JsonProperty(Order = 10)]
         public string ValorPago { get; set; }
 
         /// <summary>
         /// Data do Pagamento/Baixa da cobrança
         /// </summary>
-        [JsonProperty(Order = 7)]
+        [JsonProperty(Order = 11)]
         public string DataPagamentoBaixa { get; set; }
 
         /// <summary>
         /// Número da fatura - Número de controle do cliente
         /// </summary>
-        [JsonProperty(Order = 8)]
+        [JsonProperty(Order = 12)]
         public string IdFatura { get; set; }
-
-        /// <summary>
-        /// Os campos aninhados sob o identificador calendário organizam informações a respeito de controle de tempo da cobrança.
-        /// </summary>
-        [JsonProperty(Order = 9)]
-        public PaySDKPIXCalendarioResposta Calendario { get; set; }
 
         /// <summary>
         /// Dados do Devedor da Transação
         /// </summary>
-        [JsonProperty(Order = 10)]
+        [JsonProperty(Order = 13)]
         public PaySDKPagadorSharedVM Pagador { get; set; }
 
         /// <summary>
         /// Identificador da localização do payload.
         /// </summary>
-        [JsonProperty(Order = 11)]
+        [JsonProperty(Order = 14)]
+        [BsonIgnoreIfNull]
         public PaySDKPIXLocVM Loc { get; set; }
 
         /// <summary>
         /// Id da Transação PIX, utilizado para conciliação da transação nas APIs integradas.
         /// </summary>
-        [JsonProperty(Order = 12)]
+        [JsonProperty(Order = 15)]
         public string TxId { get; set; }
 
         /// <summary>
         /// Localização do payload
         /// <para>Ex.: pix.example.com/qr/v2/2353c790eefb11eaadc10242ac120002</para>
         /// </summary>
-        [JsonProperty(Order = 13)]
+        [JsonProperty(Order = 16)]
         public string Location { get; set; }
-
-        /// <summary>
-        /// Chave PIX/DICT do recebedor
-        /// </summary>
-        [JsonProperty(Order = 14)]
-        public string Chave { get; set; }
 
         /// <summary>
         /// Conteúdo do QrCode da Cobrança
         /// </summary>
-        [JsonProperty(Order = 15)]
+        [JsonProperty(Order = 17)]
         public string QrCodeEMV { get; set; }
-    }
-
-    public class PaySDKPIXCalendarioResposta
-    {
-        /// <summary>
-        /// Indica o momento em que foi criada a cobrança.
-        /// <para>Formato Cob: yyyy-MM-dd HH-mm-ss</para>
-        /// <para>Formato CobV: yyyy-MM-dd</para>
-        /// </summary>
-        [JsonProperty(Order = 1)]
-        public string Criacao { get; set; }
-
-        /// <summary>
-        /// Momento de expiração da Transação PIX. (Formato: yyyy-MM-dd HH-mm-ss)
-        /// </summary>
-        [JsonProperty(Order = 2)]
-        public string Expiracao { get; set; }
-
-        /// <summary>
-        /// Data de vencimento da cobrança, para cobranças com vencimento.
-        /// <para>(Formato: yyyy-MM-dd)</para>
-        /// </summary>
-        [JsonProperty(Order = 3)]
-        public string DataVencimento { get; set; }
-
-        /// <summary>
-        /// Quantidade de dias corridos após calendario.dataDeVencimento, em que a cobrança poderá ser paga.
-        /// </summary>
-        [JsonProperty(Order = 4)]
-        public int ValidadeAposVencimento { get; set; }
     }
 }
