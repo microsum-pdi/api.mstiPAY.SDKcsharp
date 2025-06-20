@@ -41,19 +41,25 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
        },
        ""ConfigAPIBradesco"": {
             ""Homologacao"": {
-                ""Client_key"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
-                ""Client_secret"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
+                ""Client_Key_API_Cobranca"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
+                ""Client_Secret_API_Cobranca"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
+                ""Client_Id_API_PIX"": ""ed7f39db-50a6-4377-a590-20172d362a28"",
+                ""Client_Secret_API_PIX"": ""91be5f51-7f2e-4298-8e48-fabdc23c313e"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
+                ""ChavePix"": ""b3bdd4e4-7cdc-41c1-bd70-7842d987d79f"",
                 ""NumeroProximaCobranca"": 50000000000
             },
             ""Producao"": {
-                ""Client_key"": ""string"",
-                ""Client_secret"": ""string"",
+                ""Client_Key_API_Cobranca"": ""string"",
+                ""Client_Secret_API_Cobranca"": ""string"",
+                ""Client_Id_API_PIX"": ""string"",
+                ""Client_Secret_API_PIX"": ""string"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
+                ""ChavePix"": ""string"",
                 ""NumeroProximaCobranca"": 1
             }
        },

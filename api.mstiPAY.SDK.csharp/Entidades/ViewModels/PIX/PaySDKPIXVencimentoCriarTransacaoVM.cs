@@ -54,7 +54,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
                 ""UFSigla"": ""GO""
             }
         },
-        ""InfoAdicionais"": [
+        ""InformacoesAdicionais"": [
             {
                 ""nome"": ""Teste"",
                 ""valor"": ""Informação Adicional a ser apresentada ao pagador""

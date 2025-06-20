@@ -1,4 +1,6 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+﻿using Newtonsoft.Json;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
     /// **Processo de Obtenção de Credenciais em Produção para as APIs do Bradesco**
@@ -66,9 +68,13 @@
 
         public class ConfigAPIBradescoAmbienteVM
         {
-            public string Client_key { get; set; }
+            public string Client_Key_API_Cobranca { get; set; }
 
-            public string Client_secret { get; set; }
+            public string Client_Secret_API_Cobranca { get; set; }
+
+            public string Client_Id_API_PIX { get; set; }
+
+            public string Client_Secret_API_PIX { get; set; }
 
             public string Carteira { get; set; }
 
@@ -83,11 +89,24 @@
             public string Conta { get; set; }
 
             /// <summary>
+            /// Chave PIX da empresa
+            /// </summary>
+            public string ChavePIX { get; set; }
+
+            /// <summary>
             /// Número sequencial, utilizado para a geração do NOSSO NÚMERO dos boletos
             /// <para>Limite de 11 caracteres</para>
             /// <para>Exemplo: 3100000275</para> 
             /// </summary>
             public long NumeroProximaCobranca { get; set; }
+
+            /// <summary>
+            /// Configuração de WebHook PIX habilitado
+            /// <para>SIM/NÃO</para>
+            /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
+            /// </summary>
+            [JsonIgnore]
+            public string WebHookPIXHabilitado { get; set; }
         }
     }
 }
