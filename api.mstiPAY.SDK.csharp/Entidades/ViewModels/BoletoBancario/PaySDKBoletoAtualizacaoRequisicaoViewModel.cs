@@ -6,14 +6,16 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 @"{
     ""IdTransacao"": ""67caf7e7ee474d31b1b8f713"",
     ""Ambiente"": ""Homologação"",
-    ""Banco"": ""Bradesco"",
-    ""DataVencimento"": ""2025-05-20"",
+    ""Banco"": ""Sicoob"",
+    ""DataVencimento"": ""2025-07-20"",
+    ""ValorOriginal"": 12345,
     ""ValorAbatimento"": 1234,
     ""QuantidadeDiasProtesto"": 0,
     ""QuantidadeDiasNegativacao"": 0,
     ""NumeroDiasLimiteRecebimento"": 0,
     ""NumeroTituloBeneficiario"": ""11PL39321422847"",
     ""IndicadorNovaDataVencimento"": ""S"",
+    ""IndicadorAlterarValorOriginal"": ""S"",
     ""IndicadorAtribuirDesconto"": ""N"",
     ""IndicadorAlterarDesconto"": ""S"",
     ""IndicadorAlterarDataDesconto"": ""S"",
@@ -32,6 +34,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     ""IndicadorAlterarSeuNumero"": ""S"",
     ""IndicadorAlterarEnderecoPagador"": ""S"",
     ""IndicadorAlterarPrazoBoletoVencido"": ""S"",
+    ""IndicadorAlterarRecebimentoPix"": ""S"",
     ""Desconto"": {
       ""Tipo"": 2,
       ""DataExpiracao"": ""2025-04-07"",
@@ -65,7 +68,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         ""Cep"": ""74475500"",
         ""UFSigla"": ""GO""
       }
-    }
+    },
+    ""IndicadorPix"": ""S""
 }
 ")]
     public class PaySDKBoletoAtualizacaoRequisicaoViewModel : PaySDKBoletoRequisicaoViewModel
@@ -81,6 +85,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>N - NÃO</para> 
         /// </summary> 
         public string IndicadorNovaDataVencimento { get; set; }
+
+        /// <summary>
+        /// No Sicoob, indica a intenção de alterar o valor original do boleto. 
+        /// <para>S - SIM</para> 
+        /// <para>N - NÃO</para> 
+        /// </summary> 
+        public string IndicadorAlterarValorOriginal { get; set; }
 
         /// <summary> 
         /// Indica a intenção de atribuir desconto ao boleto. 
@@ -207,5 +218,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>N - NÃO</para> 
         /// </summary> 
         public string IndicadorAlterarPrazoBoletoVencido { get; set; }
+
+        /// <summary>
+        /// No Sicoob, indica a intenção de alterar o recebimento com PIX do boleto
+        /// <para>S - SIM</para> 
+        /// <para>N - NÃO</para> 
+        /// </summary>
+        public string IndicadorAlterarRecebimentoPix { get; set; }
     }
 }

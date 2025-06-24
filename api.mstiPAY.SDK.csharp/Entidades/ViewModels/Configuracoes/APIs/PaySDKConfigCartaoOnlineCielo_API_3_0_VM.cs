@@ -1,4 +1,4 @@
-namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
     /// **Configurações para integração com a API Cielo Ecommerce 3.0**

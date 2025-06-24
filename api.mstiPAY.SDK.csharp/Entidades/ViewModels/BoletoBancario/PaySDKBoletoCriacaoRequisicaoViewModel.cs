@@ -6,13 +6,15 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""Bradesco"",
+        ""Banco"": ""Sicoob"",
         ""DataEmissao"": ""2025-02-17"",
         ""DataVencimento"": ""2025-03-17"",
         ""ValorOriginal"": 12345,
         ""ValorAbatimento"": 1234,
         ""IOF"": 0,
+        ""TipoProtesto"": 3,
         ""QuantidadeDiasProtesto"": 0,
+        ""TipoNegativacao"": 3,
         ""QuantidadeDiasNegativacao"": 0,
         ""IndicadorAceiteTituloVencido"": ""S"",
         ""NumeroDiasLimiteRecebimento"": 0,

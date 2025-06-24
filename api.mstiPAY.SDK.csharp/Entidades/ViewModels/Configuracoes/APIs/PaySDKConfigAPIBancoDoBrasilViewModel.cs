@@ -1,6 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 
-namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
     /// **Configurações para integração com as API´s do Banco do Brasil**
@@ -88,30 +88,30 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         {
             if (Ambiente == EPaySDKTipoAmbiente.Produção)
             {
-                return Producao != null || 
+                return Producao != null ||
                     !string.IsNullOrEmpty(Producao?.NumeroConvenio) ||
                     !string.IsNullOrEmpty(Producao?.NumeroCarteira) ||
                     !string.IsNullOrEmpty(Producao?.NumeroVariacaoCarteira) ||
                     !string.IsNullOrEmpty(Producao?.CodigoModalidade) ||
                     !string.IsNullOrEmpty(Producao?.Agencia) ||
-                    !string.IsNullOrEmpty(Producao?.Conta) ||                    
+                    !string.IsNullOrEmpty(Producao?.Conta) ||
                     !string.IsNullOrEmpty(Producao?.Application_key) ||
                     !string.IsNullOrEmpty(Producao?.Client_id) ||
                     !string.IsNullOrEmpty(Producao?.Client_secret);
             }
             else
             {
-                return Homologacao != null || 
+                return Homologacao != null ||
                     !string.IsNullOrEmpty(Homologacao?.NumeroConvenio) ||
                     !string.IsNullOrEmpty(Homologacao?.NumeroCarteira) ||
                     !string.IsNullOrEmpty(Homologacao?.NumeroVariacaoCarteira) ||
                     !string.IsNullOrEmpty(Homologacao?.CodigoModalidade) ||
                     !string.IsNullOrEmpty(Homologacao?.Agencia) ||
-                    !string.IsNullOrEmpty(Homologacao?.Conta) ||                   
+                    !string.IsNullOrEmpty(Homologacao?.Conta) ||
                     !string.IsNullOrEmpty(Homologacao?.Application_key) ||
                     !string.IsNullOrEmpty(Homologacao?.Client_id) ||
                     !string.IsNullOrEmpty(Homologacao?.Client_secret);
             }
-        }       
+        }
     }
 }

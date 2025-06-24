@@ -1,5 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
@@ -54,6 +54,23 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""Conta"": ""222652-9"",
                 ""NumeroProximaCobranca"": 1
             }
+       },
+       ""ConfigAPISicoob"": {
+            ""Homologacao"": {
+                ""Client_id"": ""a6066311-59f4-46d7-af55"",
+                ""TokenHomologacao"": ""8d33949d-197b-4430-b7a5"",
+                ""NumeroCliente"": ""25546454"",
+                ""NumeroContaCorrente"": ""0"",
+                ""NumeroProximaCobranca"": 50000000,
+                ""WebHookHabilitado"": ""SIM""
+            },
+            ""Producao"": {
+                ""Client_id"": ""string"",
+                ""NumeroCliente"": ""string"",
+                ""NumeroContaCorrente"": ""0"",
+                ""NumeroProximaCobranca"": 1,
+                ""WebHookHabilitado"": ""NÃO""
+            }
        }
     }")]
     public class PaySDKConfiguracoesViewModel : PaySDKNotificavel
@@ -62,7 +79,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         {
             ConfigCartaoOnlineCielo_API_3_0 = new PaySDKConfigCartaoOnlineCielo_API_3_0_VM();
             ConfigAPIBancoDoBrasil          = new PaySDKConfigAPIBancoDoBrasilVM();
-            ConfigAPIBradesco               = new PaySDKConfigAPIBradescoViewModel();
+            ConfigAPIBradesco               = new PaySDKConfigAPIBradescoVM();
+            ConfigAPISicoob                 = new PaySDKConfigAPISicoobVM();
         }
 
         /// <summary>
@@ -75,12 +93,16 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKConfigAPIBancoDoBrasilVM ConfigAPIBancoDoBrasil { get; set; }
 
-        public PaySDKConfigAPIBradescoViewModel ConfigAPIBradesco { get; set; }
+        public PaySDKConfigAPIBradescoVM ConfigAPIBradesco { get; set; }
+
+        public PaySDKConfigAPISicoobVM ConfigAPISicoob { get; set; }
 
         public bool IsValid()
         {
-            return ConfigCartaoOnlineCielo_API_3_0 != null &&
-                   ConfigAPIBancoDoBrasil != null;
+            return ConfigCartaoOnlineCielo_API_3_0 != null && 
+                   ConfigAPIBancoDoBrasil != null && 
+                   ConfigAPIBradesco != null && 
+                   ConfigAPISicoob != null;
         }
     }
 }

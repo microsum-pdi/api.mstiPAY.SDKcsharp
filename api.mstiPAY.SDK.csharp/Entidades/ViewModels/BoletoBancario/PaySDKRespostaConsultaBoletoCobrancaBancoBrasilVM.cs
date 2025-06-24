@@ -1,6 +1,6 @@
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
-    public class PaySDKRespostaConsultaBoletoCobrancaBancoBrasilViewModel
+    public class PaySDKRespostaConsultaBoletoCobrancaBancoBrasilVM
     {
         public string CodigoLinhaDigitavel { get; set; }
         public string TextoEmailPagador { get; set; }
