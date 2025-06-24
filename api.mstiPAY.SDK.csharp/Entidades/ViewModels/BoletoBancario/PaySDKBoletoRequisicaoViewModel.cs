@@ -48,21 +48,20 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// Valor do IOF (Imposto sobre Operações Financeiras)
         /// </summary>
         [JsonProperty(Order = 7)]
-        public long IOF { get; set; }
+        public string IOF { get; set; }
 
         /// <summary>
         /// Tipo do protesto do boleto.
-        /// <para>SICOOB:</para>
+        /// <para>BRADESCO / SICOOB / SANTANDER:</para>
         /// <para>1 - PROTESTAR DIAS CORRIDOS</para>
         /// <para>2 - PROTESTAR DIAS ÚTEIS</para>
-        /// <para>3 - NÃO PROTESTAR</para>
         /// </summary>
         [JsonProperty(Order = 8)]
         public int TipoProtesto { get; set; }
 
         /// <summary>
         /// Quantos dias após a data de vencimento do boleto para iniciar o processo de cobrança através de protesto. (valor inteiro >= 0).
-        /// <para>SICOOB: Deve ser preenchido caso o campo 'TipoProtesto' seja diferente de '3'.</para>
+        /// <para>SICOOB / SANTANDER: Deve ser preenchido caso o campo 'TipoProtesto' seja diferente de '3'.</para>
         /// <para>SICREDI: Não poderá ser informado, caso o campo “QuantidadeDiasNegativacao” esteja preenchido (deve ter entre 3 e 99 dias)</para>
         /// </summary>
         [JsonProperty(Order = 9)]
@@ -113,91 +112,84 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         [JsonProperty(Order = 14)]
         public string CodigoAceite { get; set; }
 
-        /// <summary> 
-        /// Código para identificação da autorização de pagamento parcial do boleto. 
-        /// <para>S - SIM</para> 
-        /// <para>N - NÃO</para> 
-        /// </summary> 
-        [JsonProperty(Order = 15)]
-        public string IndicadorPermissaoRecebimentoParcial { get; set; }
-
-        /// <summary>
-        /// No Bradesco é obrigatório informar quando 'IndicadorPermissaoRecebimentoParcial' = 'S'
-        /// </summary>
-        [JsonProperty(Order = 16)]
-        public int QuantidadeDePagamentosParciais { get; set; }
-
         /// <summary>
         /// Número de identificação do boleto (correspondente ao SEU NÚMERO)
+        /// <para>SANTANDER: Limitado a 15 caracteres.</para>
         /// <para>SICREDI: Limitado a 10 caracteres.</para>
         /// <para>SICOOB: Limitado a 18 caracteres.</para>
         /// <para>BRADESCO: Limitado a 25 caracteres.</para>
         /// <para>BANCO DO BRASIL: Limitado a 15 caracteres - Letras Maiúsculas.</para>
         /// </summary>
-        [JsonProperty(Order = 17)]
+        [JsonProperty(Order = 15)]
         public string NumeroTituloBeneficiario { get; set; }
 
         /// <summary>
         /// Informações adicionais sobre o beneficiário.
         /// </summary>
-        [JsonProperty(Order = 18)]
+        [JsonProperty(Order = 16)]
         public string CampoUtilizacaoBeneficiario { get; set; }
 
         /// <summary>
         /// Mensagem definida pelo beneficiário para ser impressa no boleto. (Limitado a 30 caracteres)
         /// </summary>
-        [JsonProperty(Order = 19)]
+        [JsonProperty(Order = 17)]
         public string MensagemBloquetoOcorrencia { get; set; }
 
         /// <summary>
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança
         /// </summary>
-        [JsonProperty(Order = 20)]
+        [JsonProperty(Order = 18)]
         public PaySDKBoletoDescontoPadrao Desconto { get; set; }
 
         /// <summary>
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o segundo desconto
         /// </summary>
-        [JsonProperty(Order = 21)]
+        [JsonProperty(Order = 19)]
         public PaySDKBoletoDescontoBase SegundoDesconto { get; set; }
 
         /// <summary>
         /// Define a ausência ou a forma como será concedido o desconto para o Título de Cobrança para o terceiro desconto
         /// </summary>
-        [JsonProperty(Order = 22)]
+        [JsonProperty(Order = 20)]
         public PaySDKBoletoDescontoBase TerceiroDesconto { get; set; }
 
-        [JsonProperty(Order = 23)]
+        [JsonProperty(Order = 21)]
         public PaySDKBoletoJurosMora JurosMora { get; set; }
 
-        [JsonProperty(Order = 24)]
+        [JsonProperty(Order = 22)]
         public PaySDKBoletoMulta Multa { get; set; }
 
-        [JsonProperty(Order = 25)]
+        [JsonProperty(Order = 23)]
         public PaySDKBoletoBonificacao Bonificacao { get; set; }
+
+        /// <summary>
+        /// Pagamento parcial do boleto
+        /// </summary>
+        [JsonProperty(Order = 24)]
+        public PaySDKBoletoPagamentoParcial PagamentoParcial { get; set; }
 
         /// <summary>
         /// Número da fatura - Número de controle do cliente
         /// </summary>
-        [JsonProperty(Order = 26)]
+        [JsonProperty(Order = 25)]
         public string IdFatura { get; set; }
 
         /// <summary>
         /// Informações do pagador do boleto
         /// </summary>
-        [JsonProperty(Order = 27)]
+        [JsonProperty(Order = 26)]
         public PaySDKBoletoPagador Pagador { get; set; }
         
         /// <summary>
         /// Informações do sacador/avalista do boleto
         /// </summary>
-        [JsonProperty(Order = 28)]
+        [JsonProperty(Order = 27)]
         public PaySDKBoletoPagador SacadorAvalista { get; set; }
 
         /// <summary>
         /// Informações do beneficiário. Quem receberá o valor da cobrança
         /// </summary>
-        [JsonProperty(Order = 29)]
+        [JsonProperty(Order = 28)]
         public PaySDKBoletoBeneficiarioFinal BeneficiarioFinal { get; set; }
 
         /// <summary> 
@@ -205,14 +197,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>'S' - QRCODE DINAMICO</para> 
         /// <para>'N' - SEM PIX; OUTRO - SEM PIX</para> 
         /// </summary> 
-        [JsonProperty(Order = 30)]
+        [JsonProperty(Order = 29)]
         public string IndicadorPix { get; set; }
 
         /// <summary>
         /// Prazo para baixa automática da cobrança
         /// <para>No Bradesco para uso do campo Decurso de prazo “tipoPrazoDecursoTres” na requisição, o indicador no contrato de cobrança precisa estar cadastrado como ZERO.</para>
         /// </summary>
-        [JsonProperty(Order = 31)]
+        [JsonProperty(Order = 30)]
         public string PrazoDecurso { get; set; }
 
         public PaySDKBoletoRequisicaoViewModel() { }
@@ -222,6 +214,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Como o desconto será concedido
+        /// <para>SANTANDER:</para>
+        /// <para>0 - ISENTO</para>
+        /// <para>1 - VLR FIXO ATÉ A DATA INFORMADA</para>
+        /// <para>2 - VLR POR ANTECIPAÇÃO DIA CORRIDO</para>
+        /// <para>3 - VLR POR ANTECIPAÇÃO DIA ÚTIL</para>
         /// <para>SICOOB:</para>
         /// <para>0 - SEM DESCONTO</para> 
         /// <para>1 - VLR FIXO ATÉ A DATA INFORMADA</para> 
@@ -371,6 +368,44 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string Valor { get; set; }
     }
 
+    public class PaySDKBoletoPagamentoParcial
+    {
+        /// <summary> 
+        /// BANCOBRASIL / BRADESCO / SANTANDER: Código para identificação da autorização de pagamento parcial do boleto. 
+        /// <para>S - SIM</para> 
+        /// <para>N - NÃO</para> 
+        /// </summary> 
+        [JsonProperty(Order = 1)]
+        public string IndicadorPagamentoParcial { get; set; }
+
+        /// <summary>
+        /// <para>BRADESCO / SANTANDER: Quantidade de pagamentos parciais a ser atribuída ao boleto.</para>
+        /// <para>Sendo o máximo de 99.</para>
+        /// </summary>
+        [JsonProperty(Order = 2)]
+        public int QuantidadePagamentosParciais { get; set; }
+
+        /// <summary>
+        /// <para>SANTANDER: Tipo de valor a ser definido para mínimo e máximo para pagamento parcial</para>
+        /// <para>1 - VALOR</para>
+        /// <para>2 - PERCENTUAL</para>
+        /// </summary>
+        [JsonProperty(Order = 3)]
+        public int TipoPagamentoParcial { get; set; }
+
+        /// <summary>
+        /// <para>SANTANDER: Valor ou percentual mínimo para pagamento parcial do boleto</para>
+        /// </summary>
+        [JsonProperty(Order = 4)]
+        public string MinimoPagamentoParcial { get; set; }
+
+        /// <summary>
+        /// <para>SANTANDER: Valor ou percentual máximo para pagamento parcial do boleto</para>
+        /// </summary>
+        [JsonProperty(Order = 5)]
+        public string MaximoPagamentoParcialBoleto { get; set; }
+    }
+
     public class PaySDKBoletoPagador
     {
         /// <summary> 
@@ -448,8 +483,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         /// <summary>
         /// Cep do Endereço
-        /// <para>Bradesco: Deve ser preechido no formato (11122333)</para>
-        /// <para>Sicoob: Tamanho máximo 8</para>
         /// </summary>
         [JsonProperty(Order = 6)]
         public string Cep { get; set; }

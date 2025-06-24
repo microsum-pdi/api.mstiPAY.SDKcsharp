@@ -127,40 +127,46 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         [JsonProperty(Order = 24)]
         public PaySDKRespostaConsultaBoletoSicrediVM DetalhePagamentoBaixaSicredi { get; set; }
 
-        public class BeneficiarioOutputViewModel
-        {
-            [JsonProperty(Order = 1)]
-            public string Agencia { get; set; }
+        /// <summary>
+        /// Detalhamento de ações específicas para boletos de cobrança do Santander
+        /// </summary>
+        [JsonProperty(Order = 25)]
+        public PaySDKRespostaConsultaBoletoSantanderVM DetalhePagamentoBaixaSantander { get; set; }
+    }
 
-            [JsonProperty(Order = 2)]
-            public string ContaCorrente { get; set; }
+    public class BeneficiarioOutputViewModel
+    {
+        [JsonProperty(Order = 1)]
+        public string Agencia { get; set; }
 
-            [JsonProperty(Order = 3)]
-            public string IndicadorComprovacao { get; set; }
+        [JsonProperty(Order = 2)]
+        public string ContaCorrente { get; set; }
 
-            [JsonProperty(Order = 4)]
-            public string Nome { get; set; }
+        [JsonProperty(Order = 3)]
+        public string IndicadorComprovacao { get; set; }
 
-            [JsonProperty(Order = 5)]
-            public string TipoInscricao { get; set; }
+        [JsonProperty(Order = 4)]
+        public string Nome { get; set; }
 
-            [JsonProperty(Order = 6)]
-            public string NumeroInscricao { get; set; }
+        [JsonProperty(Order = 5)]
+        public string TipoInscricao { get; set; }
 
-            [JsonProperty(Order = 7)]
-            public EnderecoVM Endereco { get; set; }
-        }
+        [JsonProperty(Order = 6)]
+        public string NumeroInscricao { get; set; }
 
-        public class QrCodeOutputVM
-        {
-            [JsonProperty(Order = 1)]
-            public string Url { get; set; }
+        [JsonProperty(Order = 7)]
+        public EnderecoVM Endereco { get; set; }
+    }
 
-            [JsonProperty(Order = 2)]
-            public string TxId { get; set; }
+    public class QrCodeOutputVM
+    {
+        [JsonProperty(Order = 1)]
+        public string Url { get; set; }
 
-            [JsonProperty(Order = 3)]
-            public string Emv { get; set; }
-        }
+        [JsonProperty(Order = 2)]
+        public string TxId { get; set; }
+
+        [JsonProperty(Order = 3)]
+        public string Emv { get; set; }
     }
 }

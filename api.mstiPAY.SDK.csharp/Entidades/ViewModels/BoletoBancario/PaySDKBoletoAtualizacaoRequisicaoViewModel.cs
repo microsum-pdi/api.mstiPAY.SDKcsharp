@@ -5,8 +5,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     [JsonSchemaExtensionData("example",
 @"{
     ""IdTransacao"": ""67caf7e7ee474d31b1b8f713"",
-    ""Ambiente"": ""Homologação"",
-    ""Banco"": ""Sicredi"",
+    ""Banco"": ""Santander"",
     ""DataVencimento"": ""2025-07-20"",
     ""ValorOriginal"": 12345,
     ""ValorAbatimento"": 1234,
@@ -87,7 +86,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string IndicadorNovaDataVencimento { get; set; }
 
         /// <summary>
-        /// No Sicoob, indica a intenção de alterar o valor original do boleto. 
+        /// SICOOB / SANTANDER: Indica a intenção de alterar o valor original do boleto. 
         /// <para>S - SIM</para> 
         /// <para>N - NÃO</para> 
         /// </summary> 

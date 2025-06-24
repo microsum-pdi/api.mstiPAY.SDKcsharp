@@ -48,6 +48,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
         /// <para>https://developer.sicredi.com.br/api-portal/pt-br</para>
         /// </summary>
         [JsonProperty(PropertyName = "Sicredi_Cobranca")]
-        Sicredi_Cobranca
+        Sicredi_Cobranca,
+
+        /// <summary>
+        /// Pagamento via boleto, utilizando a API do Santander
+        /// <para>https://developer.santander.com.br/api/user-guide/emissao-de-boletos-visao-geral</para>
+        /// </summary>
+        [JsonProperty(PropertyName = "Santander_Cobranca")]
+        Santander_Cobranca
     }
 }

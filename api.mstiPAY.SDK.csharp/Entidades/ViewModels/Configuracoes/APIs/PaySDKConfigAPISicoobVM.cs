@@ -1,4 +1,6 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+﻿using Newtonsoft.Json;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
     /// **Para consumir as API's do banco sicoob em ambiente de produção e obter as credenciais de acesso**
@@ -70,7 +72,9 @@
             /// <summary>
             /// Configuração de WebHook habilitado
             /// <para>SIM/NÃO</para>
+            /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
             /// </summary>
+            [JsonIgnore]
             public string WebHookHabilitado { get; set; }
 
             public bool IsValid()
@@ -79,7 +83,7 @@
                     !string.IsNullOrWhiteSpace(NumeroCliente) &&
                     !string.IsNullOrWhiteSpace(NumeroContaCorrente) &&
                     !string.IsNullOrWhiteSpace(Client_id) &&
-                    !string.IsNullOrWhiteSpace(WebHookHabilitado);
+                    NumeroProximaCobranca > 0;
             }
         }
     }
