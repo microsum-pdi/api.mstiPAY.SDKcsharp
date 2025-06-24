@@ -1,6 +1,6 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
+﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
-    public class PaySDKRespostaConsultaBoletoCobrancaBradescoVM
+    public class PaySDKRespostaConsultaBoletoBradescoVM
     {
         /// <summary>
         /// Agência de Crédito do Beneficiário
@@ -198,7 +198,7 @@
         /// <summary>
         /// Sacador/Avalista do Título
         /// </summary>
-        public SacadorAvalista Sacador { get; set; }
+        public Pagador Sacador { get; set; }
 
         /// <summary>
         /// Código da Agência intermediadora da operação do cliente (Identificador do subcentro)
@@ -737,44 +737,6 @@
 
         /// <summary>
         /// UF do Endereço do Sacado/Pagador
-        /// </summary>
-        public string Uf { get; set; }
-    }
-
-    public class SacadorAvalista
-    {
-        /// <summary>
-        /// CNPJ do Sacador Avalista
-        /// </summary>
-        public long Cnpj { get; set; }
-
-        /// <summary>
-        /// Nome do Sacador Avalista
-        /// </summary>
-        public string Nome { get; set; }
-
-        /// <summary>
-        /// Endereço do Sacador Avalista
-        /// </summary>
-        public string Endereco { get; set; }
-
-        /// <summary>
-        /// Cep do Endereço do Sacador Avalista
-        /// </summary>
-        public int Cep { get; set; }
-
-        /// <summary>
-        /// Complemento do Cep do Endereço do Sacador Avalista
-        /// </summary>
-        public int Cepc { get; set; }
-
-        /// <summary>
-        /// Cidade do Endereço do Sacador Avalista
-        /// </summary>
-        public string Cidade { get; set; }
-
-        /// <summary>
-        /// UF do Endereço do Sacador Avalista
         /// </summary>
         public string Uf { get; set; }
     }

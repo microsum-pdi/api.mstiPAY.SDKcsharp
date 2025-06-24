@@ -5,9 +5,9 @@ using Newtonsoft.Json.Converters;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
-    public class PaySDKRespostaConsultaBoletoCobrancaSicoobVM
+    public class PaySDKRespostaConsultaBoletoSicoobVM
     {
         /// <summary>
         /// Número que identifica o contrato do beneficiário.

@@ -71,6 +71,24 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""NumeroProximaCobranca"": 1,
                 ""WebHookHabilitado"": ""NÃO""
             }
+       },
+       ""ConfigAPISicredi"": {
+            ""Homologacao"": {
+                ""CodigoBeneficiario"": ""12345"",
+                ""Password"": ""teste123"",
+                ""ApiKey"": ""7c71e845-658e-4882-b386-0706507bee38"",
+                ""Cooperativa"": ""6789"",
+                ""Posto"": ""03"",
+                ""NumeroProximaCobranca"": 10000
+            },
+            ""Producao"": {
+                ""CodigoBeneficiario"": ""string"",
+                ""Password"": """",
+                ""ApiKey"": """",
+                ""Cooperativa"": ""0"",
+                ""Posto"": ""0"",
+                ""NumeroProximaCobranca"": ""SIM""
+            }
        }
     }")]
     public class PaySDKConfiguracoesViewModel : PaySDKNotificavel
@@ -78,9 +96,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         public PaySDKConfiguracoesViewModel()
         {
             ConfigCartaoOnlineCielo_API_3_0 = new PaySDKConfigCartaoOnlineCielo_API_3_0_VM();
-            ConfigAPIBancoDoBrasil          = new PaySDKConfigAPIBancoDoBrasilVM();
-            ConfigAPIBradesco               = new PaySDKConfigAPIBradescoVM();
-            ConfigAPISicoob                 = new PaySDKConfigAPISicoobVM();
+            ConfigAPIBancoDoBrasil = new PaySDKConfigAPIBancoDoBrasilVM();
+            ConfigAPIBradesco = new PaySDKConfigAPIBradescoVM();
+            ConfigAPISicoob = new PaySDKConfigAPISicoobVM();
+            ConfigAPISicredi = new PaySDKConfigAPISicrediVM();
         }
 
         /// <summary>
@@ -97,12 +116,15 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKConfigAPISicoobVM ConfigAPISicoob { get; set; }
 
+        public PaySDKConfigAPISicrediVM ConfigAPISicredi { get; set; }
+
         public bool IsValid()
         {
             return ConfigCartaoOnlineCielo_API_3_0 != null && 
                    ConfigAPIBancoDoBrasil != null && 
                    ConfigAPIBradesco != null && 
-                   ConfigAPISicoob != null;
+                   ConfigAPISicoob != null && 
+                   ConfigAPISicredi != null;
         }
     }
 }

@@ -63,6 +63,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <summary>
         /// Quantos dias após a data de vencimento do boleto para iniciar o processo de cobrança através de protesto. (valor inteiro >= 0).
         /// <para>SICOOB: Deve ser preenchido caso o campo 'TipoProtesto' seja diferente de '3'.</para>
+        /// <para>SICREDI: Não poderá ser informado, caso o campo “QuantidadeDiasNegativacao” esteja preenchido (deve ter entre 3 e 99 dias)</para>
         /// </summary>
         [JsonProperty(Order = 9)]
         public int QuantidadeDiasProtesto { get; set; }
@@ -70,7 +71,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <summary>
         /// Tipo da negativação do boleto.
         /// <para>SICOOB:</para>
-        /// <para>1 - NEGATIVAR DIAS CORRIDOS</para>
         /// <para>2 - NEGATIVAR DIAS ÚTEIS</para>
         /// <para>3 - NÃO NEGATIVAR</para>
         /// </summary>
@@ -79,6 +79,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         /// <summary>
         /// Quantos dias após a data de vencimento do boleto para iniciar o processo de negativação através da opção escolhida no campo orgaoNegativador. (valor inteiro >= 0).
+        /// <para>SICOOB: Deve ser preenchido caso o campo TipoNegativacao seja igual a '2'.</para>
+        /// <para>SICREDI: Não poderá ser informado, caso o campo “QuantidadeDiasProtesto” esteja preenchido (deve ter entre 3 e 99 dias)</para>
         /// </summary>
         [JsonProperty(Order = 11)]
         public int QuantidadeDiasNegativacao { get; set; }
@@ -126,7 +128,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public int QuantidadeDePagamentosParciais { get; set; }
 
         /// <summary>
-        /// Número de identificação do boleto (correspondente ao SEU NÚMERO), no formato STRING (Limitado a 15 caracteres - Letras Maiúsculas).
+        /// Número de identificação do boleto (correspondente ao SEU NÚMERO)
+        /// <para>SICREDI: Limitado a 10 caracteres.</para>
+        /// <para>SICOOB: Limitado a 18 caracteres.</para>
+        /// <para>BRADESCO: Limitado a 25 caracteres.</para>
+        /// <para>BANCO DO BRASIL: Limitado a 15 caracteres - Letras Maiúsculas.</para>
         /// </summary>
         [JsonProperty(Order = 17)]
         public string NumeroTituloBeneficiario { get; set; }
@@ -224,7 +230,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         /// <para>4 - VLR POR ANTECIPAÇÃO DIA ÚTIL</para> 
         /// <para>5 - PERCENTUAL POR ANTECIPAÇÃO DIA CORRIDO</para> 
         /// <para>6 - PERCENTUAL POR ANTECIPAÇÃO DIA ÚTIL</para>
-        /// <para>BRADESCO:</para>
+        /// <para>BRADESCO / SICREDI:</para>
         /// <para>1 - VALOR</para>
         /// <para>2 - PERCENTUAL</para>
         /// <para>BANCO DO BRASIL:</para>
@@ -262,7 +268,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Código utilizado pela FEBRABAN para identificar o tipo de taxa de juros, sendo: 
-        /// <para>BRADESCO: </para>
+        /// <para>BRADESCO / SICREDI: </para>
         /// <para>1 - VALOR</para>
         /// <para>2 - PERCENTUAL</para>
         /// <para>BANCO DO BRASIL / SICOOB: </para> 
@@ -304,7 +310,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     {
         /// <summary> 
         /// Código para identificação do tipo de multa para o Título de Cobrança, inteiro >= 0, sendo: 
-        /// <para>BRADESCO:</para>
+        /// <para>BRADESCO / SICREDI:</para>
         /// <para>1 - VALOR</para>
         /// <para>2 - PERCENTUAL</para>
         /// <para>BANCO DO BRASIL / SICOOB:</para>

@@ -7,6 +7,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// 
     /// <para>1 - Bradesco</para> 
     /// <para>2 - BancoBrasil</para> 
+    /// <para>3 - Sicoob</para>
+    /// <para>4 - Sicredi</para>
     /// 
     /// </summary> 
     public enum EPaySDKBancoBoleto
@@ -21,6 +23,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 
         /// 3 = Sicoob
         [XmlEnum("Sicoob")]
-        Sicoob = 3
+        Sicoob = 3,
+
+        /// 3 = Sicoob
+        [XmlEnum("Sicredi")]
+        Sicredi = 4
     }
 }
