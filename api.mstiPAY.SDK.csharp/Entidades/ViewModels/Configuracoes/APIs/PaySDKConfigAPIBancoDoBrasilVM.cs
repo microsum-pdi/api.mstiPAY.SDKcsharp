@@ -1,4 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
@@ -25,6 +26,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// <para></para>
     /// - Para colocar a empresa em produção, utilize as instruções da página: https://apoio.developers.bb.com.br/referency/post/6050dda3737e1c0012e2d00e
     /// </summary>
+    [BsonIgnoreExtraElements]
     public class PaySDKConfigAPIBancoDoBrasilVM
     {
         /// <summary> 
@@ -37,6 +39,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPIBancoDoBrasilAmbienteVM Producao { get; set; }
 
+        [BsonIgnoreExtraElements]
         public class ConfigAPIBancoDoBrasilAmbienteVM
         {
             /// <summary> 

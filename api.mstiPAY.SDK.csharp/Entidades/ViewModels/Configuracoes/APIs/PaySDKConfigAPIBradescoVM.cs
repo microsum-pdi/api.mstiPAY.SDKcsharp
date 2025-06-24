@@ -1,9 +1,22 @@
-﻿using Newtonsoft.Json;
+﻿using MongoDB.Bson.Serialization.Attributes;
+using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
-    /// **Processo de Obtenção de Credenciais em Produção para as APIs do Bradesco**
+    /// **Obtenção de Credenciais em Produção para API PIX do Bradesco**
+    /// 
+    /// <para>
+    /// 
+    /// - Todo o processo para utilização da API PIX do Bradesco em ambiente de produção 
+    /// pode ser realizado através do [Portal do Desenvolvedor](https://developers.bradesco.com.br/#).
+    /// 
+    /// - A equipe do Bradesco disponibiliza esse [Manual](https://developers.bradesco.com.br/documents/8a2e90679778c1f901978344eb297e50#iss=https%3A%2F%2Flogin.axway.com%2Fauth%2Frealms%2FBroker) 
+    /// com passo a passo do processo que deve ser realizado via Portal do Desenvolvedor.
+    /// 
+    /// </para>
+    /// 
+    /// **Obtenção de Credenciais em Produção para API Cobrança do Bradesco**
     /// 
     /// <para></para>
     /// 
@@ -41,19 +54,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// <para></para>
     /// 
     /// - No contato com a equipe de Cash, deve-se mencionar que a implementação será realizada por meio da API AMIPay, desenvolvida pela empresa Microsum Tecnologia (CNPJ: 05.462.662/0001-05).
-    /// 
-    /// <para></para>
-    /// 
-    /// **Observações:**
-    /// 
-    /// <para></para>
-    /// 
-    /// - O gerente bancário atua como intermediário entre o cliente e a equipe de Cash(suporte/desenvolvimento) das APIs do Bradesco.Ele será responsável por abrir uma demanda interna para a obtenção das credenciais.Esse processo é um procedimento padrão do banco e não pode ser contornado.
-    /// 
-    /// <para></para>
-    /// 
-    /// - Para a geração das credenciais, o Bradesco exige que o cliente possua um Certificado Digital com validade superior a 4 meses e inferior a 3 anos. Durante o processo de obtenção das credenciais, a equipe do Bradesco solicitará o envio da chave pública do Certificado Digital.
     /// </summary>
+    [BsonIgnoreExtraElements]
     public class PaySDKConfigAPIBradescoVM
     {
         /// <summary> 
@@ -66,6 +68,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPIBradescoAmbienteVM Producao { get; set; }
 
+        [BsonIgnoreExtraElements]
         public class ConfigAPIBradescoAmbienteVM
         {
             public string Client_Key_API_Cobranca { get; set; }

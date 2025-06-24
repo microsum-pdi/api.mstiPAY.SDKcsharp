@@ -1,5 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs;
+using MongoDB.Bson.Serialization.Attributes;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
@@ -114,6 +115,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             }
        }
     }")]
+    [BsonIgnoreExtraElements]
     public class PaySDKConfiguracoesViewModel : PaySDKNotificavel
     {
         public PaySDKConfiguracoesViewModel()

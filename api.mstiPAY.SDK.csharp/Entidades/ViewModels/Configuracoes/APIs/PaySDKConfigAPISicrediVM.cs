@@ -1,4 +1,6 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+﻿using MongoDB.Bson.Serialization.Attributes;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
     /// **Para consumir a API de Cobrança do Banco Sicredi em ambiente de produção**
@@ -35,6 +37,7 @@
     /// o cliente estará pronto para configurar a integração com API Cobrança do Sicredi no endpoint da api.Pay (../api/config) 
     /// e utilizar a integração em ambiente de Produção.
     /// </summary>
+    [BsonIgnoreExtraElements]
     public class PaySDKConfigAPISicrediVM
     {
         /// <summary> 
@@ -47,6 +50,7 @@
         /// </summary> 
         public ConfigAPISicrediAmbienteVM Producao { get; set; }
 
+        [BsonIgnoreExtraElements]
         public class ConfigAPISicrediAmbienteVM
         {
             /// <summary>

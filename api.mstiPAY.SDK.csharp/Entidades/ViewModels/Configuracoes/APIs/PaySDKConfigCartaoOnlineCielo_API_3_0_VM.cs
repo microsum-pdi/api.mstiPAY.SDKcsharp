@@ -1,3 +1,5 @@
+using MongoDB.Bson.Serialization.Attributes;
+
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
@@ -7,6 +9,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     ///  <para></para>
     ///  | [Documentação](https://developercielo.github.io/manual/cielo-ecommerce).  |
     /// </summary>
+    [BsonIgnoreExtraElements]
     public class PaySDKConfigCartaoOnlineCielo_API_3_0_VM
     {
         /// <summary> 
