@@ -8,7 +8,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""Bradesco"",
+        ""Banco"": ""Sicoob"",
         ""DataVencimento"": ""2025-07-12"",
         ""ValidadeAposVencimento"": ""15"",
         ""SolicitacaoPagador"": ""Transação PIX Teste"",
