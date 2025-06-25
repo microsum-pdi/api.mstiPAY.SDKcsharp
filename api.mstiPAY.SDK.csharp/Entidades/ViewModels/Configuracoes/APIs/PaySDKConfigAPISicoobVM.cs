@@ -66,19 +66,32 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             public string NumeroContaCorrente { get; set; }
 
             /// <summary>
+            /// Chave PIX da empresa
+            /// </summary>
+            public string ChavePIX { get; set; }
+
+            /// <summary>
             /// Número sequencial, utilizado para a geração do NOSSO NÚMERO dos boletos
             /// <para>Valor máximo: 2147483647</para>
             /// <para>Exemplo: 310000027</para> 
             /// </summary>
-            public int NumeroProximaCobranca { get; set; }
+            public long NumeroProximaCobranca { get; set; }
 
             /// <summary>
-            /// Configuração de WebHook habilitado
+            /// Configuração de WebHook Boletos habilitado
             /// <para>SIM/NÃO</para>
             /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
             /// </summary>
             [JsonIgnore]
-            public string WebHookHabilitado { get; set; }
+            public string WebHookBoletoHabilitado { get; set; }
+
+            /// <summary>
+            /// Configuração de WebHook PIX habilitado
+            /// <para>SIM/NÃO</para>
+            /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
+            /// </summary>
+            [JsonIgnore]
+            public string WebHookPIXHabilitado { get; set; }
 
             public bool IsValid()
             {

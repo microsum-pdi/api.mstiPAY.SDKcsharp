@@ -1,6 +1,4 @@
-﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using NJsonSchema.Annotations;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
@@ -9,7 +7,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""Bradesco"",
+        ""Banco"": ""Sicoob"",
         ""Expiracao"": 3600,
         ""SolicitacaoPagador"": ""Transação PIX Teste"",
         ""IdFatura"": ""ABCDEF12345"",

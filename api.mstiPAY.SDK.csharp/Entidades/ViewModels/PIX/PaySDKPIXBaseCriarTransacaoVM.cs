@@ -66,7 +66,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Id da location
         /// </summary>
         [JsonProperty(Order = 1)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Localização do Payload a ser informada na criação da cobrança.
