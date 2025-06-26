@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using MongoDB.Bson.Serialization.Attributes;
+using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
@@ -32,6 +33,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// 
     /// [Manual em vídeo](https://developers.sicoob.com.br/portal/documentacao?slugitem=apis-do-sicoob&amp;slugsubitem=aplicativos-de-producao)
     /// </summary>
+    [BsonIgnoreExtraElements]
     public class PaySDKConfigAPISicoobVM
     {
         /// <summary> 
@@ -44,6 +46,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPISicoobAmbienteVM Producao { get; set; }
 
+        [BsonIgnoreExtraElements]
         public class ConfigAPISicoobAmbienteVM
         {
             /// <summary>

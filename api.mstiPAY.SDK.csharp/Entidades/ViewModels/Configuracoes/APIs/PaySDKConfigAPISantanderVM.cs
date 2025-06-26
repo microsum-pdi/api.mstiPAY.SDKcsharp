@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using MongoDB.Bson.Serialization.Attributes;
+using Newtonsoft.Json;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
@@ -25,6 +26,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// a configuração da integração da api.Pay com a API Cobrança do Santander.
     /// 
     /// </summary>
+    [BsonIgnoreExtraElements]
     public class PaySDKConfigAPISantanderVM
     {
         /// <summary> 
@@ -37,6 +39,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPISantanderAmbienteVM Producao { get; set; }
 
+        [BsonIgnoreExtraElements]
         public class ConfigAPISantanderAmbienteVM
         {
             /// <summary>
