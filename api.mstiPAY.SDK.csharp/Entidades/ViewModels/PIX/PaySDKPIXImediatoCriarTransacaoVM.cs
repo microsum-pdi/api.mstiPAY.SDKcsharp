@@ -9,7 +9,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""BancoBrasil"",
+        ""Banco"": ""Bradesco"",
         ""Expiracao"": 3600,
         ""SolicitacaoPagador"": ""Transação PIX Teste"",
         ""IdFatura"": ""ABCDEF12345"",
@@ -19,7 +19,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
             ""NumeroInscricao"": ""05462662000105"",
             ""Nome"": ""Microsum Tecnologia LTDA""
         },
-        ""InfoAdicionais"": [
+        ""InformacoesAdicionais"": [
             {
                 ""nome"": ""Teste"",
                 ""valor"": ""Informação Adicional a ser apresentada ao pagador""
@@ -31,7 +31,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     {
         /// <summary>
         /// Tempo de vida da cobrança imediata, especificado em segundos a partir da data de criação.
-        /// <para>- Valor padrão: 86400 -> 1 Hora</para>
+        /// <para>- Valor padrão: 86400 -> 24 Horas</para>
         /// </summary>
         [JsonProperty(Order = 1)]
         public int Expiracao { get; set; }

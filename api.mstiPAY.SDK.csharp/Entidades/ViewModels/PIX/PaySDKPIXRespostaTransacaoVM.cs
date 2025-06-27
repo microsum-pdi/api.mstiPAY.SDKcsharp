@@ -55,14 +55,14 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
 
         /// <summary>
         /// Indica o momento em que foi criada a cobrança.
-        /// <para>Formato Cob: yyyy-MM-dd HH-mm-ss</para>
-        /// <para>Formato CobV: yyyy-MM-dd</para>
+        /// <para>Formato Cobrança Imediata: yyyy-MM-dd HH:mm:ss</para>
+        /// <para>Formato Cobranaça com Vencimento: yyyy-MM-dd</para>
         /// </summary>
         [JsonProperty(Order = 5)]
         public string DataCriacao { get; set; }
 
         /// <summary>
-        /// Momento de expiração da Transação PIX. (Formato: yyyy-MM-dd HH-mm-ss)
+        /// Momento de expiração da Transação PIX. (Formato: yyyy-MM-dd HH:mm:ss)
         /// <para>Obs.: Para Cobrança PIX Imediata.</para>
         /// </summary>
         [JsonProperty(Order = 6)]
@@ -86,13 +86,13 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public int ValidadeAposVencimento { get; set; }
 
         /// <summary>
-        /// Valor original da cobrança.
+        /// Valor original da cobrança. (dois últimos caracteres representam os centavos) 
         /// </summary>
         [JsonProperty(Order = 9)]
         public string ValorOriginal { get; set; }
 
         /// <summary>
-        /// Valor pago
+        /// Valor pago. (dois últimos caracteres representam os centavos) 
         /// </summary>
         [JsonProperty(Order = 10)]
         public string ValorPago { get; set; }

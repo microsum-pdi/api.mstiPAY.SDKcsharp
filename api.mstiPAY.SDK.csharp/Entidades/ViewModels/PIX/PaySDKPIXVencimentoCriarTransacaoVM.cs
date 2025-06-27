@@ -8,7 +8,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""BancoBrasil"",
+        ""Banco"": ""Bradesco"",
         ""DataVencimento"": ""2025-07-12"",
         ""ValidadeAposVencimento"": ""15"",
         ""SolicitacaoPagador"": ""Transação PIX Teste"",
@@ -54,7 +54,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
                 ""UFSigla"": ""GO""
             }
         },
-        ""InfoAdicionais"": [
+        ""InformacoesAdicionais"": [
             {
                 ""nome"": ""Teste"",
                 ""valor"": ""Informação Adicional a ser apresentada ao pagador""

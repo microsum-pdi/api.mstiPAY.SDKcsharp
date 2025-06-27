@@ -57,7 +57,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Cada respectiva informação adicional contida na lista (nome e valor) deve ser apresentada ao pagador.
         /// </summary>
         [JsonProperty(Order = 8)]
-        public PaySDKPIXInfoAdicionaisVM[] InfoAdicionais { get; set; }
+        public PaySDKPIXInfoAdicionaisVM[] InformacoesAdicionais { get; set; }
     }
 
     public class PaySDKPIXLocVM
