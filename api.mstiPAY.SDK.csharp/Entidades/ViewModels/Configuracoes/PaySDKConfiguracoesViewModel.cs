@@ -69,12 +69,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""Client_id"": ""9b5e603e428cc477a2841e2683c92d21"",
                 ""NumeroCliente"": ""25546454"",
                 ""NumeroContaCorrente"": ""0"",
+                ""ChavePIX"": ""7d9f0335-8dcc-4054-9bf9-0dbd61d36906"",
                 ""NumeroProximaCobranca"": 50000000
             },
             ""Producao"": {
                 ""Client_id"": ""string"",
                 ""NumeroCliente"": ""string"",
                 ""NumeroContaCorrente"": ""0"",
+                ""ChavePIX"": ""string"",
                 ""NumeroProximaCobranca"": 1
             }
        },
