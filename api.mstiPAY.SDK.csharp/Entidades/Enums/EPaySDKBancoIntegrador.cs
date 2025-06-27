@@ -3,7 +3,7 @@ using System.Xml.Serialization;
 namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 {
     /// <summary> 
-    /// Banco do boleto:
+    /// Banco Integrado:
     /// 
     /// <para>1 - Bradesco</para> 
     /// <para>2 - BancoBrasil</para> 
@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <para>5 - Santander</para>
     /// 
     /// </summary> 
-    public enum EPaySDKBancoBoleto
+    public enum EPaySDKBancoIntegrador
     {
         /// 1 = Bradesco
         [XmlEnum("Bradesco")]

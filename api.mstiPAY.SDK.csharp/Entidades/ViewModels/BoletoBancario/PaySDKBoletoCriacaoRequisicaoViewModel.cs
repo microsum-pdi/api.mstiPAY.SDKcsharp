@@ -75,7 +75,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
             ""Nome"": ""Dirceu Borboleta""
         },
         ""IndicadorPix"": ""S""
-        }
+    }
     ")]
     public class PaySDKBoletoCriacaoRequisicaoViewModel : PaySDKBoletoRequisicaoViewModel
     {

@@ -1,4 +1,6 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+﻿using MongoDB.Bson.Serialization.Attributes;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
     /// <summary>
     /// **Processo de Obtenção de Credenciais em Produção para as APIs do Bradesco**
@@ -52,6 +54,7 @@
     /// 
     /// - Para a geração das credenciais, o Bradesco exige que o cliente possua um Certificado Digital com validade superior a 4 meses e inferior a 3 anos. Durante o processo de obtenção das credenciais, a equipe do Bradesco solicitará o envio da chave pública do Certificado Digital.
     /// </summary>
+    [BsonIgnoreExtraElements]
     public class PaySDKConfigAPIBradescoVM
     {
         /// <summary> 
@@ -64,6 +67,7 @@
         /// </summary> 
         public ConfigAPIBradescoAmbienteVM Producao { get; set; }
 
+        [BsonIgnoreExtraElements]
         public class ConfigAPIBradescoAmbienteVM
         {
             public string Client_key { get; set; }

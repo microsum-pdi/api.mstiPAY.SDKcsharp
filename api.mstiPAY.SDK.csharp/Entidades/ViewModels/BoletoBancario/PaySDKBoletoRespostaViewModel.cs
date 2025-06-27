@@ -1,5 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using NetBarcode;
@@ -41,7 +42,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         [JsonProperty(Order = 3)]
         [BsonRepresentation(BsonType.String)]
-        public EPaySDKBancoBoleto Banco { get; set; }
+        public EPaySDKBancoIntegrador Banco { get; set; }
 
         /// <summary>
         /// Data de emissão do boleto (formato "yyyy-MM-dd").
@@ -98,10 +99,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public BeneficiarioOutputViewModel Beneficiario { get; set; }
 
         [JsonProperty(Order = 19)]
-        public PaySDKBoletoPagador Pagador { get; set; }
+        public PaySDKPagadorSharedVM Pagador { get; set; }
 
         [JsonProperty(Order = 20)]
-        public QrCodeOutputVM QrCode { get; set; }
+        public PaySDKQrCodeOutputVM QrCode { get; set; }
 
         /// <summary>
         /// Detalhamento de ações específicas para boletos de cobrança do Banco do Brasil
@@ -155,10 +156,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string NumeroInscricao { get; set; }
 
         [JsonProperty(Order = 7)]
-        public EnderecoVM Endereco { get; set; }
+        public PaySDKEnderecoSharedVM Endereco { get; set; }
     }
 
-    public class QrCodeOutputVM
+    public class PaySDKQrCodeOutputVM
     {
         [JsonProperty(Order = 1)]
         public string Url { get; set; }
