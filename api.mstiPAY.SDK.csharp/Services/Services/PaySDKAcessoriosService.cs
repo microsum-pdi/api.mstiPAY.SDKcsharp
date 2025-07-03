@@ -56,7 +56,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                 _httpClient.AddHeaderContent("ChaveDePagamento", chaveDePagamento);
 
                 var URL      = Ambiente.BuildUrl($"/api/accessorios/linkdepagamento/chavedepagamento");
-                var response = await GetAsync(URL);
+                var response = await ExecutaGet(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 // # Remove header da instância.
@@ -83,7 +83,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             try
             {
                 var URL      = Ambiente.BuildUrl($"/api/accessorios/linkdepagamento/{idfatura}");
-                var response = await GetAsync(URL);
+                var response = await ExecutaGet(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
