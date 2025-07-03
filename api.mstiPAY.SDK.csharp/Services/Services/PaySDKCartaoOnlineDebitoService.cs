@@ -83,7 +83,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             try
             {
                 var URL      = ambienteSDK.BuildUrl(path);
-                var response = await GetAsync(URL);
+                var response = await ExecutaGet(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))

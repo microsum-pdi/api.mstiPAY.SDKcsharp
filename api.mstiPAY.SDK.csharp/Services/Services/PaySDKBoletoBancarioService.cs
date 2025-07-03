@@ -3,6 +3,7 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario;
 using Newtonsoft.Json;
 using System.Threading.Tasks;
 
@@ -25,7 +26,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         {
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/pagar/boleto");
+                var URL      = ambienteSDK.BuildUrl($"/api/boleto");
                 var response = await PostAsync(entidade, URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
@@ -49,7 +50,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         {
             try
             {
-                var URL      = ambienteSDK.BuildUrl("/api/pagar/boleto");
+                var URL      = ambienteSDK.BuildUrl("/api/boleto");
                 var response = await PutAsync(entidade, URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
@@ -74,7 +75,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0)
         {
-            var URL = $"/api/pagar/boleto?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}";
+            var URL = $"/api/boleto?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}";
             return await ExecuteGetAsync(URL);
         }
 
@@ -87,7 +88,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         {
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/pagar/boleto/{id}");
+                var URL      = ambienteSDK.BuildUrl($"/api/boleto/{id}");
                 var response = await PutAsync(new PaySDKBoletoRespostaViewModel(), URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
@@ -109,7 +110,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobranca(string id)
         {
-            return await ExecuteGetAsync($"/api/pagar/boleto/{id}");
+            return await ExecuteGetAsync($"/api/boleto/{id}");
         }
         
         /// /// <summary>
@@ -119,7 +120,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idfatura)
         {
-            return await ExecuteGetAsync($"/api/pagar/boleto/fatura/{idfatura}");
+            return await ExecuteGetAsync($"/api/boleto/fatura/{idfatura}");
         }
 
         /// <summary>
@@ -129,7 +130,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados das transações efetuadas com integradora selecionada.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobrancaAmbienteProcessamento(string id)
         {
-            return await ExecuteGetAsync($"/api/pagar/boleto/{id}/integradora");
+            return await ExecuteGetAsync($"/api/boleto/{id}/integradora");
         }
 
         /// <summary>
@@ -139,9 +140,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <param name="situacao">Define a situação das transações que deseja listar.</param>
         /// <param name="banco">Define qual banco deseja pesquisar.</param>
         /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
-        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco)
+        public async Task<IPaySDKResultVM<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco)
         {
-            return await ExecuteGetAsync($"/api/pagar/boleto/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
+            try
+            {
+                var URL = ambienteSDK.BuildUrl($"/api/boleto/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
+                var response = await ExecutaGet(URL);
+                var json = await response.Content.ReadAsStringAsync();
+
+                if (!string.IsNullOrEmpty(json))
+                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>>(json);
+
+                return GetResultVMFalhaConexaoAPI<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>();
+            }
+            catch
+            {
+                throw;
+            }
         }
 
         /// <summary>
@@ -190,7 +205,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             try
             {
                 var URL      = ambienteSDK.BuildUrl("/api/conciliar/boleto/async");
-                var response = await GetAsync(URL);
+                var response = await ExecutaGet(URL);
 
                 return (EPaySDKHttpStatusCode)response.StatusCode;
             }
@@ -213,8 +228,8 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         {
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/pagar/boleto/{id}/html");
-                var response = await GetAsync(URL);
+                var URL      = ambienteSDK.BuildUrl($"/api/boleto/{id}/html");
+                var response = await ExecutaGet(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
@@ -237,8 +252,8 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         {
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/pagar/boleto/{id}/pdf");
-                var response = await GetAsync(URL);
+                var URL      = ambienteSDK.BuildUrl($"/api/boleto/{id}/pdf");
+                var response = await ExecutaGet(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))
@@ -261,7 +276,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             try
             {
                 var URL      = ambienteSDK.BuildUrl(path);
-                var response = await GetAsync(URL);
+                var response = await ExecutaGet(URL);
                 var json     = await response.Content.ReadAsStringAsync();
 
                 if(!string.IsNullOrEmpty(json))

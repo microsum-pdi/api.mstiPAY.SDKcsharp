@@ -2,6 +2,8 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Resources;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Services;
+using api.mstiPAY.SDKcsharp.Services.Interfaces;
+using api.mstiPAY.SDKcsharp.Services.Services;
 using System;
 
 namespace api.mstiPAY.SDK.csharp.Services
@@ -51,7 +53,7 @@ namespace api.mstiPAY.SDK.csharp.Services
             if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
 
-            return new PaySDKStatusServicoService(ambienteSDK);
+            return new HealthCheckServices(ambienteSDK);
         }
 
         /// <summary>
@@ -91,6 +93,19 @@ namespace api.mstiPAY.SDK.csharp.Services
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
 
             return new PaySDKBoletoBancarioService(ambienteSDK);
+        }
+
+        /// <summary>
+        /// Operações relacionadas a Transações PIX
+        /// </summary>
+        /// <returns>Instância do serviço de Transações PIX.</returns>
+        public IPaySDKPIXService PAYSDKPIXService()
+        {
+            // # Valida configurações de ambiente
+            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
+                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
+
+            return new PaySDKPIXService(ambienteSDK);
         }
     }
 }

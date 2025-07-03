@@ -1,4 +1,5 @@
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
+using api.mstiPAY.SDKcsharp.Services.Interfaces;
 
 namespace api.mstiPAY.SDK.csharp.Services
 {
@@ -39,5 +40,11 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// </summary>
         /// <returns>Instância do serviço de boleto bancário.</returns>
         IPaySDKBoletoBancarioService PAYSDKBoletoBancarioService();
+
+        /// <summary>
+        /// Operações relacionadas a Transações PIX
+        /// </summary>
+        /// <returns>Instância do serviço de Transações PIX.</returns>
+        IPaySDKPIXService PAYSDKPIXService();
     }
 }

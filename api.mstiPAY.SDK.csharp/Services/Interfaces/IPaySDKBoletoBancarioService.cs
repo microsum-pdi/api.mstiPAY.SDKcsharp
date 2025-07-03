@@ -1,6 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Interfaces
@@ -67,7 +68,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <param name="situacao">Define a situação das transações que deseja listar.</param>
         /// <param name="banco">Define qual banco deseja pesquisar.</param>
         /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco);
+        Task<IPaySDKResultVM<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco);
 
         /// <summary>
         /// Executa o processo de conciliação de boletos pendentes, de forma síncrona
