@@ -1,4 +1,5 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
@@ -37,7 +38,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// o cliente estará pronto para configurar a integração com API Cobrança do Sicredi no endpoint da api.Pay (../api/config) 
     /// e utilizar a integração em ambiente de Produção.
     /// </summary>
-
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     [BsonIgnoreExtraElements]
     public class PaySDKConfigAPISicrediVM
     {
@@ -51,6 +54,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPISicrediAmbienteVM Producao { get; set; }
 
+        [ComVisible(true)]
+        [ClassInterface(ClassInterfaceType.AutoDual)]
+        [AutoGuid]
         [BsonIgnoreExtraElements]
         public class ConfigAPISicrediAmbienteVM
         {
@@ -83,7 +89,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             /// Número sequencial, utilizado para a geração do NOSSO NÚMERO dos boletos
             /// <para>(livre escolha, de 00000 a 99999)</para>
             /// </summary>
-            public int NumeroProximaCobranca { get; set; }
+            public string NumeroProximaCobranca { get; set; }
         }
     }
 }

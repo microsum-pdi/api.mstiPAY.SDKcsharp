@@ -62,13 +62,13 @@ namespace api.mstiPAY.SDK.csharp.Services.Shared
         {
             _httpClient.DefaultRequestHeaders.Accept.Clear();
             _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            _httpClient.AddXApiKey(ambienteSDK.Token);
+            _httpClient.AddXApiKey(ambienteSDK.ApiKey);
         }
 
         private HttpRequestMessage ConfigHeaderBodyContent<T>(T data, string verb, string url)
         {
             var request = new HttpRequestMessage(new HttpMethod(verb), url);
-            request.Headers.TryAddWithoutValidation("x-api-key", ambienteSDK.Token);
+            request.Headers.TryAddWithoutValidation("x-api-key", ambienteSDK.ApiKey);
             request.Content = new StringContent(JsonConvert.SerializeObject(data));
             request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
             return request;

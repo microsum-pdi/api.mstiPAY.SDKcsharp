@@ -1,9 +1,10 @@
-using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiEFD.SDK.csharp.Extensions;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
-using api.mstiPAY.SDK.csharp.Resources;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
@@ -11,7 +12,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
     public class PaySDKConfiguracoesService : PaySDKHttpService, IPaySDKConfiguracoesService
     {
         private readonly PaySDKConfigAmbiente ambienteSDK;
-        private const string URL_PATH = "/api/config";
+        private const string URL_ENDPOINT = "/api/pay/config";
 
         public PaySDKConfiguracoesService(PaySDKConfigAmbiente ambienteSDK):base(ambienteSDK)
         {
@@ -19,27 +20,29 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         }
 
         /// <summary>
-        /// Retorna o pagamento, através do id da fatura.
+        /// Obtem as configurações do ambiente da empresa, configurado na API.Pay
         /// </summary>
         /// <returns>ResultVM com os dados de configurações.</returns>
         public async Task<IPaySDKResultVM<PaySDKConfiguracoesViewModel>> GetConfiguracoes()
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl(URL_PATH);
-                var response = await ExecutaGet(URL);
+                HttpResponseMessage response = await ExecutaGet(url);
                 var json     = await response.Content.ReadAsStringAsync();
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return new PaySDKResultVM<PaySDKConfiguracoesViewModel>()
-                    .WithStatusCode(EPaySDKHttpStatusCode.ServiceUnavailable)
-                    .WithMessage(PaySDKDicionario.FALHA_DE_CONEXAO_API);
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKConfiguracoesViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro ao obter as configurações do ambiente na API.Pay." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -47,23 +50,26 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// Atualiza as configurações do ambiente da empresa.
         /// </summary>
         /// <param name="data">Novos dados para atualizar dados de ambiente.</param>
-        /// <returns>ResultVm com os dados atualizados.</returns>
-        public async Task<EPaySDKHttpStatusCode> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
+        /// <returns>ResultVM com os dados atualizados.</returns>
+        public async Task<IPaySDKResultVM<PaySDKConfiguracoesViewModel>> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl(URL_PATH);
-                var response = await PostAsync(data, URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PostAsync(data, url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(json).HttpStatusCode;
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return EPaySDKHttpStatusCode.ServiceUnavailable;
-            }   
-            catch
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKConfiguracoesViewModel>();
+
+                return resposta;
+            }
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro ao atualizar a configuração do ambiente da API.Pay." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
     }

@@ -1,6 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
@@ -27,6 +28,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// - Para colocar a empresa em produção, utilize as instruções da página: https://apoio.developers.bb.com.br/referency/post/6050dda3737e1c0012e2d00e
     /// </summary>
     [BsonIgnoreExtraElements]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKConfigAPIBancoDoBrasilVM
     {
         /// <summary> 
@@ -39,6 +43,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPIBancoDoBrasilAmbienteVM Producao { get; set; }
 
+        [ComVisible(true)]
+        [ClassInterface(ClassInterfaceType.AutoDual)]
+        [AutoGuid]
         [BsonIgnoreExtraElements]
         public class ConfigAPIBancoDoBrasilAmbienteVM
         {
@@ -104,7 +111,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             /// <para>Exemplo: 3100000275</para> 
             /// 
             /// </summary>
-            public long NumeroProximaCobranca { get; set; }
+            public string NumeroProximaCobranca { get; set; }
 
             /// <summary>
             /// Configuração de WebHook PIX habilitado
@@ -112,6 +119,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
             /// </summary>
             [JsonIgnore]
+            [ComVisible(false)]
             public string WebHookPIXHabilitado { get; set; }
         }
 

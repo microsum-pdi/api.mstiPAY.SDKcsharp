@@ -9,11 +9,11 @@ using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
-    public class HealthCheckServices : PaySDKHttpService, IPaySDKStatusServicoService
+    public class PaySDKStatusServicoService : PaySDKHttpService, IPaySDKStatusServicoService
     {
         private readonly PaySDKConfigAmbiente ambienteSDK;
 
-        public HealthCheckServices(PaySDKConfigAmbiente ambienteSDK): base(ambienteSDK)
+        public PaySDKStatusServicoService(PaySDKConfigAmbiente ambienteSDK): base(ambienteSDK)
         {
             this.ambienteSDK = ambienteSDK;
         }
@@ -30,9 +30,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                string json = await response.Content.ReadAsStringAsync();
-
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<string>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                     return GetResultVMFalhaConexaoAPI<string>();

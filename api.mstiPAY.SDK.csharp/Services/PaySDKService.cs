@@ -53,7 +53,7 @@ namespace api.mstiPAY.SDK.csharp.Services
             if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
 
-            return new HealthCheckServices(ambienteSDK);
+            return new PaySDKStatusServicoService(ambienteSDK);
         }
 
         /// <summary>

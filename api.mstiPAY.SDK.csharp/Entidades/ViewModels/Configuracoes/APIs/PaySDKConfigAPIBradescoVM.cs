@@ -1,5 +1,6 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
@@ -55,6 +56,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// 
     /// - No contato com a equipe de Cash, deve-se mencionar que a implementação será realizada por meio da API AMIPay, desenvolvida pela empresa Microsum Tecnologia (CNPJ: 05.462.662/0001-05).
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     [BsonIgnoreExtraElements]
     public class PaySDKConfigAPIBradescoVM
     {
@@ -68,6 +72,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPIBradescoAmbienteVM Producao { get; set; }
 
+        [ComVisible(true)]
+        [ClassInterface(ClassInterfaceType.AutoDual)]
+        [AutoGuid]
         [BsonIgnoreExtraElements]
         public class ConfigAPIBradescoAmbienteVM
         {
@@ -101,7 +108,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             /// <para>Limite de 11 caracteres</para>
             /// <para>Exemplo: 3100000275</para> 
             /// </summary>
-            public long NumeroProximaCobranca { get; set; }
+            public string NumeroProximaCobranca { get; set; }
 
             /// <summary>
             /// Configuração de WebHook PIX habilitado
@@ -109,6 +116,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
             /// </summary>
             [JsonIgnore]
+            [ComVisible(false)]
             public string WebHookPIXHabilitado { get; set; }
         }
     }

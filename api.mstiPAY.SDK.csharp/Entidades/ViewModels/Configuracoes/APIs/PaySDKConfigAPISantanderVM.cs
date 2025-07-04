@@ -1,5 +1,6 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
 {
@@ -26,6 +27,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
     /// a configuração da integração da api.Pay com a API Cobrança do Santander.
     /// 
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     [BsonIgnoreExtraElements]
     public class PaySDKConfigAPISantanderVM
     {
@@ -39,6 +43,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// </summary> 
         public ConfigAPISantanderAmbienteVM Producao { get; set; }
 
+        [ComVisible(true)]
+        [ClassInterface(ClassInterfaceType.AutoDual)]
+        [AutoGuid]
         [BsonIgnoreExtraElements]
         public class ConfigAPISantanderAmbienteVM
         {
@@ -97,6 +104,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
             /// </summary>
             [JsonIgnore]
+            [ComVisible(false)]
             public string WorkspaceId { get; set; }
 
             /// <summary>
@@ -104,7 +112,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
             /// <para>Código numérico de até 13 posições, para a identificação do boleto no Banco.</para>
             /// <para>Exemplo: 310000027</para> 
             /// </summary>
-            public long NumeroProximaCobranca { get; set; }
+            public string NumeroProximaCobranca { get; set; }
 
             public bool IsValid()
             {
@@ -112,7 +120,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
                     !string.IsNullOrWhiteSpace(NumeroConvenio) &&
                     !string.IsNullOrWhiteSpace(ClientId) &&
                     !string.IsNullOrWhiteSpace(ClientSecret) &&
-                    NumeroProximaCobranca > 0;
+                    !string.IsNullOrEmpty(NumeroProximaCobranca);
             }
         }
     }

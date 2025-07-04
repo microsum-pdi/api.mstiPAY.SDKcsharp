@@ -10,22 +10,25 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKConfigAmbiente(string token, string url)
         {
-            Token = token;
+            ApiKey = token;
             URL    = url;
         }
 
-        public string Token { get; set; }
+        public string ApiKey { get; set; }
 
         public string URL { get; set; }
 
         public string BuildUrl(string externalUrl)
         {
-            return $"{URL.TrimEnd('/')}{externalUrl}";
+            if (URL.EndsWith("/") && externalUrl.StartsWith("/"))
+                URL = URL.Remove(URL.Length - 1);
+
+            return $"{URL}{externalUrl}";
         }
 
         public bool IsAmbienteValido()
         {
-            return !string.IsNullOrEmpty(Token) &&
+            return !string.IsNullOrEmpty(ApiKey) &&
                    !string.IsNullOrEmpty(URL)    ;
         }
 

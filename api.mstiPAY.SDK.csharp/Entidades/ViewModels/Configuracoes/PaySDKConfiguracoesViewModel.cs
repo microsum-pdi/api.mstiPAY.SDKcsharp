@@ -1,7 +1,8 @@
-using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs;
 using MongoDB.Bson.Serialization.Attributes;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
@@ -117,8 +118,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             }
        }
     }")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     [BsonIgnoreExtraElements]
-    public class PaySDKConfiguracoesViewModel : PaySDKNotificavel
+    public class PaySDKConfiguracoesViewModel 
     {
         public PaySDKConfiguracoesViewModel()
         {
