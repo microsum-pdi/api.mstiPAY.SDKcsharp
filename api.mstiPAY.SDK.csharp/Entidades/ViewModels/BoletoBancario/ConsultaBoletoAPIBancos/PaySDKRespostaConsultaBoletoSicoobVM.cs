@@ -2,11 +2,14 @@
 using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKRespostaConsultaBoletoSicoobVM
     {
         /// <summary>
@@ -256,9 +259,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
 
         public BeneficiarioFinal BeneficiarioFinal { get; set; }
 
-        public List<string> MensagensInstrucao { get; set; }
+        public string[] MensagensInstrucao { get; set; }
 
-        public List<HistoricoBoleto> ListaHistorico { get; set; }
+        public HistoricoBoleto[] ListaHistorico { get; set; }
 
         /// <summary>
         /// Descreve a Situação atual do Boleto
@@ -269,7 +272,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         [BsonRepresentation(BsonType.String)]
         public ESituacaoBoletoSicoob SituacaoBoleto { get; set; }
 
-        public List<RateioCredito> RateioCreditos { get; set; }
+        public RateioCredito[] RateioCreditos { get; set; }
 
         /// <summary>
         /// QRCode para pagamento com PIX
@@ -282,6 +285,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         public long NumeroContratoCobranca { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PagadorSicoob
     {
         /// <summary>
@@ -325,6 +331,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         public string Email { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class BeneficiarioFinal
     {
         /// <summary>
@@ -385,6 +394,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         Liquidado,
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class RateioCredito
     {
         /// <summary>

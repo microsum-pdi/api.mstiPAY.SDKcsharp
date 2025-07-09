@@ -1,7 +1,12 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKDadosClienteCartaoOnlineViewModel : PaySDKNotificavel
     {
         /// <summary>
@@ -66,6 +71,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             TipoDocumento   = tipoDocumento;
             Endereco        = endereco;
             EnderecoEntrega = enderecoEntrega;
+        }
+
+        public override void ExecutaValidacoes()
+        {
+            return;
         }
     }
 }

@@ -1,7 +1,9 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDK.csharp.Resources;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
@@ -44,6 +46,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             }
         }
     }")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKDadosPagamentoViewModel : PaySDKNotificavel
     {   
         public EPaySDKTipoAmbiente Ambiente { get; set; }
@@ -68,34 +73,25 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             Fatura = fatura;
             Opcoes = opcoes;
 
-            //Lista de propriedades validaveis
-            if (Pagador != null)
-                AddNotifications(Pagador);
-            if (Fatura != null)
-                AddNotifications(Fatura);
-            if (Opcoes != null)
-                AddNotifications(Opcoes);
+            // Executa as validações dos filhos dessa classe
+            Pagador?.ExecutaValidacoes();
+            Opcoes?.ExecutaValidacoes();
 
             ExecutaValidacoes();
         }
 
-        private void ExecutaValidacoes()
+        [ComVisible(false)]
+        public override void ExecutaValidacoes()
         {
             if (Pagador == null)
-            {
-                AddNotification("Pagador", PaySDKDicionario.LinkDePagamentoPagadorNaoInformado);
-            }
-
-            if (Fatura == null)
-            {
-                AddNotification("Fatura", PaySDKDicionario.LinkDePagamentoFaturaNaoInformada);
-            }
+                AddNotification("Pagador: " + PaySDKDicionario.LinkDePagamentoPagadorNaoInformado);
+            else
+                AddNotifications(Pagador.Notifications);
 
             if (Opcoes == null)
-            {
-                AddNotification("Opções", PaySDKDicionario.LinkDePagamentoOpcoesNaoInformadas);
-            }
+                AddNotification("Opcoes: " + PaySDKDicionario.LinkDePagamentoOpcoesNaoInformadas);
+            else
+                AddNotifications(Opcoes.Notifications);
         }
     }
-
 }

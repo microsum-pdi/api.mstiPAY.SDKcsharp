@@ -1,11 +1,18 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class DadosPagamentoComTokenEComResumoPagamentoViewModel : PaySDKDadosPagamentoViewModel
     {
+        public DadosPagamentoComTokenEComResumoPagamentoViewModel() { }
+
         public DadosPagamentoComTokenEComResumoPagamentoViewModel(
             EPaySDKTipoAmbiente ambiente,
             PaySDKDadosPagadorViewModel pagador,
@@ -29,7 +36,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
         public string TokenClienteAmiPayCriptografadoAes { get; set; }
 
         public PaySDKBoletoRespostaViewModel Boleto { get; set; }
+
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoCreditoOnline { get; set; }
+        
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoDebitoOnline { get; set; }
     }
 }

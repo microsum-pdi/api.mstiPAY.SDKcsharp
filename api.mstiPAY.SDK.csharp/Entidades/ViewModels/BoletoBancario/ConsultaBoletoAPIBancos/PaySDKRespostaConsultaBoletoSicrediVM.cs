@@ -1,8 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKRespostaConsultaBoletoSicrediVM
     {
         /// <summary>
@@ -148,7 +151,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Descontos
         /// </summary>
-        public List<Desconto> Descontos { get; set; }
+        public Desconto[] Descontos { get; set; }
         
         /// <summary>
         /// Data movimento
@@ -164,6 +167,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
     /// <summary>
     /// Dados do beneficiário final
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class BeneficiarioFinalSicredi
     {
         /// <summary>
@@ -185,6 +191,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
     /// <summary>
     /// Dados da liquidação
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class DadosLiquidacao
     {
         /// <summary>
@@ -221,6 +230,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
     /// <summary>
     /// Dados de desconto
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class Desconto
     {
         /// <summary>
@@ -246,6 +258,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
     /// <summary>
     /// Dados do pagador
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PagadorSicredi
     {
         /// <summary>

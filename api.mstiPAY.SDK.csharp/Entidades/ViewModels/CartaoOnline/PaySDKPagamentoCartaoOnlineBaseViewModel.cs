@@ -1,7 +1,12 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPagamentoCartaoOnlineBaseViewModel : PaySDKNotificavel
     {
         /// <summary>
@@ -93,5 +98,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// Informações do cartão de crédito
         /// </summary>
         public PaySDKCartaoCreditoViewModel Cartao { get; set; }
+
+        public override void ExecutaValidacoes()
+        {
+            return;
+        }
     }
 }

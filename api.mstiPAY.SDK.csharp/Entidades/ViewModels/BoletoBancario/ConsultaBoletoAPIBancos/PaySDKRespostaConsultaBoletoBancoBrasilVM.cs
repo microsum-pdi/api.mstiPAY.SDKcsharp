@@ -1,5 +1,10 @@
+using System.Runtime.InteropServices;
+
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKRespostaConsultaBoletoBancoBrasilVM
     {
         public string CodigoLinhaDigitavel { get; set; }

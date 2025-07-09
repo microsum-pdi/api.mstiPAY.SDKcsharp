@@ -73,7 +73,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 
         public PaySDKTransacaoCartaoOnlineRequisicaoViewModel() { }
 
-        public PaySDKTransacaoCartaoOnlineRequisicaoViewModel(EPaySDKCartaoOnlineIntegradora? integradora, 
+        public PaySDKTransacaoCartaoOnlineRequisicaoViewModel(EPaySDKCartaoOnlineIntegradora integradora, 
                                                      string numeroPedidoVenda, 
                                                      PaySDKDadosClienteCartaoOnlineViewModel cliente, 
                                                      PaySDKPagamentoCartaoOnlineRequisicaoViewModel pagamento)
@@ -83,28 +83,24 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             Cliente           = cliente;
             Pagamento         = pagamento;
 
-            //Adiciona o cliente na lista de itens validaveis
-            if (cliente != null)
-            {
-                AddNotifications(cliente);
-            }
+            // Executa validações do Cliente
+            Cliente?.ExecutaValidacoes();
 
-            //Adiciona o pagamento na lista de itens validaveis
+            // Executa validações do pagamento
             if (cliente != null)
             {
-                AddNotifications(pagamento);
+                Pagamento?.ExecutaValidacoes();
             }
 
             ExecutaValidacoes();
         }
 
-        private void ExecutaValidacoes()
+        public override void ExecutaValidacoes()
         {
-            if (Integradora == null) AddNotification("VendaCartaoOnlineVM.Cliente", PaySDKDicionario.VendaCartaoOnlineVM_Integradora);
-            if (Cliente == null) AddNotification("VendaCartaoOnlineVM.Cliente", PaySDKDicionario.VendaCartaoOnlineVM_Pagamento);
-            if (Pagamento == null) AddNotification("VendaCartaoOnlineVM.Pagamento", PaySDKDicionario.VendaCartaoOnlineVM_Cartao);
-            if (Pagamento.Cartao == null) AddNotification("VendaCartaoOnlineVM.Cartao", PaySDKDicionario.VendaCartaoOnlineVM_Cliente);
+            if (Integradora == 0) AddNotification("VendaCartaoOnlineVM.Cliente: " + PaySDKDicionario.VendaCartaoOnlineVM_Integradora);
+            if (Cliente == null) AddNotification("VendaCartaoOnlineVM.Cliente: " + PaySDKDicionario.VendaCartaoOnlineVM_Pagamento);
+            if (Pagamento == null) AddNotification("VendaCartaoOnlineVM.Pagamento: " + PaySDKDicionario.VendaCartaoOnlineVM_Cartao);
+            if (Pagamento.Cartao == null) AddNotification("VendaCartaoOnlineVM.Cartao: " + PaySDKDicionario.VendaCartaoOnlineVM_Cliente);
         }
-
     }
 }

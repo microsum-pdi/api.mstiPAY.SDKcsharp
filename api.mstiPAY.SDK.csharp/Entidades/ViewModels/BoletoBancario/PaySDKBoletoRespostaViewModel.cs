@@ -1,14 +1,19 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using NetBarcode;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKBoletoRespostaViewModel
     {
         /// <summary>
@@ -135,6 +140,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public PaySDKRespostaConsultaBoletoSantanderVM DetalhePagamentoBaixaSantander { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class BeneficiarioOutputViewModel
     {
         [JsonProperty(Order = 1)]
@@ -159,6 +167,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public PaySDKEnderecoSharedVM Endereco { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKQrCodeOutputVM
     {
         [JsonProperty(Order = 1)]

@@ -1,7 +1,11 @@
 ﻿using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPagadorSharedVM
     {
         /// <summary> 

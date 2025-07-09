@@ -1,5 +1,11 @@
-﻿namespace api.mstiPAY.SDK.csharp.Resources
+﻿using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
+
+namespace api.mstiPAY.SDK.csharp.Resources
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKDicionario
     {
         public const string INFORMAR_CONFIGURACOES_AMBIENTE = "Necessário informar os dados de configurações de ambiente da PaySDK.";

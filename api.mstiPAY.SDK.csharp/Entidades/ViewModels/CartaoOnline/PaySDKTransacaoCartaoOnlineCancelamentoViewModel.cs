@@ -1,7 +1,12 @@
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using System;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKTransacaoCartaoOnlineCancelamentoViewModel
     {
         public DateTime Data { get; set; }

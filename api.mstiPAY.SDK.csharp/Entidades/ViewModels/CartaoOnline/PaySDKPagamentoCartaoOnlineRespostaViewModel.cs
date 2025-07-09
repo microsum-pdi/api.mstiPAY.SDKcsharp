@@ -1,5 +1,11 @@
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPagamentoCartaoOnlineRespostaViewModel : PaySDKPagamentoCartaoOnlineBaseViewModel
     {
         /// <summary>

@@ -44,31 +44,28 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             Ambiente    = ambiente;
             Integradora = integradora;
             Cartao      = cartao;
-            
+
             //Adiciona o cartão na lista de itens validaveis
-            if (Cartao != null)
-            {
-                AddNotifications(Cartao);
-            }            
+            //Cartao?.ExecutaValidacoes();
 
             ExecutaValidacoes();
         }
 
-        private void ExecutaValidacoes()
+        public override void ExecutaValidacoes()
         {
             if (Ambiente == null)
             {
-                AddNotification("Ambiente.", PaySDKDicionario.TransacaoCartaoTokenizacaoAmbienteInvalido);
+                AddNotification("Ambiente: " + PaySDKDicionario.TransacaoCartaoTokenizacaoAmbienteInvalido);
             }
 
             if (Integradora == null)
             {
-                AddNotification("Integradora.", PaySDKDicionario.TransacaoCartaoTokenizacaoIntegradoraInvalida);
+                AddNotification("Integradora: " + PaySDKDicionario.TransacaoCartaoTokenizacaoIntegradoraInvalida);
             }
 
             if (Cartao == null)
             {
-                AddNotification("Cartao.", PaySDKDicionario.TransacaoCartaoTokenizacaoCartaoInvalido);
+                AddNotification("Cartao: " + PaySDKDicionario.TransacaoCartaoTokenizacaoCartaoInvalido);
             }
         }
     }

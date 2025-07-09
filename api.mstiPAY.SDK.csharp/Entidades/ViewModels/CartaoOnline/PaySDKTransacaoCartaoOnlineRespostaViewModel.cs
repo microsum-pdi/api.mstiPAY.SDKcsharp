@@ -1,8 +1,13 @@
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKTransacaoCartaoOnlineRespostaViewModel : PaySDKCartaoOnlineBaseViewModel
     {
         /// <summary>
@@ -18,5 +23,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// </summary>
         [JsonProperty(Order = 6)]
         public PaySDKPagamentoCartaoOnlineRespostaViewModel Pagamento { get; set; }
+
+        public override void ExecutaValidacoes()
+        {
+            return;
+        }
     }
 }

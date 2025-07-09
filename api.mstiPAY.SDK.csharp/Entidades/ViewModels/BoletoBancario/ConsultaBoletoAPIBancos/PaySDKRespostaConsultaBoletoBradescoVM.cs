@@ -1,5 +1,10 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
+﻿using System.Runtime.InteropServices;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKRespostaConsultaBoletoBradescoVM
     {
         /// <summary>
@@ -643,6 +648,9 @@
         public Baixa Baixa { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class Beneficiario
     {
         /// <summary>
@@ -696,6 +704,9 @@
         public string Uf { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class Pagador
     {
         /// <summary>
@@ -741,6 +752,9 @@
         public string Uf { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class Baixa
     {
         /// <summary>

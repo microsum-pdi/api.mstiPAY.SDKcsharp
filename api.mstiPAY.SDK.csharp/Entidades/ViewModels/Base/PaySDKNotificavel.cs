@@ -1,45 +1,40 @@
-using System.Collections.Generic;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Services.Shared;
 using System.Linq;
-using System.Runtime.Serialization;
-using Flunt.Notifications;
-using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base
 {
-    [JsonObject(MemberSerialization = MemberSerialization.OptOut)]
-    public class PaySDKNotificavel : Notifiable<Notification>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public abstract class PaySDKNotificavel
     {
-        [IgnoreDataMember]
-        [JsonIgnore]
-        public bool Invalid { get { return this.Notifications.Count > 0; } }
+        [ComVisible(false)]
+        public bool Invalid { get { return Notifications != null && Notifications.Any(); } }
 
-        [IgnoreDataMember]
-        [JsonIgnore]
-        public bool Valid { get { return !Invalid; } }
+        [ComVisible(false)]
+        public string[] Notifications { get; set; }
 
+        [ComVisible(false)]
+        public abstract void ExecutaValidacoes();
 
-        [JsonIgnore]
-        public bool IsValid { get { return Valid; } }
-
-
-        [IgnoreDataMember]
-        [JsonIgnore]
-        public IReadOnlyCollection<Notification> Notifications { get { return base.Notifications; } }
-
-        /// <summary>
-        /// Retorna a lista de falhas de validação (propriedade "Notifications"), em uma lista de string
-        /// </summary>
-        /// <returns></returns>
-        public List<string> NotificationsToList()
+        [ComVisible(false)]
+        public void AddNotification(string notification)
         {
-            List<string> lista = new List<string>();
+            Notifications = ArrayServices.AdicionarElemento(Notifications, notification);
+        }
 
-            lista.Clear();
-            foreach (var item in Notifications)
+        [ComVisible(false)]
+        public void AddNotifications(string[] notifications)
+        {
+            if (notifications == null || !notifications.Any())
+                return;
+
+            for (int i = 0; i < notifications.Length; i++)
             {
-                lista.Add(item.Key + ": " + item.Message);
+                AddNotification(notifications[i]);
             }
-            return Notifications.Select(n => $"{n.Key}: {n.Message}").ToList();
         }
     }
 }

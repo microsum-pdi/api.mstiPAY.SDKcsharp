@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 {
@@ -7,6 +8,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <para>1 - Produção</para> 
     /// <para>2 - Homologação</para> 
     ///</summary>
+    [ComVisible(true)]
     public enum EPaySDKTipoAmbiente
     {
         /// <summary>

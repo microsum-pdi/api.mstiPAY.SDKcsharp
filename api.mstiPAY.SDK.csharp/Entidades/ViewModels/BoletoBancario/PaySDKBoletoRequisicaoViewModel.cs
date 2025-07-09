@@ -209,6 +209,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string PrazoDecurso { get; set; }
 
         public PaySDKBoletoRequisicaoViewModel() { }
+
+        public override void ExecutaValidacoes()
+        {
+            return;
+        }
     }
 
     public class PaySDKBoletoBonificacao

@@ -1,10 +1,14 @@
-using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using System;
 using System.Globalization;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
-    public class PaySDKFaturaViewModel : PaySDKNotificavel
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public class PaySDKFaturaViewModel
     {
         /// <summary> 
         /// Atributo identificador da fatura 
@@ -34,7 +38,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// </summary>
         public int ValorAtualizado { get; set; }
 
-        internal void AplicaMultaJuros(PaySDKPagamentoOpcoesViewModel opcoes)
+        [ComVisible(false)]
+        public void AplicaMultaJuros(PaySDKPagamentoOpcoesViewModel opcoes)
         {
             if (IsInvalidJurosMulta(opcoes)) return;
 
@@ -68,7 +73,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             ValorAtualizado = (int)((valorOriginal + valorMulta + valorJuro) * 100);
         }
 
-        internal bool IsInvalidJurosMulta(PaySDKPagamentoOpcoesViewModel opcoes)
+        [ComVisible(false)]
+        public bool IsInvalidJurosMulta(PaySDKPagamentoOpcoesViewModel opcoes)
         {
             return opcoes == null || opcoes.Juro == null || opcoes.Multa == null ||
                 int.Parse(opcoes.Juro.Porcentagem) == 0 && int.Parse(opcoes.Multa.Porcentagem) == 0;

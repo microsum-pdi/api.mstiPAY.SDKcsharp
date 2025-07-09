@@ -1,7 +1,12 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKCartaoCreditoViewModel : PaySDKNotificavel
     {
         /// <summary>
@@ -58,6 +63,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 
             // As validações são diferentes para as transações de crédito e de débito.
             // Por isso não foram executadas neste local, mas sim nos serviços de criação de cada tipo de transação (Crédito e Débido (CartaoOnlineServices.cs))
+        }
+
+        public override void ExecutaValidacoes()
+        {
+            return;
         }
     }
 }

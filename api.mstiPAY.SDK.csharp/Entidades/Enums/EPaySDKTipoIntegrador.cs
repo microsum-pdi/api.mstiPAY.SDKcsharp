@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 {
@@ -6,6 +7,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// Tipo de integradora que será utilizada para o pagamento:
     /// 
     /// </summary> 
+    [ComVisible(true)]
     public enum EPaySDKTipoIntegrador
     {
         /// <summary>

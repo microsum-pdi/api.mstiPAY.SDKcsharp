@@ -1,9 +1,14 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDK.csharp.Resources;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 {
-    public class PaySDKDadosPagadorViewModel: PaySDKNotificavel
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public class PaySDKDadosPagadorViewModel : PaySDKNotificavel
     {
         public PaySDKDadosPagadorViewModel() { }
         
@@ -15,44 +20,41 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             Email = email;
             Endereco = endereco;
 
-            //Lista de propriedades validaveis
-            AddNotifications(Endereco);
+            // Executa as validações dos filhos dessa classe
+            Endereco?.ExecutaValidacoes();
 
             ExecutaValidacoes();
         }
 
-        private void ExecutaValidacoes()
+        [ComVisible(false)]
+        public override void ExecutaValidacoes()
         {
             if (string.IsNullOrEmpty(Nome))
-            {
-                AddNotification("Pagador.Nome", PaySDKDicionario.LinkDePagamentoPagadorNome);
-            }
+                AddNotification("Pagador.Nome: " + PaySDKDicionario.LinkDePagamentoPagadorNome);
 
             if (string.IsNullOrEmpty(CPFCNPJ))
-            {
-                AddNotification("Pagador.CPF_CNPJ", PaySDKDicionario.LinkDePagamentoPagadorCPF_CNPJ);
-            }
+                AddNotification("Pagador.CPF_CNPJ: " + PaySDKDicionario.LinkDePagamentoPagadorCPF_CNPJ);
 
             if (string.IsNullOrEmpty(Telefone))
-            {
-                AddNotification("Pagador.Telefone", PaySDKDicionario.LinkDePagamentoPagadorTelefone);
-            }
+                AddNotification("Pagador.Telefone: " + PaySDKDicionario.LinkDePagamentoPagadorTelefone);
 
             if (string.IsNullOrEmpty(Email))
-            {
-                AddNotification("Pagador.Email", PaySDKDicionario.LinkDePagamentoPagadorEmail);
-            }
+                AddNotification("Pagador.Email: " + PaySDKDicionario.LinkDePagamentoPagadorEmail);
 
             if (Endereco == null)
-            {
-                AddNotification("Pagador.Endereço", PaySDKDicionario.LinkDePagamentoPagadorEndereco);
-            }
+                AddNotification("Pagador.Endereço: " + PaySDKDicionario.LinkDePagamentoPagadorEndereco);
+            else
+                AddNotifications(Endereco.Notifications);
         }
 
         public string Nome { get; set; }
+
         public string CPFCNPJ { get; set; }
+        
         public string Telefone { get; set; }
+        
         public string Email { get; set; }
+        
         public PaySDKPagadorEnderecoViewModel Endereco { get; set; }
     }
 }

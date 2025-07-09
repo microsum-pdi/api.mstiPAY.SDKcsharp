@@ -1,11 +1,16 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
-using MongoDB.Bson.Serialization.Attributes;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public abstract class PaySDKCartaoOnlineBaseViewModel : PaySDKNotificavel
     {
         [JsonProperty(Order = 2)]
@@ -17,14 +22,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// </summary>
         [JsonProperty(Order = 3)]
         [BsonRepresentation(BsonType.String)]
-        public EPaySDKCartaoOnlineIntegradora? Integradora { get; set; }
+        public EPaySDKCartaoOnlineIntegradora Integradora { get; set; }
 
         /// <summary>
         /// Situação atual da transação
         /// </summary>
         [JsonProperty(Order = 4)]
         [BsonRepresentation(BsonType.String)]
-        public EPaySDKSituacaoCartaoOnline? Situacao { get; set; }
+        public EPaySDKSituacaoCartaoOnline Situacao { get; set; }
 
         /// <summary>
         /// Numero de identificação do Pedido

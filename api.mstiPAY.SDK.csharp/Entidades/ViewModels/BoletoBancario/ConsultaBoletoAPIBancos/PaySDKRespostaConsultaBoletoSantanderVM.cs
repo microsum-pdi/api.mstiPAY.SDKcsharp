@@ -1,5 +1,10 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
+﻿using System.Runtime.InteropServices;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKRespostaConsultaBoletoSantanderVM
     {
         public string ReturnCode { get; set; }
@@ -39,6 +44,9 @@
         public GuarantorData GuarantorData { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class BankslipData
     {
         public int Portfolio { get; set; }
@@ -94,6 +102,9 @@
         public string BarCode { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PayerData
     {
         public int PayerDocumentType { get; set; }
@@ -115,6 +126,9 @@
         public string PayerEmail { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class GuarantorData
     {
         public int GuarantorDocumentType { get; set; }
