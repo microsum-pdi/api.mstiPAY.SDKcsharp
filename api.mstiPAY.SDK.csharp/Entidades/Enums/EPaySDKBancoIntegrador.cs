@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Xml.Serialization;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.Enums
@@ -12,6 +13,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <para>5 - Santander</para>
     /// 
     /// </summary> 
+    [ComVisible(true)]
     public enum EPaySDKBancoIntegrador
     {
         /// 1 = Bradesco

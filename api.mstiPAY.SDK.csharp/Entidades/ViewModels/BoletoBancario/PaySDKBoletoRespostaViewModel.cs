@@ -28,6 +28,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string NumeroTituloBeneficiario { get; set; }
 
         [IgnoreDataMember]
+        [ComVisible(false)]
         public string CodigoBarrasB64
         {
             get

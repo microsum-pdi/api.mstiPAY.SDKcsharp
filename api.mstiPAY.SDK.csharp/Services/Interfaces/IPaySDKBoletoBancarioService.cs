@@ -13,7 +13,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// </summary>
         /// <param name="entidade">Dados necessários para gerar o boleto de cobrança.</param>
         /// <returns>ResultVM com o dados gerado da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoRequisicaoViewModel entidade);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoCriacaoRequisicaoViewModel entidade);
         
         /// <summary>
         /// Atualiza um boleto de cobrança na API do banco selecionado
@@ -88,7 +88,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// * Gera e retorna o relatório completo com as possíveis alterações de situação de cada título cobrança.
         /// </remarks>
         /// <returns>O relatório completo com as possíveis alterações de situação de cada título cobrança</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ConciliarBoletosPendentesSync();
+        Task<IPaySDKResultVM<PaySDKBoletoConciliacaoRespostaViewModel>> ConciliarBoletosPendentesSync();
 
         /// <summary>
         /// Executa o processo de conciliação de boletos pendentes, de forma assíncrona

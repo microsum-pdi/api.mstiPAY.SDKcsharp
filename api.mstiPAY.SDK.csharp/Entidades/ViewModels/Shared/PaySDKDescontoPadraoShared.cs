@@ -1,7 +1,11 @@
 ﻿using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKDescontoPadraoShared : PaySDKDescontoBaseShared
     {
         /// <summary> 
@@ -58,6 +62,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared
         public int Tipo { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKDescontoBaseShared
     {
         /// <summary>

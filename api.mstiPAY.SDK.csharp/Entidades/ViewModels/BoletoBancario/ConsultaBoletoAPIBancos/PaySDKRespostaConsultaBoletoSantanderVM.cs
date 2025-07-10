@@ -11,15 +11,15 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         
         public string DocumentNumber { get; set; }
         
-        public long BeneficiaryCode { get; set; }
+        public string BeneficiaryCode { get; set; }
         
-        public long BankNumber { get; set; }
+        public string BankNumber { get; set; }
         
         public string ClientNumber { get; set; }
         
         public string DueDate { get; set; }
         
-        public decimal NominalValue { get; set; }
+        public string NominalValue { get; set; }
         
         public string IssueDate { get; set; }
         
@@ -29,13 +29,13 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         
         public string StatusComplement { get; set; }
         
-        public decimal InterestValue { get; set; }
+        public string InterestValue { get; set; }
         
-        public decimal DiscountValue { get; set; }
+        public string DiscountValue { get; set; }
         
-        public decimal DeductionValue { get; set; }
+        public string DeductionValue { get; set; }
         
-        public decimal PaidValue { get; set; }
+        public string PaidValue { get; set; }
         
         public BankslipData BankslipData { get; set; }
         
@@ -55,7 +55,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         
         public int Branch { get; set; }
         
-        public long AccountNumber { get; set; }
+        public string AccountNumber { get; set; }
         
         public string ProcessingDate { get; set; }
         

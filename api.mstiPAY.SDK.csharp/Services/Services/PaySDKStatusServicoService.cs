@@ -1,7 +1,7 @@
-using api.mstiEFD.SDK.csharp.Extensions;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
+using api.mstiPAY.SDKcsharp.Extensions;
 using Newtonsoft.Json;
 using System;
 using System.Net.Http;
@@ -39,7 +39,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Não foi possível consultar status da API.Pay." + " - " 
+                throw new Exception("Erro no serviço do SDK da api.Pay ao consultar status da API." + " - " 
                     + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }

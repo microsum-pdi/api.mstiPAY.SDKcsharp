@@ -15,7 +15,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Conta Crédito do Beneficiário
         /// </summary>
-        public long CtaCred { get; set; }
+        public string CtaCred { get; set; }
 
         /// <summary>
         /// Dígito da Conta Crédito
@@ -265,7 +265,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Quantidade de moeda do valor do título. Se moeda for Real ficará com zeros
         /// </summary>
-        public long QtdeMoeda { get; set; }
+        public string QtdeMoeda { get; set; }
 
         /// <summary>
         /// Quantidade de Casas decimais
@@ -282,17 +282,17 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do título. Se moeda for real conterá o valor do título, senão conterá zeros.
         /// </summary>
-        public long ValMoeda { get; set; }
+        public string ValMoeda { get; set; }
 
         /// <summary>
         /// Valor do IOF
         /// </summary>
-        public long ValorIof { get; set; }
+        public string ValorIof { get; set; }
 
         /// <summary>
         /// Valor do Abatimento
         /// </summary>
-        public long ValAbat { get; set; }
+        public string ValAbat { get; set; }
 
         /// <summary>
         /// Data da Multa (Formato: DDMMAAAA)
@@ -307,7 +307,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor da Multa
         /// </summary>
-        public long ValMulta { get; set; }
+        public string ValMulta { get; set; }
 
         /// <summary>
         /// Qtde. Casas Decimais do valor da Multa
@@ -341,7 +341,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor de Juros
         /// </summary>
-        public long ValPerm { get; set; }
+        public string ValPerm { get; set; }
 
         /// <summary>
         /// Código de juros (Código da comissão de permanência)
@@ -356,7 +356,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do Desconto 1
         /// </summary>
-        public long ValDesc1 { get; set; }
+        public string ValDesc1 { get; set; }
 
         /// <summary>
         /// Qtde. Casas Decimais 1
@@ -384,7 +384,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do Desconto 2
         /// </summary>
-        public long ValDesc2 { get; set; }
+        public string ValDesc2 { get; set; }
 
         /// <summary>
         /// Qtde. Casas Decimais 2
@@ -412,7 +412,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do Desconto 3
         /// </summary>
-        public long ValDesc3 { get; set; }
+        public string ValDesc3 { get; set; }
 
         /// <summary>
         /// Qtde. Casas Decimais 3
@@ -470,7 +470,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor de despesas cartorárias
         /// </summary>
-        public long DespCart { get; set; }
+        public string DespCart { get; set; }
 
         /// <summary>
         /// Código do banco centralizador de protesto
@@ -485,7 +485,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Acessório escritural
         /// </summary>
-        public long AcessEsc { get; set; }
+        public string AcessEsc { get; set; }
 
         /// <summary>
         /// Identifica tipo de endosso referente ao título de cobrança.
@@ -537,7 +537,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor Comissão Permanente
         /// </summary>
-        public long QmoedaComisPerm { get; set; }
+        public string QmoedaComisPerm { get; set; }
 
         /// <summary>
         /// Indicador título Parcelado
@@ -573,7 +573,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor original Boleto
         /// </summary>
-        public long ValorMoedaBol { get; set; }
+        public string ValorMoedaBol { get; set; }
 
         /// <summary>
         /// Data Vencimento Boleto (Formato: DD/MM/AAAA)
@@ -598,7 +598,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Identificador Título DDA
         /// </summary>
-        public long IdentTitDda { get; set; }
+        public string IdentTitDda { get; set; }
 
         /// <summary>
         /// Indicador Exibição linha digitável
@@ -625,7 +625,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// Valor do Pagamento
         /// <para>Obs.: Caso não tenha sido pago retornará zerado</para>
         /// </summary>
-        public long VlrPagto { get; set; }
+        public string VlrPagto { get; set; }
 
         /// <summary>
         /// Quantidade Pagamento
@@ -714,7 +714,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <para>Obs.: Caso seja um CPF as posições que tratam da filial virá com zeros.</para>
         /// <para>Ex.: 340266998000062</para>
         /// </summary>
-        public long Cnpj { get; set; }
+        public string Cnpj { get; set; }
 
         /// <summary>
         /// Nome do Sacado/Pagador

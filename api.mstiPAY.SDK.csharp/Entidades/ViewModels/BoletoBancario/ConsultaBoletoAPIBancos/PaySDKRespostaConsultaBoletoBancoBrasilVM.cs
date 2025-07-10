@@ -14,7 +14,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         public int CodigoCanalPagamento { get; set; }
         public string NumeroContratoCobranca { get; set; }
         public int CodigoTipoInscricaoSacado { get; set; }
-        public long NumeroInscricaoSacadoCobranca { get; set; }
+        public string NumeroInscricaoSacadoCobranca { get; set; }
 
         /// <summary> 
         /// Código da situação atual do boleto
@@ -76,7 +76,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         public double ValorMoedaAbatimentoTitulo { get; set; }
         public string DataProtestoTituloCobranca { get; set; }
         public int CodigoTipoInscricaoSacador { get; set; }
-        public long NumeroInscricaoSacadorAvalista { get; set; }
+        public string NumeroInscricaoSacadorAvalista { get; set; }
         public string NomeSacadorAvalistaTitulo { get; set; }
         public double PercentualDescontoTitulo { get; set; }
         public string DataDescontoTitulo { get; set; }

@@ -1,7 +1,9 @@
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Services.Shared;
+using Newtonsoft.Json;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base
 {
@@ -10,9 +12,13 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base
     [AutoGuid]
     public abstract class PaySDKNotificavel
     {
+        [IgnoreDataMember]
+        [JsonIgnore]
         [ComVisible(false)]
         public bool Invalid { get { return Notifications != null && Notifications.Any(); } }
 
+        [IgnoreDataMember]
+        [JsonIgnore]
         [ComVisible(false)]
         public string[] Notifications { get; set; }
 

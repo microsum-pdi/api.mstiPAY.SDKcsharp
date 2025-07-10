@@ -1,10 +1,15 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKBoletoRequisicaoViewModel : PaySDKNotificavel
     {
         [JsonProperty(Order = 1)]
@@ -210,12 +215,16 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 
         public PaySDKBoletoRequisicaoViewModel() { }
 
+        [ComVisible(false)]
         public override void ExecutaValidacoes()
         {
             return;
         }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKBoletoBonificacao
     {
         /// <summary>
@@ -243,6 +252,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string Valor { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKBoletoPagamentoParcial
     {
         /// <summary> 
@@ -281,6 +293,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public string MaximoPagamentoParcialBoleto { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKBoletoBeneficiarioFinal
     {
         /// <summary> 

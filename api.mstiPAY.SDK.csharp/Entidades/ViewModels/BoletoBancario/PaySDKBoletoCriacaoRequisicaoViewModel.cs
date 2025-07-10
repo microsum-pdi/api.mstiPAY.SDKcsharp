@@ -1,4 +1,6 @@
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
@@ -46,8 +48,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         },
         ""PagamentoParcial"": {
             ""IndicadorPagamentoParcial"": ""S"",
-            ""QuantidadePagamentosParciais"": ""3"",
-            ""TipoPagamentoParcial"": ""1"",
+            ""QuantidadePagamentosParciais"": 3,
+            ""TipoPagamentoParcial"": 1,
             ""MinimoPagamentoParcial"": ""3000"",
             ""MaximoPagamentoParcialBoleto"": ""3000""
         },
@@ -70,13 +72,16 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
             }
         },
         ""BeneficiarioFinal"": {
-            ""TipoInscricao"": 2,
+            ""TipoInscricao"": ""2"",
             ""NumeroInscricao"": ""44019356000142"",
             ""Nome"": ""Dirceu Borboleta""
         },
         ""IndicadorPix"": ""S""
     }
     ")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKBoletoCriacaoRequisicaoViewModel : PaySDKBoletoRequisicaoViewModel
     {
         

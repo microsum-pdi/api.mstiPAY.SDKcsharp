@@ -4,13 +4,18 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario;
+using api.mstiPAY.SDKcsharp.Extensions;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKBoletoBancarioService : PaySDKHttpService, IPaySDKBoletoBancarioService
     {
+        private const string URL_ENDPOINT = "/api/pay/boleto";
+
         public PaySDKBoletoBancarioService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
         }
@@ -20,24 +25,27 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <summary>
         /// Registra um boleto de cobrança na API do banco selecionado
         /// </summary>
-        /// <param name="entidade">Dados necessários para gerar o boleto de cobrança.</param>
+        /// <param name="boleto">Dados necessários para gerar o boleto de cobrança.</param>
         /// <returns>ResultVM com o dados gerado da operação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoRequisicaoViewModel entidade)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoCriacaoRequisicaoViewModel boleto)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/boleto");
-                var response = await PostAsync(entidade, URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PostAsync(boleto, url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar boleto." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -48,20 +56,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o resultado da operação.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> AtualizarCobranca(PaySDKBoletoAtualizacaoRequisicaoViewModel entidade)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl("/api/boleto");
-                var response = await PutAsync(entidade, URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PutAsync(entidade, url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao atualizar boleto." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -75,8 +86,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0)
         {
-            var URL = $"/api/boleto?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}";
-            return await ExecuteGetAsync(URL);
+            string url = $"?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}";
+
+            return await ExecuteGetAsync(url);
         }
 
         /// <summary>
@@ -86,20 +98,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o resultado da operação.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string id)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}";
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/boleto/{id}");
-                var response = await PutAsync(new PaySDKBoletoRespostaViewModel(), URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PutAsync(new PaySDKBoletoRespostaViewModel(), url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao baixar/cancelar boleto." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -110,7 +125,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobranca(string id)
         {
-            return await ExecuteGetAsync($"/api/boleto/{id}");
+            return await ExecuteGetAsync($"/{id}");
         }
         
         /// /// <summary>
@@ -120,7 +135,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idfatura)
         {
-            return await ExecuteGetAsync($"/api/boleto/fatura/{idfatura}");
+            return await ExecuteGetAsync($"/fatura/{idfatura}");
         }
 
         /// <summary>
@@ -130,7 +145,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados das transações efetuadas com integradora selecionada.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobrancaAmbienteProcessamento(string id)
         {
-            return await ExecuteGetAsync($"/api/boleto/{id}/integradora");
+            return await ExecuteGetAsync($"/{id}/integradora");
         }
 
         /// <summary>
@@ -142,20 +157,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}";
+
             try
             {
-                var URL = ambienteSDK.BuildUrl($"/api/boleto/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
-                var response = await ExecutaGet(URL);
-                var json = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await ExecutaGet(url);
 
-                if (!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao obter cobranças." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -177,9 +195,26 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// * Gera e retorna o relatório completo com as possíveis alterações de situação de cada título cobrança.
         /// </remarks>
         /// <returns>O relatório completo com as possíveis alterações de situação de cada título cobrança</returns>
-        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ConciliarBoletosPendentesSync()
+        public async Task<IPaySDKResultVM<PaySDKBoletoConciliacaoRespostaViewModel>> ConciliarBoletosPendentesSync()
         {
-            return await ExecuteGetAsync($"/api/conciliar/boleto/sinc");
+            string url = ambienteSDK.URL.TrimEnd('/') + "/api/pay/conciliar/boleto/sinc";
+
+            try
+            {
+                HttpResponseMessage response = await ExecutaGet(url);
+
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoConciliacaoRespostaViewModel>>(await response.Content.ReadAsStringAsync());
+
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKBoletoConciliacaoRespostaViewModel>();
+
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Erro no serviço do SDK da api.Pay ao conciliar boletos." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+            }
         }
 
         /// <summary>
@@ -202,16 +237,18 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>httpStatusCode 200 (ok)</returns>
         public async Task<EPaySDKHttpStatusCode> ConciliarBoletosPendentesAsync()
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + "/api/pay/conciliar/boleto/async";
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl("/api/conciliar/boleto/async");
-                var response = await ExecutaGet(URL);
+                HttpResponseMessage response = await ExecutaGet(url);
 
                 return (EPaySDKHttpStatusCode)response.StatusCode;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao conciliar boletos." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -226,20 +263,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o HTML da transação.</returns>
         public async Task<IPaySDKResultVM<object>> GerarBoletoEmHtml(string id)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}/html";
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/boleto/{id}/html");
-                var response = await ExecutaGet(URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await ExecutaGet(url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return new PaySDKResultVM<object>().WithData(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<object>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<object>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<object>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao obter html do boleto." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -250,20 +290,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o PDF da transação.</returns>
         public async Task<IPaySDKResultVM<object>> GerarBoletoEmPdf(string id)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}/pdf";
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/boleto/{id}/pdf");
-                var response = await ExecutaGet(URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await ExecutaGet(url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return new PaySDKResultVM<object>().WithData(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<object>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<object>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<object>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao obter pdf do boleto." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -273,20 +316,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
 
         private async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ExecuteGetAsync(string path)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + path;
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl(path);
-                var response = await ExecutaGet(URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await ExecutaGet(url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKBoletoRespostaViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKBoletoRespostaViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 

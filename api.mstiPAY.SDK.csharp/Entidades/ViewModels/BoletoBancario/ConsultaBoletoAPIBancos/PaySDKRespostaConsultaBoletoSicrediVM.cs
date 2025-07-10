@@ -61,7 +61,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor nominal do boleto
         /// </summary>
-        public decimal ValorNominal { get; set; }
+        public string ValorNominal { get; set; }
 
         /// <summary>
         /// Situação do boleto.
@@ -98,12 +98,12 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Percentual de multa do boleto
         /// </summary>
-        public decimal Multa { get; set; }
+        public string Multa { get; set; }
 
         /// <summary>
         /// Valor de abatimento concedido do boleto
         /// </summary>
-        public decimal Abatimento { get; set; }
+        public string Abatimento { get; set; }
 
         /// <summary>
         /// Tipo de juros do boleto
@@ -113,7 +113,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor/percentual de juros do boleto
         /// </summary>
-        public decimal Juros { get; set; }
+        public string Juros { get; set; }
 
         /// <summary>
         /// Quantidade de dias para protesto automático do boleto
@@ -141,7 +141,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do desconto antecipado do boleto
         /// </summary>
-        public decimal DescontoAntecipacao { get; set; }
+        public string DescontoAntecipacao { get; set; }
 
         /// <summary>
         /// valores de liquidação do boleto
@@ -204,27 +204,27 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor da liquidação do boleto
         /// </summary>
-        public decimal Valor { get; set; }
+        public string Valor { get; set; }
 
         /// <summary>
         /// Valor da multa cobrado liquidação
         /// </summary>
-        public decimal Multa { get; set; }
+        public string Multa { get; set; }
 
         /// <summary>
         /// Valor do abatimento concedido na liquidação
         /// </summary>
-        public decimal Abatimento { get; set; }
+        public string Abatimento { get; set; }
 
         /// <summary>
         /// Valor de juros cobrado na liquidação
         /// </summary>
-        public decimal Juros { get; set; }
+        public string Juros { get; set; }
 
         /// <summary>
         /// Valor do desconto concedido na liquidação
         /// </summary>
-        public decimal Desconto { get; set; }
+        public string Desconto { get; set; }
     }
 
     /// <summary>

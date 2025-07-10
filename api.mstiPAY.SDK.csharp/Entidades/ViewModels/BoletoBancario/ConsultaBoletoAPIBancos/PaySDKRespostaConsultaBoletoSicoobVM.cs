@@ -113,7 +113,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor nominal do boleto.
         /// </summary>
-        public decimal Valor { get; set; }
+        public string Valor { get; set; }
 
         /// <summary>
         /// Data de vencimento do boleto.
@@ -130,7 +130,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do abatimento.
         /// </summary>
-        public decimal ValorAbatimento { get; set; }
+        public string ValorAbatimento { get; set; }
 
         /// <summary>
         /// Informar o tipo de desconto atribuido ao boleto.
@@ -153,7 +153,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do primeiro desconto
         /// </summary>
-        public decimal ValorPrimeiroDesconto { get; set; }
+        public string ValorPrimeiroDesconto { get; set; }
 
         /// <summary>
         /// Data do segundo desconto
@@ -164,7 +164,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do segundo desconto
         /// </summary>
-        public decimal ValorSegundoDesconto { get; set; }
+        public string ValorSegundoDesconto { get; set; }
 
         /// <summary>
         /// Data do terceiro desconto
@@ -175,7 +175,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do terceiro desconto
         /// </summary>
-        public decimal ValorTerceiroDesconto { get; set; }
+        public string ValorTerceiroDesconto { get; set; }
 
         /// <summary>
         /// Tipo de Multa
@@ -194,7 +194,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor da multa.
         /// </summary>
-        public decimal ValorMulta { get; set; }
+        public string ValorMulta { get; set; }
 
         /// <summary>
         /// Tipo de Juros de Mora
@@ -213,12 +213,12 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do Juros de Mora.
         /// </summary>
-        public decimal ValorJurosMora { get; set; }
+        public string ValorJurosMora { get; set; }
 
         /// <summary>
         /// Número da parcela.
         /// </summary>
-        public long NumeroParcela { get; set; }
+        public string NumeroParcela { get; set; }
 
         /// <summary>
         /// Identificador do aceite do boleto.
@@ -282,7 +282,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Indicar o id do contatroCobranca
         /// </summary>
-        public long NumeroContratoCobranca { get; set; }
+        public string NumeroContratoCobranca { get; set; }
     }
 
     [ComVisible(true)]
@@ -373,6 +373,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
     }
 
     [JsonConverter(typeof(StringEnumConverter))]
+    [ComVisible(true)]
     public enum ESituacaoBoletoSicoob
     {
         /// <summary>
@@ -428,7 +429,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Valor do rateio.
         /// </summary>
-        public decimal ValorRateio { get; set; }
+        public string ValorRateio { get; set; }
 
         /// <summary>
         /// Tipo de cálculo do Rateio.

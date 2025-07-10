@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 {
+    /// <summary>
     /// Identificação do Ambiente
     /// 
     /// <para>1 - Produção</para> 

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 {
@@ -9,6 +10,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <para>Cancelado</para>
     /// <para>Quitado</para>
     /// </summary>
+    [ComVisible(true)]
     public enum EPaySDKSituacaoBoletoCobranca
     {
         /// <summary>

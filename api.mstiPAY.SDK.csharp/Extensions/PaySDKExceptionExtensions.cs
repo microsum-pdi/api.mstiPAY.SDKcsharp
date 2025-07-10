@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace api.mstiEFD.SDK.csharp.Extensions
+namespace api.mstiPAY.SDKcsharp.Extensions
 {
     public static class PaySDKExceptionExtensions
     {
@@ -17,7 +17,7 @@ namespace api.mstiEFD.SDK.csharp.Extensions
             }
             else
             {
-                return ex?.Message + "\n" + PayGetAllInnerExceptionMessages(ex?.InnerException);
+                return ex?.Message + "\n" + (ex?.InnerException).PayGetAllInnerExceptionMessages();
             }
         }
     }
