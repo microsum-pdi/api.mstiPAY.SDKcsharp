@@ -94,11 +94,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <summary>
         /// Executa a baixa/cancelamento de um título de cobrança no ambiente de processamento do boleto
         /// </summary>
-        /// <param name="id">ID da transação</param>
+        /// <param name="idTransacao">ID da transação</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string id)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string idTransacao)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}";
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{idTransacao}";
 
             try
             {
@@ -131,11 +131,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// /// <summary>
         /// Pesquisa um boleto de cobrança através no número da fatura
         /// </summary>
-        /// <param name="idfatura">ID da fatura desejada.</param>
+        /// <param name="idFatura">ID da fatura desejada.</param>
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
-        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idfatura)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idFatura)
         {
-            return await ExecuteGetAsync($"/fatura/{idfatura}");
+            return await ExecuteGetAsync($"/fatura/{idFatura}");
         }
 
         /// <summary>
