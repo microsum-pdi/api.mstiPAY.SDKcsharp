@@ -1,4 +1,6 @@
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
 {
@@ -71,6 +73,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
     ""IndicadorPix"": ""S""
 }
 ")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKBoletoAtualizacaoRequisicaoViewModel : PaySDKBoletoRequisicaoViewModel
     {
         /// <summary> 

@@ -121,11 +121,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <summary>
         /// Retorna o resultado do processamento de um registro de cobrança salvo no banco de dados da "amiPAY"
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobranca(string id)
+        public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobranca(string idTransacao)
         {
-            return await ExecuteGetAsync($"/{id}");
+            return await ExecuteGetAsync($"/{idTransacao}");
         }
         
         /// /// <summary>
