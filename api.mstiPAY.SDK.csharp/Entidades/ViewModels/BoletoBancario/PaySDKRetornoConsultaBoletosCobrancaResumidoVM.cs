@@ -1,5 +1,10 @@
-﻿namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
+﻿using System.Runtime.InteropServices;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKRetornoConsultaBoletosCobrancaResumidoVM
     {
         /// <summary>

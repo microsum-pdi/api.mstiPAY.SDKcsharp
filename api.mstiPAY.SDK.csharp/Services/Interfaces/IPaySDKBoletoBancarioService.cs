@@ -11,16 +11,16 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <summary>
         /// Registra um boleto de cobrança na API do banco selecionado
         /// </summary>
-        /// <param name="entidade">Dados necessários para gerar o boleto de cobrança.</param>
+        /// <param name="boleto">Dados necessários para gerar o boleto de cobrança.</param>
         /// <returns>ResultVM com o dados gerado da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoCriacaoRequisicaoViewModel entidade);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> GerarCobranca(PaySDKBoletoCriacaoRequisicaoViewModel boleto);
         
         /// <summary>
         /// Atualiza um boleto de cobrança na API do banco selecionado
         /// </summary>
-        /// <param name="entidade">Novos dados para atualizar o boleto de cobrança.</param>
+        /// <param name="boleto">Novos dados para atualizar o boleto de cobrança.</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> AtualizarCobranca(PaySDKBoletoAtualizacaoRequisicaoViewModel entidade);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> AtualizarCobranca(PaySDKBoletoAtualizacaoRequisicaoViewModel boleto);
         
         /// <summary>
         /// Obtem todas as cobranças registradas
@@ -35,31 +35,31 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <summary>
         /// Executa a baixa/cancelamento de um título de cobrança no ambiente de processamento do boleto
         /// </summary>
-        /// <param name="id">ID da transação</param>
+        /// <param name="idTransacao">ID da transação</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string id);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> BaixarCobranca(string idTransacao);
 
         /// <summary>
         /// Retorna o resultado do processamento de um registro de cobrança salvo no banco de dados da "amiPAY"
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobranca(string id);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobranca(string idTransacao);
         
         /// <summary>
         /// Pesquisa um boleto de cobrança através no número da fatura
         /// </summary>
-        /// <param name="idfatura">ID da fatura desejada.</param>
+        /// <param name="idFatura">ID da fatura desejada.</param>
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idfatura);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idFatura);
         
 
         /// <summary>
         /// Pesquisa e retorna o resultado do processamento de um registro de cobrança, no serviço de processamento da cobrança (API's de terceiros)
         /// </summary>
-        /// <param name="id">Identificador da integradora.</param>
+        /// <param name="idTransacao">Identificador da integradora.</param>
         /// <returns>ResultVM com os dados das transações efetuadas com integradora selecionada.</returns>
-        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobrancaAmbienteProcessamento(string id);
+        Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobrancaAmbienteProcessamento(string idTransacao);
         
         /// <summary>
         /// Obtem todas as cobranças registradas no serviço de processamento da cobrança (API's de terceiros)
@@ -113,15 +113,15 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <summary>
         /// Gera o boleto em formato html
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o HTML da transação.</returns>
-        Task<IPaySDKResultVM<object>> GerarBoletoEmHtml(string id);
+        Task<IPaySDKResultVM<object>> GerarBoletoEmHtml(string idTransacao);
 
         /// <summary>
         /// Gera o boleto em formato pdf
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o PDF da transação.</returns>
-        Task<IPaySDKResultVM<object>> GerarBoletoEmPdf(string id);
+        Task<IPaySDKResultVM<object>> GerarBoletoEmPdf(string idTransacao);
     }
 }
