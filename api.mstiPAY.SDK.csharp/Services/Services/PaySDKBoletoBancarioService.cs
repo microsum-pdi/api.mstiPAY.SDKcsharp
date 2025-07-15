@@ -235,7 +235,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// * Em caso de quitação no ambiente de registro, aciona o webhook de notificação de quitação.
         /// </remarks>
         /// <returns>httpStatusCode 200 (ok)</returns>
-        public async Task<EPaySDKHttpStatusCode> ConciliarBoletosPendentesAsync()
+        public async Task<IPaySDKResultVM<string>> ConciliarBoletosPendentesAsync()
         {
             string url = ambienteSDK.URL.TrimEnd('/') + "/api/pay/conciliar/boleto/async";
 
@@ -243,7 +243,12 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                return (EPaySDKHttpStatusCode)response.StatusCode;
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<string>>(await response.Content.ReadAsStringAsync());
+
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<string>();
+
+                return resposta;
             }
             catch (Exception ex)
             {
@@ -259,20 +264,20 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <summary>
         /// Gera o boleto em formato html
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o HTML da transação.</returns>
-        public async Task<IPaySDKResultVM<object>> GerarBoletoEmHtml(string id)
+        public async Task<IPaySDKResultVM<string>> GerarBoletoEmHtml(string idTransacao)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}/html";
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{idTransacao}/html";
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<object>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<object>();
+                    return GetResultVMFalhaConexaoAPI<string>();
 
                 return resposta;
             }
@@ -286,20 +291,20 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <summary>
         /// Gera o boleto em formato pdf
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o PDF da transação.</returns>
-        public async Task<IPaySDKResultVM<object>> GerarBoletoEmPdf(string id)
+        public async Task<IPaySDKResultVM<string>> GerarBoletoEmPdf(string idTransacao)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}/pdf";
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{idTransacao}/pdf";
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<object>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<object>();
+                    return GetResultVMFalhaConexaoAPI<string>();
 
                 return resposta;
             }

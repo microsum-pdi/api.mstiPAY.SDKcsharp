@@ -108,20 +108,20 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// * Em caso de quitação no ambiente de registro, aciona o webhook de notificação de quitação.
         /// </remarks>
         /// <returns>httpStatusCode 200 (ok)</returns>
-        Task<EPaySDKHttpStatusCode> ConciliarBoletosPendentesAsync();
+        Task<IPaySDKResultVM<string>> ConciliarBoletosPendentesAsync();
 
         /// <summary>
         /// Gera o boleto em formato html
         /// </summary>
         /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o HTML da transação.</returns>
-        Task<IPaySDKResultVM<object>> GerarBoletoEmHtml(string idTransacao);
+        Task<IPaySDKResultVM<string>> GerarBoletoEmHtml(string idTransacao);
 
         /// <summary>
         /// Gera o boleto em formato pdf
         /// </summary>
         /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o PDF da transação.</returns>
-        Task<IPaySDKResultVM<object>> GerarBoletoEmPdf(string idTransacao);
+        Task<IPaySDKResultVM<string>> GerarBoletoEmPdf(string idTransacao);
     }
 }
