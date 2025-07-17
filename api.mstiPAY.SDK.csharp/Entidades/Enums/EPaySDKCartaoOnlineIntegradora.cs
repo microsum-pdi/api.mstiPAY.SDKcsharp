@@ -1,7 +1,9 @@
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 {
+    [ComVisible(true)]
     public enum EPaySDKCartaoOnlineIntegradora
     {
         /// <summary>

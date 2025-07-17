@@ -73,9 +73,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             EnderecoEntrega = enderecoEntrega;
         }
 
-        public override void ExecutaValidacoes()
-        {
-            return;
-        }
+        [ComVisible(false)]
+        public override void ExecutaValidacoes() { }
     }
 }

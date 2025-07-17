@@ -1,8 +1,10 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDK.csharp.Resources;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using Newtonsoft.Json;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
@@ -14,31 +16,34 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             ""Cartao"": {
                 ""Numero"": ""4485850725357440"",
                 ""NomeTitular"": ""Teste Holder"",
-                ""Validade"": ""10/2023"",
+                ""Validade"": ""10/2030"",
                 ""CodigoSeguranca"": ""536"",
-                ""SalvarCartao"": false,
+                ""SalvarCartao"": ""false"",
                 ""Bandeira"": ""Visa""
             }
         }
     ")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKTokenizarCartaoCreditoViewModel : PaySDKNotificavel
     {
         [JsonProperty(Order = 1)]
-        public EPaySDKTipoAmbiente? Ambiente { get; set; }
+        public EPaySDKTipoAmbiente Ambiente { get; set; }
 
         /// <summary>
         /// Integradora que processará a tokenização
         /// </summary>
         [JsonProperty(Order = 2)]
-        public EPaySDKCartaoOnlineIntegradora? Integradora { get; set; }
+        public EPaySDKCartaoOnlineIntegradora Integradora { get; set; }
 
         [JsonProperty(Order = 3)]
         public PaySDKCartaoCreditoViewModel Cartao { get; set; }
 
         public PaySDKTokenizarCartaoCreditoViewModel() { }
         
-        public PaySDKTokenizarCartaoCreditoViewModel(EPaySDKTipoAmbiente? ambiente, 
-                                                      EPaySDKCartaoOnlineIntegradora? integradora, 
+        public PaySDKTokenizarCartaoCreditoViewModel(EPaySDKTipoAmbiente ambiente, 
+                                                      EPaySDKCartaoOnlineIntegradora integradora, 
                                                       PaySDKCartaoCreditoViewModel cartao)
         {
             Ambiente    = ambiente;
@@ -46,7 +51,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             Cartao      = cartao;
 
             //Adiciona o cartão na lista de itens validaveis
-            //Cartao?.ExecutaValidacoes();
+            Cartao?.ExecutaValidacoes();
 
             ExecutaValidacoes();
         }
@@ -58,7 +63,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
                 AddNotification("Ambiente: " + PaySDKDicionario.TransacaoCartaoTokenizacaoAmbienteInvalido);
             }
 
-            if (Integradora == null)
+            if (Integradora == 0)
             {
                 AddNotification("Integradora: " + PaySDKDicionario.TransacaoCartaoTokenizacaoIntegradoraInvalida);
             }

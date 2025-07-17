@@ -1,6 +1,8 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Resources;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
@@ -19,51 +21,54 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
                 ""NumeroDocumento"": ""000.000.000-00"",
                 ""TipoDocumento"": ""CPF"",
                 ""Endereco"": {
-                ""Rua"": ""Rua Teste"",
-                ""Numero"": ""123"",
-                ""Complemento"": ""AP 123"",
-                ""CEP"": ""74000-000"",
-                ""Cidade"": ""Goiânia"",
-                ""UF"": ""GO"",
-                ""Pais"": ""BRA"",
-                ""Bairro"": ""Centro""
+                    ""Rua"": ""Rua Teste"",
+                    ""Numero"": ""123"",
+                    ""Complemento"": ""AP 123"",
+                    ""CEP"": ""74000-000"",
+                    ""Cidade"": ""Goiânia"",
+                    ""UF"": ""GO"",
+                    ""Pais"": ""BRA"",
+                    ""Bairro"": ""Centro""
                 },
                 ""EnderecoEntrega"": {
-                ""Rua"": ""Rua Teste"",
-                ""Numero"": ""123"",
-                ""Complemento"": ""AP 123"",
-                ""CEP"": ""74000-000"",
-                ""Cidade"": ""Goiânia"",
-                ""UF"": ""GO"",
-                ""Pais"": ""BRA"",
-                ""Bairro"": ""Centro""
+                    ""Rua"": ""Rua Teste"",
+                    ""Numero"": ""123"",
+                    ""Complemento"": ""AP 123"",
+                    ""CEP"": ""74000-000"",
+                    ""Cidade"": ""Goiânia"",
+                    ""UF"": ""GO"",
+                    ""Pais"": ""BRA"",
+                    ""Bairro"": ""Centro""
                 }
             },
             ""Pagamento"": {
-                ""Valor"": 900,
+                ""Valor"": ""900"",
                 ""Moeda"": ""BRL"",
                 ""Pais"": ""BRA"",
                 ""UrlRetornoAutenticacao"": ""http://microsum.com.br/"",
                 ""Provedor"": ""Cielo"",
-                ""TaxaDeServico"": 0,
+                ""TaxaDeServico"": ""0"",
                 ""Descricao"": ""amiPAY"",
-                ""Parcelas"": 3,
+                ""Parcelas"": ""3"",
                 ""TipoParcelamento"": ""ByMerchant"",
-                ""ExecutarCaptura"": true,
-                ""ExecutarAutenticacao"": false,
-                ""NegociacaoDeCriptomoeda"": false,
+                ""ExecutarCaptura"": ""false"",
+                ""ExecutarAutenticacao"": ""false"",
+                ""NegociacaoDeCriptomoeda"": ""false"",
                 ""NumeroBilheteAereo"": ""123456789abc"",
                 ""Cartao"": {
-                ""Numero"": ""1234123412341231"",
-                ""NomeTitular"": ""Teste Holder"",
-                ""Validade"": ""12/30"",
-                ""CodigoSeguranca"": ""123"",
-                ""SalvarCartao"": true,
-                ""Bandeira"": ""Visa""
+                    ""Numero"": ""1234123412341231"",
+                    ""NomeTitular"": ""Teste Holder"",
+                    ""Validade"": ""12/30"",
+                    ""CodigoSeguranca"": ""123"",
+                    ""SalvarCartao"": ""true"",
+                    ""Bandeira"": ""Visa""
                 }
             }
         }
     ")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKTransacaoCartaoOnlineRequisicaoViewModel : PaySDKCartaoOnlineBaseViewModel
     {
         /// <summary>
@@ -87,14 +92,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             Cliente?.ExecutaValidacoes();
 
             // Executa validações do pagamento
-            if (cliente != null)
-            {
-                Pagamento?.ExecutaValidacoes();
-            }
+            Pagamento?.ExecutaValidacoes();
 
             ExecutaValidacoes();
         }
 
+        [ComVisible(false)]
         public override void ExecutaValidacoes()
         {
             if (Integradora == 0) AddNotification("VendaCartaoOnlineVM.Cliente: " + PaySDKDicionario.VendaCartaoOnlineVM_Integradora);

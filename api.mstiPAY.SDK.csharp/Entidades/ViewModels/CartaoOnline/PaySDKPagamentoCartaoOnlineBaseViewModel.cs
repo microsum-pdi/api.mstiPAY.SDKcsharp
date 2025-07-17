@@ -14,7 +14,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// 
         /// <para>Ex.: "15700" => "R$ 157,00"</para> 
         /// </summary>
-        public int? Valor { get; set; }
+        public string Valor { get; set; }
 
         /// <summary>
         /// Moeda na qual o pagamento será feito (BRL)
@@ -52,7 +52,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// Montante do valor da autorização que deve ser destinado à taxa de serviço. <para></para> 
         /// Obs.: Esse valor não é adicionado ao valor da autorização.<para></para> 
         /// </summary>
-        public int? TaxaDeServico { get; set; }
+        public string TaxaDeServico { get; set; }
 
         /// <summary>
         /// Descrição do software<para></para> 
@@ -65,7 +65,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// <summary>
         /// Número de Parcelas
         /// </summary>
-        public int? Parcelas { get; set; }
+        public string Parcelas { get; set; }
 
         /// <summary>
         /// Tipo de parcelamento
@@ -77,17 +77,17 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// <summary>
         /// Booleano que identifica que a autorização deve ser com captura automática
         /// </summary>
-        public bool? ExecutarCaptura { get; set; }
+        public string ExecutarCaptura { get; set; }
 
         /// <summary>
         /// Define se o comprador será direcionado ao Banco emissor para autenticação do cartão
         /// </summary>
-        public bool? ExecutarAutenticacao { get; set; }
+        public string ExecutarAutenticacao { get; set; }
 
         /// <summary>
         /// Deve ser enviado com valor “true” caso se trate de uma transação de compra ou venda de Criptomoeda
         /// </summary>
-        public bool? NegociacaoDeCriptomoeda { get; set; }
+        public string NegociacaoDeCriptomoeda { get; set; }
 
         /// <summary>
         /// Informar o número do principal bilhete aéreo da transação
@@ -99,9 +99,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// </summary>
         public PaySDKCartaoCreditoViewModel Cartao { get; set; }
 
-        public override void ExecutaValidacoes()
-        {
-            return;
-        }
+        [ComVisible(false)]
+        public override void ExecutaValidacoes() { }
     }
 }

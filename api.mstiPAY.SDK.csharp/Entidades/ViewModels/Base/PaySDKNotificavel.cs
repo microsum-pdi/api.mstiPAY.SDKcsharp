@@ -1,5 +1,6 @@
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Services.Shared;
+using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -10,15 +11,18 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
+    [JsonObject(MemberSerialization = MemberSerialization.OptOut)]
     public abstract class PaySDKNotificavel
     {
         [IgnoreDataMember]
         [JsonIgnore]
+        [BsonIgnore]
         [ComVisible(false)]
         public bool Invalid { get { return Notifications != null && Notifications.Any(); } }
 
         [IgnoreDataMember]
         [JsonIgnore]
+        [BsonIgnore]
         [ComVisible(false)]
         public string[] Notifications { get; set; }
 

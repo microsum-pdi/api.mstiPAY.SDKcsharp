@@ -2,13 +2,18 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
+using api.mstiPAY.SDKcsharp.Extensions;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKCartaoOnlineCreditoService : PaySDKHttpService, IPaySDKCartaoOnlineCreditoService
     {
+        private const string URL_ENDPOINT = "/api/pay/cartao/online/credito";
+
         public PaySDKCartaoOnlineCreditoService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
         }
@@ -20,20 +25,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação gerada.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CriarTransacaoCredito(PaySDKTransacaoCartaoOnlineRequisicaoViewModel entidade)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl("/api/cartao/online/credito");
-                var response = await PostAsync(entidade, URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PostAsync(entidade, url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar Transação Cartão de Crédito." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
         
@@ -45,7 +53,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com a lista de transações.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> GetAll(int limite = 100, int intervalo = 0)
         {
-            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito?limit={limite}&skip={intervalo}");
+            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"?limit={limite}&skip={intervalo}");
         }
 
         /// <summary>
@@ -58,20 +66,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da operação.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/capturar/{id}";
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/cartao/online/credito/capturar/{id}");
-                var response = await PutAsync(new PaySDKCartaoCreditoViewModel(), URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PutAsync(new PaySDKCartaoCreditoViewModel(), url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao capturar Transação Cartão de Crédito." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -82,17 +93,17 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVm com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string id)
         {
-            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito/{id}");
+            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/{id}");
         }
 
         /// <summary>
         /// Pesquisa uma transação através no número da fatura
         /// </summary>
-        /// <param name="id">ID da fatura.</param>
+        /// <param name="idFatura">ID da fatura.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idfatura)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idFatura)
         {
-            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito/fatura/{idfatura}");
+            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/fatura/{idFatura}");
         }
 
         /// <summary>
@@ -102,7 +113,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string id)
         {
-            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/api/cartao/online/credito/integradora/{id}");
+            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/integradora/{id}");
         }
 
         /// <summary>
@@ -112,20 +123,23 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o resultado da operação de cancelamento.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string id)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/cancelar/{id}";
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl($"/api/cartao/online/credito/cancelar/{id}");
-                var response = await PutAsync(new PaySDKCartaoCreditoViewModel(), URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PutAsync(new PaySDKCartaoCreditoViewModel(), url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao cancelar Transação Cartão de Crédito." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -140,39 +154,44 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o dados gerados.</returns>
         public async Task<IPaySDKResultVM<PaySDKCartaoCreditoViewModel>> TokenizarCartao(PaySDKTokenizarCartaoCreditoViewModel entidade)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + "/api/pay/cartao/online/tokenizar";
             try
             {
-                var URL      = ambienteSDK.BuildUrl("/api/cartao/online/tokenizar");
-                var response = await PostAsync(entidade, URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PostAsync(entidade, url);
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKCartaoCreditoViewModel>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKCartaoCreditoViewModel>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKCartaoCreditoViewModel>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKCartaoCreditoViewModel>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao Tokenizar Transação Cartão de Crédito." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
         private async Task<IPaySDKResultVM<T>> ExecutaGetAsync<T>(string path)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + path;
+
             try
             {
-                var URL      = ambienteSDK.BuildUrl(path);
-                var response = await ExecutaGet(URL);
-                var json     = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await ExecutaGet(url);
+                
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<T>>(await response.Content.ReadAsStringAsync());
 
-                if(!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<T>>(json);
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<T>();
 
-                return GetResultVMFalhaConexaoAPI<T>();
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
     }

@@ -1,20 +1,26 @@
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using System.Runtime.InteropServices;
+
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPagamentoCartaoOnlineRequisicaoViewModel : PaySDKPagamentoCartaoOnlineBaseViewModel
     {
         public PaySDKPagamentoCartaoOnlineRequisicaoViewModel() { }
         
-        public PaySDKPagamentoCartaoOnlineRequisicaoViewModel(int? valor, 
+        public PaySDKPagamentoCartaoOnlineRequisicaoViewModel(string valor, 
                                                              string moeda, 
                                                              string pais,
                                                              string provedor, 
-                                                             int? taxaDeServico, 
+                                                             string taxaDeServico, 
                                                              string descricao, 
-                                                             int? parcelas,
+                                                             string parcelas,
                                                              string tipoParcelamento, 
-                                                             bool? executarCaptura, 
-                                                             bool? executarAutenticacao, 
-                                                             bool? negociacaoDeCriptomoeda,
+                                                             string executarCaptura, 
+                                                             string executarAutenticacao, 
+                                                             string negociacaoDeCriptomoeda,
                                                              string numeroBilheteAereo, 
                                                              PaySDKCartaoCreditoViewModel cartao)
         {

@@ -51,7 +51,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// <summary>
         /// Valor capturado referente à transação
         /// </summary>
-        public int? ValorCapturado { get; set; }
+        public string ValorCapturado { get; set; }
 
         /// <summary>
         /// Data em que o valor da transação foi capturado

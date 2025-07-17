@@ -34,7 +34,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// <summary>
         /// Booleano que identifica se o cartão será salvo para gerar o CardToken
         /// </summary>
-        public bool? SalvarCartao { get; set; }
+        public string SalvarCartao { get; set; }
 
         /// <summary>
         /// Bandeira do cartão (Visa / Master / Amex / Elo / Aura / JCB / Diners / Discover / Hipercard / Hiper)
@@ -51,7 +51,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         {                
         }
 
-        public PaySDKCartaoCreditoViewModel(string numero, string nomeTitular, string validade, string codigoSeguranca, bool? salvarCartao, string bandeira, string token)
+        public PaySDKCartaoCreditoViewModel(string numero, string nomeTitular, string validade, string codigoSeguranca, string salvarCartao, string bandeira, string token)
         {
             Numero = numero;
             NomeTitular = nomeTitular;
@@ -65,9 +65,6 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             // Por isso não foram executadas neste local, mas sim nos serviços de criação de cada tipo de transação (Crédito e Débido (CartaoOnlineServices.cs))
         }
 
-        public override void ExecutaValidacoes()
-        {
-            return;
-        }
+        public override void ExecutaValidacoes() { }
     }
 }
