@@ -65,6 +65,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
             // Por isso não foram executadas neste local, mas sim nos serviços de criação de cada tipo de transação (Crédito e Débido (CartaoOnlineServices.cs))
         }
 
+        [ComVisible(false)]
         public override void ExecutaValidacoes() { }
     }
 }

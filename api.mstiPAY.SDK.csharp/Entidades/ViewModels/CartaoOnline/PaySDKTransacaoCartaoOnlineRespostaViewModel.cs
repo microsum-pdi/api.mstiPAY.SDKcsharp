@@ -24,6 +24,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         [JsonProperty(Order = 6)]
         public PaySDKPagamentoCartaoOnlineRespostaViewModel Pagamento { get; set; }
 
+        [ComVisible(false)]
         public override void ExecutaValidacoes()
         {
             return;
