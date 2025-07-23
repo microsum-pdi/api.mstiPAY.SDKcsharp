@@ -1,4 +1,5 @@
-﻿using System.Xml.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Xml.Serialization;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.Enums
 {
@@ -9,6 +10,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.Enums
     /// <para>2 - ComVencimento</para>
     /// 
     /// </summary>
+    [ComVisible(true)]
     public enum EPaySDKTipoTransacaoPIX
     {
         /// <summary>

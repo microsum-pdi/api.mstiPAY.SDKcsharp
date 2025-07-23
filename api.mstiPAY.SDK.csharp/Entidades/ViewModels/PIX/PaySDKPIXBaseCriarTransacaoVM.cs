@@ -1,9 +1,13 @@
 ﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXBaseCriarTransacaoVM
     {
         [JsonProperty(Order = 1)]
@@ -60,13 +64,16 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public PaySDKPIXInfoAdicionaisVM[] InformacoesAdicionais { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXLocVM
     {
         /// <summary>
         /// Id da location
         /// </summary>
         [JsonProperty(Order = 1)]
-        public long Id { get; set; }
+        public string Id { get; set; }
 
         /// <summary>
         /// Localização do Payload a ser informada na criação da cobrança.
@@ -87,6 +94,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public string Criacao { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXInfoAdicionaisVM
     {
         /// <summary>

@@ -18,6 +18,8 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         {
         }
 
+        #region OPERAÇÕES
+
         /// <summary>
         /// Faz solicitação para criação de uma transação via cartão de crédito online
         /// </summary>
@@ -173,6 +175,10 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
         }
 
+        #endregion
+
+        #region FUNÇÕES AUXILIARES
+
         private async Task<IPaySDKResultVM<T>> ExecutaGetAsync<T>(string path)
         {
             string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + path;
@@ -194,5 +200,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                     + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
+
+        #endregion
     }
 }

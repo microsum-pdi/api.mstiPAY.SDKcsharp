@@ -3,15 +3,19 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services.Shared;
 using api.mstiPAY.SDKcsharp.Entidades.Enums;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX;
+using api.mstiPAY.SDKcsharp.Extensions;
 using api.mstiPAY.SDKcsharp.Services.Interfaces;
 using Newtonsoft.Json;
 using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
 {
     public class PaySDKPIXService : PaySDKHttpService, IPaySDKPIXService
     {
+        private const string URL_ENDPOINT = "/api/pay/pix";
+
         public PaySDKPIXService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
         }
@@ -25,20 +29,23 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com o dados gerados da operação.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> GerarCobrancaImediata(PaySDKPIXImediatoCriarTransacaoVM transacaoPIX)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + "/imediato";
+
             try
             {
-                var URL = ambienteSDK.BuildUrl($"/api/pix/imediato");
-                var response = await PostAsync(transacaoPIX, URL);
-                var json = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PostAsync(transacaoPIX, url);
+                
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
 
-                if (!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaTransacaoVM>>(json);
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaTransacaoVM>();
 
-                return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaTransacaoVM>();
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar Transação PIX imediato." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -49,20 +56,23 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com o dados gerados da operação.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> GerarCobrancaComVencimento(PaySDKPIXVencimentoCriarTransacaoVM transacaoPIX)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + "/vencimento";
+
             try
             {
-                var URL = ambienteSDK.BuildUrl($"/api/pix/vencimento");
-                var response = await PostAsync(transacaoPIX, URL);
-                var json = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PostAsync(transacaoPIX, url);
 
-                if (!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaTransacaoVM>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaTransacaoVM>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaTransacaoVM>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar Transação PIX com Vencimento." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -73,20 +83,23 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com o resultado da operação.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> BaixarCobranca(string id)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}";
+
             try
             {
-                var URL = ambienteSDK.BuildUrl($"/api/pix/{id}");
-                var response = await PutAsync(new PaySDKPIXRespostaTransacaoVM(), URL);
-                var json = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await PutAsync(new PaySDKPIXRespostaTransacaoVM(), url);
 
-                if (!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaTransacaoVM>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaTransacaoVM>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaTransacaoVM>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao cancelar Transação PIX." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 
@@ -97,7 +110,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacao(string id)
         {
-            return await ExecuteGetAsync($"/api/pix/{id}");
+            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"/{id}");
         }
 
         /// <summary>
@@ -107,7 +120,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoPeloNumeroDaFatura(string idFatura)
         {
-            return await ExecuteGetAsync($"/api/pix/fatura/{idFatura}");
+            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"/fatura/{idFatura}");
         }
 
         /// <summary>
@@ -121,8 +134,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTodasAsTransacoes(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKTipoTransacaoPIX? tipoTransacao, int limit = 100, int skip = 0)
         {
-            string URL = $"/api/boleto?ambiente={ambiente}&situacao={situacao}&tipoTransacao={tipoTransacao}&limit={limit}&skip={skip}";
-            return await ExecuteGetAsync(URL);
+            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"?ambiente={ambiente}&situacao={situacao}&tipoTransacao={tipoTransacao}&limit={limit}&skip={skip}");
         }
 
         /// <summary>
@@ -132,7 +144,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com os dados da transação efetuada com integradora selecionada.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string id)
         {
-            return await ExecuteGetAsync($"/api/pix/{id}/integradora");
+            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"/{id}/integradora");
         }
 
         /// <summary>
@@ -147,43 +159,32 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <returns>ResultVM com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKPIXRespostaConsultaTransacoesResumido>> ObterTodasAsTransacoesAmbienteProcessamento(EPaySDKTipoAmbiente ambiente, EPaySDKTipoTransacaoPIX tipoTransacao, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKBancoIntegrador banco, DateTime dataInicio, DateTime dataFim)
         {
-            try
-            {
-                var URL = ambienteSDK.BuildUrl($"/api/pix/integradora?ambiente={ambiente}&tipoTransacao={tipoTransacao}&situacao={situacao}&banco={banco}&dataInicio={dataInicio}&dataFim={dataFim}");
-                var response = await ExecutaGet(URL);
-                var json = await response.Content.ReadAsStringAsync();
-
-                if (!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaConsultaTransacoesResumido>>(json);
-
-                return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaConsultaTransacoesResumido>();
-            }
-            catch
-            {
-                throw;
-            }
+            return await ExecuteGetAsync<PaySDKPIXRespostaConsultaTransacoesResumido>($"/integradora?ambiente={ambiente}&tipoTransacao={tipoTransacao}&situacao={situacao}&banco={banco}&dataInicio={dataInicio}&dataFim={dataFim}");
         }
 
         #endregion
 
         #region FUNÇÕES AUXILIARES
 
-        private async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ExecuteGetAsync(string path)
+        private async Task<IPaySDKResultVM<T>> ExecuteGetAsync<T>(string path)
         {
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + path;
+
             try
             {
-                var URL = ambienteSDK.BuildUrl(path);
-                var response = await ExecutaGet(URL);
-                var json = await response.Content.ReadAsStringAsync();
+                HttpResponseMessage response = await ExecutaGet(url);
 
-                if (!string.IsNullOrEmpty(json))
-                    return JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPIXRespostaTransacaoVM>>(json);
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<T>>(await response.Content.ReadAsStringAsync());
 
-                return GetResultVMFalhaConexaoAPI<PaySDKPIXRespostaTransacaoVM>();
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<T>();
+
+                return resposta;
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET." + " - "
+                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
 

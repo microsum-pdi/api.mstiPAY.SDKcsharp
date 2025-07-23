@@ -1,7 +1,11 @@
 ﻿using api.mstiPAY.SDKcsharp.Entidades.Enums;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXRespostaConsultaTransacoesResumido
     {
         /// <summary>

@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
 {
@@ -7,7 +8,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""Sicoob"",
+        ""Banco"": ""BancoBrasil"",
         ""Expiracao"": 3600,
         ""SolicitacaoPagador"": ""Transação PIX Teste"",
         ""IdFatura"": ""ABCDEF12345"",
@@ -25,6 +26,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         ]
     }
     ")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXImediatoCriarTransacaoVM : PaySDKPIXBaseCriarTransacaoVM
     {
         /// <summary>
@@ -50,6 +54,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         [JsonProperty(Order = 3)]
         public int ModalidadeAlteracao { get; set; }
 
+        private PaySDKPIXRetiradaVM _retirada;
         /// <summary>
         /// ***Definição de PIX Saque ou PIX Troco.***
         /// <remarks>
@@ -74,6 +79,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public PaySDKPIXRetiradaVM Retirada { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXRetiradaVM
     {
         /// <summary>
@@ -89,6 +97,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public PaySDKPIXTrocoVM Troco { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXSaqueVM
     {
         /// <summary>
@@ -130,6 +141,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public string PrestadorDoServicoDeSaque { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXTrocoVM
     {
         /// <summary>

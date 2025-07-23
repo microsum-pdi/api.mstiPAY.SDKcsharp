@@ -4,9 +4,13 @@ using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXRespostaTransacaoVM
     {
         /// <summary>

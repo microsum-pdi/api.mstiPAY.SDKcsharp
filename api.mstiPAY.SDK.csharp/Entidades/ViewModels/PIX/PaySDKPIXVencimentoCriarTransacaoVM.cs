@@ -1,6 +1,7 @@
 ﻿using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using Newtonsoft.Json;
 using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
 {
@@ -8,8 +9,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     @"
     {
         ""Ambiente"": ""Homologação"",
-        ""Banco"": ""Sicoob"",
-        ""DataVencimento"": ""2025-07-12"",
+        ""Banco"": ""BancoBrasil"",
+        ""DataVencimento"": ""2025-10-12"",
         ""ValidadeAposVencimento"": ""15"",
         ""SolicitacaoPagador"": ""Transação PIX Teste"",
         ""IdFatura"": ""ABCDEF12345"",
@@ -28,15 +29,15 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         },        
         ""Desconto"": {
             ""Tipo"": 2,
-            ""DataExpiracao"": ""2025-07-01"",
+            ""DataExpiracao"": ""2025-11-01"",
             ""Porcentagem"": ""700""
         },
         ""SegundoDesconto"": {
-            ""DataExpiracao"": ""2025-07-03"",
+            ""DataExpiracao"": ""2025-11-03"",
             ""Porcentagem"": ""600""
         },
         ""TerceiroDesconto"": {
-            ""DataExpiracao"": ""2025-07-05"",
+            ""DataExpiracao"": ""2025-11-05"",
             ""Porcentagem"": ""500""
         },
         ""Pagador"": {
@@ -62,6 +63,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         ]
     }
     ")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKPIXVencimentoCriarTransacaoVM : PaySDKPIXBaseCriarTransacaoVM
     {
         /// <summary>
@@ -122,6 +126,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public PaySDKDescontoBaseShared TerceiroDesconto { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class PaySDKAbatimentoPIX
     {
         /// <summary>

@@ -12,11 +12,13 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKCartaoOnlineDebitoService : PaySDKHttpService, IPaySDKCartaoOnlineDebitoService
     {
-        private const string URL_ENDPOINT = "/api/cartao/online/debito";
+        private const string URL_ENDPOINT = "/api/pay/cartao/online/debito";
 
         public PaySDKCartaoOnlineDebitoService(PaySDKConfigAmbiente ambienteSDK): base(ambienteSDK)
         {
         }
+
+        #region OPERAÇÕES
 
         /// <summary>
         /// Faz solicitação para criação de uma transação via cartão de débito online
@@ -86,6 +88,10 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             return await ExecutaRequisicaoGetAsync($"/integradora/{id}");
         }
 
+        #endregion
+
+        #region FUNÇÕES AUXILIARES
+
         private async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ExecutaRequisicaoGetAsync(string path)
         {
             string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + path;
@@ -107,5 +113,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                     + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
             }
         }
+
+        #endregion
     }
 }
