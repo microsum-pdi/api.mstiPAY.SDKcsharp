@@ -54,7 +54,6 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         [JsonProperty(Order = 3)]
         public int ModalidadeAlteracao { get; set; }
 
-        private PaySDKPIXRetiradaVM _retirada;
         /// <summary>
         /// ***Definição de PIX Saque ou PIX Troco.***
         /// <remarks>

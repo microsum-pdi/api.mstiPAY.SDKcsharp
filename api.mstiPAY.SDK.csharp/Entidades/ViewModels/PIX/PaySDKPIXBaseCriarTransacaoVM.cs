@@ -8,7 +8,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXBaseCriarTransacaoVM
+    public abstract class PaySDKPIXBaseCriarTransacaoVM
     {
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
