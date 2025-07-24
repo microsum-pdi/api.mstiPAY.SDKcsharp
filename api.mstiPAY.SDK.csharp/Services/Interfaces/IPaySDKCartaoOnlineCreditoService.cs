@@ -27,37 +27,37 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <remarks>
         /// Deve ser utilizado quando a captura não é automatica
         /// </remarks>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string idTransacao);
 
         /// <summary>
         /// Retorna o resultado do processamento de uma transação salva no banco de dados da "amiPAY"
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string idTransacao);
         
         /// <summary>
         /// Pesquisa uma transação através no número da fatura
         /// </summary>
-        /// <param name="id">ID da fatura.</param>
+        /// <param name="idfatura">ID da fatura.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
         Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idfatura);
         
         /// <summary>
         /// Pesquisa e retorna o resultado do processamento de uma transação no serviço de processamento da transação (API's de terceiros)
         /// </summary>
-        /// <param name="id">Identificação da integradora.</param>
+        /// <param name="idTransacao">Identificação da integradora.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string idTransacao);
         
         /// <summary>
         /// Executa o cancelamento de uma transação
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o resultado da operação de cancelamento.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string idTransacao);
         
         /// <summary>
         /// Tokenizar cartão

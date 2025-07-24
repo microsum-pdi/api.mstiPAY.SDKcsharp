@@ -26,16 +26,16 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         /// <summary>
         /// Executa a baixa/cancelamento de uma transação PIX no ambiente de processamento da cobrança
         /// </summary>
-        /// <param name="id">ID da transação</param>
+        /// <param name="idTransacao">ID da transação</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> BaixarCobranca(string id);
+        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> BaixarCobranca(string idTransacao);
 
         /// <summary>
         /// Retorna o resultado do processamento de um registro de transação PIX imediata salvo no banco de dados da "amiPAY"
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacao(string id);
+        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacao(string idTransacao);
 
         /// <summary>
         /// Pesquisa uma transação PIX através do número da fatura
@@ -58,9 +58,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         /// <summary>
         /// Pesquisa e retorna o resultado do processamento de uma transação PIX, no serviço de processamento da transação (API's de terceiros)
         /// </summary>
-        /// <param name="id">Identificador da trasação.</param>
+        /// <param name="idTransacao">Identificador da trasação.</param>
         /// <returns>ResultVM com os dados da transação efetuada com integradora selecionada.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string id);
+        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string idTransacao);
 
         /// <summary>
         /// Obtem todas as transações registradas no serviço de processamento da cobrança (API's de terceiros)

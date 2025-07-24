@@ -79,11 +79,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <summary>
         /// Executa a baixa/cancelamento de uma transação PIX no ambiente de processamento da cobrança
         /// </summary>
-        /// <param name="id">ID da transação</param>
+        /// <param name="idTransacao">ID da transação</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> BaixarCobranca(string id)
+        public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> BaixarCobranca(string idTransacao)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{id}";
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{idTransacao}";
 
             try
             {
@@ -106,11 +106,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <summary>
         /// Retorna o resultado do processamento de um registro de transação PIX imediata salvo no banco de dados da "amiPAY"
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacao(string id)
+        public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacao(string idTransacao)
         {
-            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"/{id}");
+            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"/{idTransacao}");
         }
 
         /// <summary>
@@ -140,11 +140,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <summary>
         /// Pesquisa e retorna o resultado do processamento de uma transação PIX, no serviço de processamento da transação (API's de terceiros)
         /// </summary>
-        /// <param name="id">Identificador da trasação.</param>
+        /// <param name="idTransacao">Identificador da trasação.</param>
         /// <returns>ResultVM com os dados da transação efetuada com integradora selecionada.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string id)
+        public async Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string idTransacao)
         {
-            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"/{id}/integradora");
+            return await ExecuteGetAsync<PaySDKPIXRespostaTransacaoVM>($"/{idTransacao}/integradora");
         }
 
         /// <summary>

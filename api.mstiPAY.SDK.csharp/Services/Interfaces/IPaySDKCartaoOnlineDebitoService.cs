@@ -24,9 +24,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <summary>
         /// Retorna o resultado do processamento de uma transação salva no banco de dados da "amiPAY"
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string idTransacao);
 
         /// <summary>
         /// Pesquisa uma transação através no número da fatura
@@ -38,9 +38,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <summary>
         /// Pesquisa e retorna o resultado do processamento de uma transação no serviço de processamento da transação (API's de terceiros)
         /// </summary>
-        /// <param name="id">Identificador da integradora.</param>
+        /// <param name="idTransacao">Identificador da integradora.</param>
         /// <returns>ResultVM com os dados das transações vinculada à integradora informada.</returns>
-        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string id);
+        Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string idTransacao);
 
     }
 }

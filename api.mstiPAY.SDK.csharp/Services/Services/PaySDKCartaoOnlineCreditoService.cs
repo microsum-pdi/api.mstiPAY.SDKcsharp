@@ -64,11 +64,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <remarks>
         /// Deve ser utilizado quando a captura não é automatica
         /// </remarks>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da operação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CapturarTransacao(string idTransacao)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/capturar/{id}";
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/capturar/{idTransacao}";
 
             try
             {
@@ -91,11 +91,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <summary>
         /// Retorna o resultado do processamento de uma transação salva no banco de dados da "amiPAY"
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVm com os dados da transação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string idTransacao)
         {
-            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/{id}");
+            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/{idTransacao}");
         }
 
         /// <summary>
@@ -111,21 +111,21 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <summary>
         /// Pesquisa e retorna o resultado do processamento de uma transação no serviço de processamento da transação (API's de terceiros)
         /// </summary>
-        /// <param name="id">Identificação da integradora.</param>
+        /// <param name="idTransacao">Identificação da integradora.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string idTransacao)
         {
-            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/integradora/{id}");
+            return await ExecutaGetAsync<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"/integradora/{idTransacao}");
         }
 
         /// <summary>
         /// Executa o cancelamento de uma transação
         /// </summary>
-        /// <param name="id">ID da transação.</param>
+        /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com o resultado da operação de cancelamento.</returns>
-        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string id)
+        public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> CancelarTransacao(string idTransacao)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/cancelar/{id}";
+            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/cancelar/{idTransacao}";
 
             try
             {
