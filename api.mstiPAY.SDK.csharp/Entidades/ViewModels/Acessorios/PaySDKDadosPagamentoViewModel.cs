@@ -34,7 +34,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         },
         ""Opcoes"": {
             ""Tipos"": [
-                ""Cielo_API_eCommerce"", ""BancoBrasil_Cobranca""
+                ""Cielo_API_eCommerce"", 
+                ""BancoBrasil_Cobranca"", 
+                ""BancoBrasil_PIX""
             ],
             ""Parcelas"": 10,
             ""Multa"": {
