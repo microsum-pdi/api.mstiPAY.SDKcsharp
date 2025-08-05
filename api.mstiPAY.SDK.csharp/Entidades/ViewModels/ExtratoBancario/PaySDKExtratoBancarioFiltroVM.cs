@@ -1,0 +1,32 @@
+﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using Newtonsoft.Json;
+using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
+
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.ExtratoBancario
+{
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public class PaySDKExtratoBancarioFiltroVM
+    {
+        [JsonProperty(Order = 1)]
+        [JsonSchemaExtensionData("example", EPaySDKTipoAmbiente.Homologação)]
+        public EPaySDKTipoAmbiente Ambiente { get; set; }
+
+        [JsonSchemaExtensionData("example", EPaySDKBancoExtrato.BancoBrasil)]
+        public EPaySDKBancoExtrato BancoExtrato { get; set; }
+
+        /// <summary>
+        /// Data inicial (formato "yyyy-MM-dd").
+        /// </summary>
+        [JsonSchemaExtensionData("example","2025-08-01")]
+        public string DataInicial { get; set; }
+
+        /// <summary>
+        /// Data final (formato "yyyy-MM-dd").
+        /// </summary>
+        [JsonSchemaExtensionData("example", "2025-08-05")]
+        public string DataFinal { get; set; }
+    }
+}
