@@ -76,6 +76,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </summary>
         [JsonProperty(Order = 4)]
         public PaySDKPIXRetiradaVM Retirada { get; set; }
+
+        [ComVisible(false)]
+        public override void ExecutaValidacoes() { }
     }
 
     [ComVisible(true)]

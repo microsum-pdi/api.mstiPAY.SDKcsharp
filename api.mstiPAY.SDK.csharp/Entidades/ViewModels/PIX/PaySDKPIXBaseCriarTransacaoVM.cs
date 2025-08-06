@@ -1,4 +1,5 @@
 ﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
+using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using Newtonsoft.Json;
 using System.Runtime.InteropServices;
@@ -8,7 +9,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public abstract class PaySDKPIXBaseCriarTransacaoVM
+    public abstract class PaySDKPIXBaseCriarTransacaoVM : PaySDKNotificavel
     {
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }

@@ -162,6 +162,14 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             return await ExecuteGetAsync<PaySDKPIXRespostaConsultaTransacoesResumido>($"/integradora?ambiente={ambiente}&tipoTransacao={tipoTransacao}&situacao={situacao}&banco={banco}&dataInicio={dataInicio}&dataFim={dataFim}");
         }
 
+        /// <summary>
+        /// Retorna uma string Base64 que representa a imagem do QRCode da Transação PIX
+        /// </summary>
+        public async Task<IPaySDKResultVM<string>> ObterQRCodePIX(string idTransacao)
+        {
+            return await ExecuteGetAsync<string>($"/{idTransacao}/qrcode");
+        }
+
         #endregion
 
         #region FUNÇÕES AUXILIARES
