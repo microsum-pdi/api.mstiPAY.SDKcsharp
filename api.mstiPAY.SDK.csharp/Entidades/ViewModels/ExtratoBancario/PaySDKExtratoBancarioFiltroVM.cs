@@ -14,18 +14,21 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.ExtratoBancario
         [JsonSchemaExtensionData("example", EPaySDKTipoAmbiente.Homologação)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
+        [JsonProperty(Order = 2)]
         [JsonSchemaExtensionData("example", EPaySDKBancoExtrato.BancoBrasil)]
         public EPaySDKBancoExtrato BancoExtrato { get; set; }
 
         /// <summary>
         /// Data inicial (formato "yyyy-MM-dd").
         /// </summary>
+        [JsonProperty(Order = 3)]
         [JsonSchemaExtensionData("example","2025-08-01")]
         public string DataInicial { get; set; }
 
         /// <summary>
         /// Data final (formato "yyyy-MM-dd").
         /// </summary>
+        [JsonProperty(Order = 4)]
         [JsonSchemaExtensionData("example", "2025-08-05")]
         public string DataFinal { get; set; }
     }
