@@ -15,8 +15,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.ExtratoBancario
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
         [JsonProperty(Order = 2)]
-        [JsonSchemaExtensionData("example", EPaySDKBancoExtrato.BancoBrasil)]
-        public EPaySDKBancoExtrato BancoExtrato { get; set; }
+        [JsonSchemaExtensionData("example", EPaySDKBancoIntegrador.BancoBrasil)]
+        public EPaySDKBancoIntegrador Banco { get; set; }
 
         /// <summary>
         /// Data inicial (formato "yyyy-MM-dd").

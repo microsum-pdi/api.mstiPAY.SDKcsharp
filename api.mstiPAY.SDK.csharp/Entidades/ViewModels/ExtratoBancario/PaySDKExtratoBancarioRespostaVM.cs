@@ -34,7 +34,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.ExtratoBancario
         /// 
         /// <para>Ex.: "15700" => "R$ 157,00"</para> 
         /// </summary>
-        public decimal ValorLancamento { get; set; }
+        public string ValorLancamento { get; set; }
 
         /// <summary>
         /// Descrição da forma de transação utilizada
