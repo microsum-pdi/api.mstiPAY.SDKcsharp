@@ -2,7 +2,7 @@
 using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
 {
     /// <summary>
     /// **Obtenção de Credenciais em Produção para API PIX do Bradesco**
