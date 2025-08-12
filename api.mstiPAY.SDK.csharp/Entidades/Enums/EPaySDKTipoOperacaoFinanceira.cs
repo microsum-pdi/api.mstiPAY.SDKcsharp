@@ -9,6 +9,14 @@
     /// </summary> 
     public enum EPaySDKTipoOperacaoFinanceira
     {
-        Debito = 1, Credito = 2,
+        /// <summary>
+        /// 1 - Debito
+        /// </summary>
+        Debito = 1, 
+        
+        /// <summary>
+        /// 2 - Credito
+        /// </summary>
+        Credito = 2,
     }
 }

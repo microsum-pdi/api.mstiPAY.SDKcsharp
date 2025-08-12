@@ -43,10 +43,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
        },
        ""ConfigAPIBradesco"": {
             ""Homologacao"": {
-                ""Client_Key_API_Cobranca"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
-                ""Client_Secret_API_Cobranca"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
-                ""Client_Id_API_PIX"": ""ed7f39db-50a6-4377-a590-20172d362a28"",
-                ""Client_Secret_API_PIX"": ""91be5f51-7f2e-4298-8e48-fabdc23c313e"",
+                ""ClientKey_API_Cobranca"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
+                ""ClientSecret_API_Cobranca"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
+                ""Clientd_API_PIX"": ""ed7f39db-50a6-4377-a590-20172d362a28"",
+                ""ClientSecret_API_PIX"": ""91be5f51-7f2e-4298-8e48-fabdc23c313e"",
+                ""ClientId_API_Extrato"": ""87380e41-e8bf-454b-8449-9bcfcd02cb67"",
+                ""ClientSecret_API_Extrato"": ""920c9390-533b-4e93-bcf9-d3433d9c69b9"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
@@ -54,10 +56,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""NumeroProximaCobranca"": 50000000000
             },
             ""Producao"": {
-                ""Client_Key_API_Cobranca"": ""string"",
-                ""Client_Secret_API_Cobranca"": ""string"",
-                ""Client_Id_API_PIX"": ""string"",
-                ""Client_Secret_API_PIX"": ""string"",
+                ""ClientKey_API_Cobranca"": ""string"",
+                ""ClientSecret_API_Cobranca"": ""string"",
+                ""ClientId_API_PIX"": ""string"",
+                ""ClientSecret_API_PIX"": ""string"",
+                ""ClientId_API_Extrato"": ""string"",
+                ""ClientSecret_API_Extrato"": ""string"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
