@@ -2,7 +2,7 @@
 using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
 {
     /// <summary>
     /// **Obtenção de Credenciais em Produção para API PIX do Bradesco**
@@ -65,59 +65,63 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
         /// <summary> 
         /// Configurações do ambiente de teste (sandbox) 
         /// </summary> 
-        public ConfigAPIBradescoAmbienteVM Homologacao { get; set; }
+        public PaySDKConfigAPIBradescoAmbienteVM Homologacao { get; set; }
 
         /// <summary> 
         /// Configurações do ambiente de produção 
         /// </summary> 
-        public ConfigAPIBradescoAmbienteVM Producao { get; set; }
+        public PaySDKConfigAPIBradescoAmbienteVM Producao { get; set; }
+    }
 
-        [ComVisible(true)]
-        [ClassInterface(ClassInterfaceType.AutoDual)]
-        [AutoGuid]
-        [BsonIgnoreExtraElements]
-        public class ConfigAPIBradescoAmbienteVM
-        {
-            public string Client_Key_API_Cobranca { get; set; }
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    [BsonIgnoreExtraElements]
+    public class PaySDKConfigAPIBradescoAmbienteVM
+    {
+        public string ClientKey_API_Cobranca { get; set; }
 
-            public string Client_Secret_API_Cobranca { get; set; }
+        public string ClientSecret_API_Cobranca { get; set; }
 
-            public string Client_Id_API_PIX { get; set; }
+        public string ClientId_API_PIX { get; set; }
 
-            public string Client_Secret_API_PIX { get; set; }
+        public string ClientSecret_API_PIX { get; set; }
 
-            public string Carteira { get; set; }
+        public string ClientId_API_Extrato { get; set; }
 
-            /// <summary>
-            /// Se houver Dígito verificador deve ser Preechido no formato (1111-1)
-            /// </summary>
-            public string Agencia { get; set; }
+        public string ClientSecret_API_Extrato { get; set; }
 
-            /// <summary>
-            /// Se houver DV (Dígito verificador) deve ser Preechido no formato (123456-1)
-            /// </summary>
-            public string Conta { get; set; }
+        public string Carteira { get; set; }
 
-            /// <summary>
-            /// Chave PIX da empresa
-            /// </summary>
-            public string ChavePIX { get; set; }
+        /// <summary>
+        /// Se houver Dígito verificador deve ser Preechido no formato (1111-1)
+        /// </summary>
+        public string Agencia { get; set; }
 
-            /// <summary>
-            /// Número sequencial, utilizado para a geração do NOSSO NÚMERO dos boletos
-            /// <para>Limite de 11 caracteres</para>
-            /// <para>Exemplo: 3100000275</para> 
-            /// </summary>
-            public string NumeroProximaCobranca { get; set; }
+        /// <summary>
+        /// Se houver DV (Dígito verificador) deve ser Preechido no formato (123456-1)
+        /// </summary>
+        public string Conta { get; set; }
 
-            /// <summary>
-            /// Configuração de WebHook PIX habilitado
-            /// <para>SIM/NÃO</para>
-            /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
-            /// </summary>
-            [JsonIgnore]
-            [ComVisible(false)]
-            public string WebHookPIXHabilitado { get; set; }
-        }
+        /// <summary>
+        /// Chave PIX da empresa
+        /// </summary>
+        public string ChavePIX { get; set; }
+
+        /// <summary>
+        /// Número sequencial, utilizado para a geração do NOSSO NÚMERO dos boletos
+        /// <para>Limite de 11 caracteres</para>
+        /// <para>Exemplo: 3100000275</para> 
+        /// </summary>
+        public string NumeroProximaCobranca { get; set; }
+
+        /// <summary>
+        /// Configuração de WebHook PIX habilitado
+        /// <para>SIM/NÃO</para>
+        /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
+        /// </summary>
+        [JsonIgnore]
+        [ComVisible(false)]
+        public string WebHookPIXHabilitado { get; set; }
     }
 }

@@ -1,7 +1,7 @@
 using MongoDB.Bson.Serialization.Attributes;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
 {
     /// <summary>
     /// **Configurações para integração com a API Cielo Ecommerce 3.0**

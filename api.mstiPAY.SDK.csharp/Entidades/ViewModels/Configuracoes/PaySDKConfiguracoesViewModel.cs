@@ -1,5 +1,5 @@
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes.APIs;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes;
 using MongoDB.Bson.Serialization.Attributes;
 using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
@@ -25,7 +25,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""Client_id"": ""eyJpZCI6ImY3ZCIsImNvZGlnb1B1YmxpY2Fkb3IiOjAsImNvZGlnb1NvZnR3YXJlIjo3NTAwMiwic2VxdWVuY2lhbEluc3RhbGFjYW8iOjF9"",
                 ""Client_secret"": ""eyJpZCI6ImI2OTJmZTEtY2Q1MC00YWRlLThmYjAtNTMxZDkwNTAzZDM3MDAiLCJjb2RpZ29QdWJsaWNhZG9yIjowLCJjb2RpZ29Tb2Z0d2FyZSI6NzUwMDIsInNlcXVlbmNpYWxJbnN0YWxhY2FvIjoxLCJzZXF1ZW5jaWFsQ3JlZGVuY2lhbCI6MSwiYW1iaWVudGUiOiJob21vbG9nYWNhbyIsImlhdCI6MTY5NTgxODM4MzM0N30"",
                 ""ChavePix"": ""95127446000198"",
-                ""NumeroProximaCobranca"": 3200000433
+                ""NumeroProximaCobranca"": ""3200000433""
             },
             ""Producao"": {
                 ""NumeroConvenio"": ""3128557"",
@@ -38,31 +38,35 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""Client_id"": ""string"",
                 ""Client_secret"": ""string"",
                 ""ChavePix"": ""95127446000198"",
-                ""NumeroProximaCobranca"": 1
+                ""NumeroProximaCobranca"": ""1""
             }
        },
        ""ConfigAPIBradesco"": {
             ""Homologacao"": {
-                ""Client_Key_API_Cobranca"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
-                ""Client_Secret_API_Cobranca"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
-                ""Client_Id_API_PIX"": ""ed7f39db-50a6-4377-a590-20172d362a28"",
-                ""Client_Secret_API_PIX"": ""91be5f51-7f2e-4298-8e48-fabdc23c313e"",
+                ""ClientKey_API_Cobranca"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
+                ""ClientSecret_API_Cobranca"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
+                ""Clientd_API_PIX"": ""ed7f39db-50a6-4377-a590-20172d362a28"",
+                ""ClientSecret_API_PIX"": ""91be5f51-7f2e-4298-8e48-fabdc23c313e"",
+                ""ClientId_API_Extrato"": ""87380e41-e8bf-454b-8449-9bcfcd02cb67"",
+                ""ClientSecret_API_Extrato"": ""920c9390-533b-4e93-bcf9-d3433d9c69b9"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
                 ""ChavePix"": ""b3bdd4e4-7cdc-41c1-bd70-7842d987d79f"",
-                ""NumeroProximaCobranca"": 50000000000
+                ""NumeroProximaCobranca"": ""50000000000""
             },
             ""Producao"": {
-                ""Client_Key_API_Cobranca"": ""string"",
-                ""Client_Secret_API_Cobranca"": ""string"",
-                ""Client_Id_API_PIX"": ""string"",
-                ""Client_Secret_API_PIX"": ""string"",
+                ""ClientKey_API_Cobranca"": ""string"",
+                ""ClientSecret_API_Cobranca"": ""string"",
+                ""ClientId_API_PIX"": ""string"",
+                ""ClientSecret_API_PIX"": ""string"",
+                ""ClientId_API_Extrato"": ""string"",
+                ""ClientSecret_API_Extrato"": ""string"",
                 ""Carteira"": ""09"",
                 ""Agencia"": ""2856"",
                 ""Conta"": ""222652-9"",
                 ""ChavePix"": ""string"",
-                ""NumeroProximaCobranca"": 1
+                ""NumeroProximaCobranca"": ""1""
             }
        },
        ""ConfigAPISicoob"": {
@@ -71,14 +75,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""NumeroCliente"": ""25546454"",
                 ""NumeroContaCorrente"": ""0"",
                 ""ChavePIX"": ""7d9f0335-8dcc-4054-9bf9-0dbd61d36906"",
-                ""NumeroProximaCobranca"": 50000000
+                ""NumeroProximaCobranca"": ""50000000""
             },
             ""Producao"": {
                 ""Client_id"": ""string"",
                 ""NumeroCliente"": ""string"",
                 ""NumeroContaCorrente"": ""0"",
                 ""ChavePIX"": ""string"",
-                ""NumeroProximaCobranca"": 1
+                ""NumeroProximaCobranca"": ""1""
             }
        },
        ""ConfigAPISicredi"": {
@@ -88,7 +92,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""ApiKey"": ""7c71e845-658e-4882-b386-0706507bee38"",
                 ""Cooperativa"": ""6789"",
                 ""Posto"": ""03"",
-                ""NumeroProximaCobranca"": 10000
+                ""NumeroProximaCobranca"": ""10000""
             },
             ""Producao"": {
                 ""CodigoBeneficiario"": ""string"",
@@ -96,7 +100,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""ApiKey"": """",
                 ""Cooperativa"": ""0"",
                 ""Posto"": ""0"",
-                ""NumeroProximaCobranca"": 10000
+                ""NumeroProximaCobranca"": ""10000""
             }
        },
        ""ConfigAPISantander"": {
@@ -106,7 +110,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""ClientSecret"": ""K52WiNkNPUSwFbM5"",
                 ""ChavePix"": ""suachavepix@email.com.br"",
                 ""TipoChavePix"": ""EMAIL"",
-                ""NumeroProximaCobranca"": 50000000000
+                ""NumeroProximaCobranca"": ""50000000000""
             },
             ""Producao"": {
                 ""NumeroConvenio"": """",
@@ -114,7 +118,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""ClientSecret"": """",
                 ""ChavePix"": ""suachavepix@email.com.br"",
                 ""TipoChavePix"": ""EMAIL"",
-                ""NumeroProximaCobranca"": 50000000000
+                ""NumeroProximaCobranca"": ""50000000000""
             }
        }
     }")]
