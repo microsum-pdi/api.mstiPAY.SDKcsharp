@@ -27,6 +27,10 @@ namespace api.mstiPAY.SDK.csharp.Resources
         public const string LinkDePagamentoPagadorNaoInformado = @"As informações do pagador devem ser informadas";
         public const string LinkDePagamentoFaturaNaoInformada = @"As informações da fatura devem ser informadas";
         public const string LinkDePagamentoOpcoesNaoInformadas = @"As informações de pagamento devem ser informadas";
+        public const string LinkDePagamentoOpcoesTiposNãoInformados = @"É necessário pelo menos um tipo de pagamento, revise a lista de Tipos.";
+        public const string LinkDePagamentoOpcoesTiposMaisDeUmTipoBoleto = @"A lista de tipos de pagamento contém múltiplos tipos para boleto/cobrança. Apenas um é permitido.";
+        public const string LinkDePagamentoOpcoesTiposMaisDeUmTipoCartao = @"A lista de tipos de pagamento contém múltiplos tipos para Cartão. Apenas um é permitido.";
+        public const string LinkDePagamentoOpcoesTiposMaisDeUmTipoPIX = @"A lista de tipos de pagamento contém múltiplos tipos para PIX. Apenas um é permitido.";
         public const string LinkDePagamentoOpcoesPercentualJuroInvalido = @" Informe um percentual de juros entre '000' e '100'";
         public const string LinkDePagamentoOpcoesPercentualMultaInvalido = @"Informe um percentual de multa entre '000' e '100'";
 

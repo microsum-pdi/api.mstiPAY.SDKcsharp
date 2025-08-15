@@ -29,12 +29,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         ""Fatura"": {
             ""IdFatura"": ""ABC45_123415454"",
             ""Descricao"": ""Descricao da fatura"",
-            ""Vencimento"": ""2024-04-29"",
+            ""Vencimento"": ""2025-04-29"",
             ""Valor"": ""10000""
         },
         ""Opcoes"": {
             ""Tipos"": [
-                ""Cielo_API_eCommerce"", ""BancoBrasil_Cobranca""
+                ""Cielo_API_eCommerce"", 
+                ""BancoBrasil_Cobranca"", 
+                ""BancoBrasil_PIX""
             ],
             ""Parcelas"": 10,
             ""Multa"": {

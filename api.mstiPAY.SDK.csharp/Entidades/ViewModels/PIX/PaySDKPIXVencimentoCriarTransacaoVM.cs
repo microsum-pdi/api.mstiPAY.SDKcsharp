@@ -124,6 +124,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </summary>
         [JsonProperty(Order = 8)]
         public PaySDKDescontoBaseShared TerceiroDesconto { get; set; }
+
+        [ComVisible(false)]
+        public override void ExecutaValidacoes() { }
     }
 
     [ComVisible(true)]

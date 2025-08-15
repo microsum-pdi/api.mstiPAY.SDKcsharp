@@ -73,5 +73,10 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         /// <param name="dataFim">Data final da pesquisa. Intervalo máximo: 5 dias. (Formato: yyyy-MM-dd)</param>
         /// <returns>ResultVM com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
         Task<IPaySDKResultVM<PaySDKPIXRespostaConsultaTransacoesResumido>> ObterTodasAsTransacoesAmbienteProcessamento(EPaySDKTipoAmbiente ambiente, EPaySDKTipoTransacaoPIX tipoTransacao, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKBancoIntegrador banco, DateTime dataInicio, DateTime dataFim);
+
+        /// <summary>
+        /// Retorna a string Base64 que representa o QRCode da Transação PIX
+        /// </summary>
+        Task<IPaySDKResultVM<string>> ObterQRCodePIX(string idTransacao);
     }
 }

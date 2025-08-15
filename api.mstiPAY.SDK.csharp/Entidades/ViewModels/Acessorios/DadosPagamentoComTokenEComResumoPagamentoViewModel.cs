@@ -2,6 +2,7 @@ using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX;
 using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
@@ -21,7 +22,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
             string tokenClienteAmiPayCriptografadoAes,
             PaySDKBoletoRespostaViewModel boleto = null,
             PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoCreditoOnline = null,
-            PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoDebitoOnline = null
+            PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoDebitoOnline = null,
+            PaySDKPIXRespostaTransacaoVM pix = null
             )
             : base(ambiente, pagador, fatura, opcoes)
         {
@@ -29,6 +31,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
             Boleto = boleto;
             PagamentoCreditoOnline = pagamentoCreditoOnline;
             PagamentoDebitoOnline = pagamentoDebitoOnline;
+            PIX = pix;
 
             fatura.AplicaMultaJuros(opcoes);
         }
@@ -40,5 +43,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoCreditoOnline { get; set; }
         
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoDebitoOnline { get; set; }
+
+        public PaySDKPIXRespostaTransacaoVM PIX { get; set; }
     }
 }

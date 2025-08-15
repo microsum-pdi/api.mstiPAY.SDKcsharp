@@ -216,10 +216,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
         public PaySDKBoletoRequisicaoViewModel() { }
 
         [ComVisible(false)]
-        public override void ExecutaValidacoes()
-        {
-            return;
-        }
+        public override void ExecutaValidacoes() { }
     }
 
     [ComVisible(true)]
