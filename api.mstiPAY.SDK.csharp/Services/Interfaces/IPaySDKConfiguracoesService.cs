@@ -1,4 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Interfaces

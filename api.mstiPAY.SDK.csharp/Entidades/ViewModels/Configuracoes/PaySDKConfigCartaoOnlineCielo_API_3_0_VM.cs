@@ -26,6 +26,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         /// </summary> 
         public string MerchantKey { get; set; }
 
+        [ComVisible(false)]
         public bool IsValid()
         {
             return !string.IsNullOrEmpty(MerchantKey) && !string.IsNullOrEmpty(MerchantId);

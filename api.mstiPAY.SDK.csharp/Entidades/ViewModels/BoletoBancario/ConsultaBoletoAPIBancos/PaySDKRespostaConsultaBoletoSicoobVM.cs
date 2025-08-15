@@ -413,7 +413,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Número da Conta Corrente Destino.
         /// </summary>
-        public int NumeroContaCorrente { get; set; }
+        public string NumeroContaCorrente { get; set; }
 
         /// <summary>
         /// Identificador de conta principal.

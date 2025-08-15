@@ -1,6 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes;
 using api.mstiPAY.SDKcsharp.Extensions;
 using Newtonsoft.Json;
 using System;

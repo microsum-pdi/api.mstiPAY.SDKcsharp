@@ -72,6 +72,20 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         public string NumeroConvenio { get; set; }
 
         /// <summary>
+        /// Agência (4 dígitos somente numéricos) Ex: 1234
+        /// <para></para>
+        /// Utilizado para consulta de Extrato Bancário
+        /// </summary>
+        public string Agencia { get; set; }
+
+        /// <summary>
+        /// Conta (12 dígitos somente numéricos) Ex: 000111222333
+        /// <para></para>
+        /// Utilizado para consulta de Extrato Bancário
+        /// </summary>
+        public string Conta { get; set; }
+
+        /// <summary>
         /// Credencial obtida no Portal do Desenvolvedor
         /// </summary>
         public string ClientId { get; set; }
@@ -115,6 +129,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         /// </summary>
         public string NumeroProximaCobranca { get; set; }
 
+        [ComVisible(false)]
         public bool IsValid()
         {
             return

@@ -1,10 +1,8 @@
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes;
 using MongoDB.Bson.Serialization.Attributes;
 using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
 {
     [JsonSchemaExtensionData("example",
     @"{
@@ -96,8 +94,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             },
             ""Producao"": {
                 ""CodigoBeneficiario"": ""string"",
-                ""Password"": """",
-                ""ApiKey"": """",
+                ""Password"": ""string"",
+                ""ApiKey"": ""string"",
                 ""Cooperativa"": ""0"",
                 ""Posto"": ""0"",
                 ""NumeroProximaCobranca"": ""10000""
@@ -106,6 +104,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
        ""ConfigAPISantander"": {
             ""Homologacao"": {
                 ""NumeroConvenio"": ""1234567"",
+                ""Agencia"": ""0001"",
+                ""Conta"": ""000011112222"",
                 ""ClientId"": ""GZLzgMVg2bRH6NNv83dKTiVEODaUn20B"",
                 ""ClientSecret"": ""K52WiNkNPUSwFbM5"",
                 ""ChavePix"": ""suachavepix@email.com.br"",
@@ -113,9 +113,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""NumeroProximaCobranca"": ""50000000000""
             },
             ""Producao"": {
-                ""NumeroConvenio"": """",
-                ""ClientId"": """",
-                ""ClientSecret"": """",
+                ""NumeroConvenio"": ""1234567"",
+                ""Agencia"": ""0001"",
+                ""Conta"": ""000011112222"",
+                ""ClientId"": ""string"",
+                ""ClientSecret"": ""string"",
                 ""ChavePix"": ""suachavepix@email.com.br"",
                 ""TipoChavePix"": ""EMAIL"",
                 ""NumeroProximaCobranca"": ""50000000000""
@@ -156,6 +158,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
 
         public PaySDKConfigAPISantanderVM ConfigAPISantander { get; set; }
 
+        [ComVisible(false)]
         public bool IsValid()
         {
             return ConfigCartaoOnlineCielo_API_3_0 != null &&

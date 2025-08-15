@@ -192,7 +192,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             catch (Exception ex)
             {
                 throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                    + "\n" + "Url: " + url + "\n" + ex.PayGetAllInnerExceptionMessages());
             }
         }
 
