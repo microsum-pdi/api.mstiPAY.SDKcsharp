@@ -18,9 +18,15 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         {
         }
 
+        /// <summary>
+        /// Retorna o extrato de movimentações bancárias.
+        /// </summary>
+        /// <param name="filtroExtratoBancario">Filtros para consulta do Extrato.</param>
+        /// <returns>ResultVM com o dados do Extrato Bancário.</returns>
         public async Task<IPaySDKResultVM<PaySDKExtratoBancarioRespostaVM>> ObterExtratoBancario(PaySDKExtratoBancarioFiltroVM filtroExtratoBancario)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+            string url = $"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}?Ambiente={filtroExtratoBancario.Ambiente}&Banco={filtroExtratoBancario.Banco}" 
+                        + $"&DataInicial={filtroExtratoBancario.DataInicial}&DataFinal={filtroExtratoBancario.DataFinal}";
 
             try
             {
