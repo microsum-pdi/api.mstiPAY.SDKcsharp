@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Interfaces
 {
-    public interface IPaySDKBoletoBancarioService
+    public interface IPaySDKBoletoCobrancaService
     {
         /// <summary>
         /// Registra um boleto de cobrança na API do banco selecionado

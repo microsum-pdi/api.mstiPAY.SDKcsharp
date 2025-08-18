@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
-    public class PaySDKBoletoBancarioService : PaySDKHttpService, IPaySDKBoletoBancarioService
+    public class PaySDKBoletoCobrancaService : PaySDKHttpService, IPaySDKBoletoCobrancaService
     {
-        private const string URL_ENDPOINT = "/api/pay/boleto";
+        private const string URL_ENDPOINT = "/api/pay/boletocobranca";
 
-        public PaySDKBoletoBancarioService(PaySDKConfigAmbiente ambiente) : base(ambiente)
+        public PaySDKBoletoCobrancaService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
         }
 
@@ -178,7 +178,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>O relatório completo com as possíveis alterações de situação de cada título cobrança</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoConciliacaoRespostaViewModel>> ConciliarBoletosPendentesSync()
         {
-            return await ExecuteGetAsync<PaySDKBoletoConciliacaoRespostaViewModel>("/api/pay/conciliar/boleto/sinc");
+            return await ExecuteGetAsync<PaySDKBoletoConciliacaoRespostaViewModel>("/api/pay/conciliar/boletocobranca/sinc");
         }
 
         /// <summary>
@@ -201,7 +201,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>httpStatusCode 200 (ok)</returns>
         public async Task<IPaySDKResultVM<string>> ConciliarBoletosPendentesAsync()
         {
-            return await ExecuteGetAsync<string>("/api/pay/conciliar/boleto/async");
+            return await ExecuteGetAsync<string>("/api/pay/conciliar/boletocobranca/async");
         }
 
         #endregion

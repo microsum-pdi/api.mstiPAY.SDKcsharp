@@ -83,16 +83,16 @@ namespace api.mstiPAY.SDK.csharp.Services
         }
 
         /// <summary>
-        /// Operações relacionadas a pagamentos via boleto bancário
+        /// Operações relacionadas a cobrança via boleto bancário
         /// </summary>
-        /// <returns>Instância do serviço de boleto bancário.</returns>
-        public IPaySDKBoletoBancarioService PAYSDKBoletoBancarioService()
+        /// <returns>Instância do serviço de cobrança boleto bancário.</returns>
+        public IPaySDKBoletoCobrancaService PAYSDKBoletoCobrancaService()
         {
             // # Valida configurações de ambiente
             if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
 
-            return new PaySDKBoletoBancarioService(ambienteSDK);
+            return new PaySDKBoletoCobrancaService(ambienteSDK);
         }
 
         /// <summary>
