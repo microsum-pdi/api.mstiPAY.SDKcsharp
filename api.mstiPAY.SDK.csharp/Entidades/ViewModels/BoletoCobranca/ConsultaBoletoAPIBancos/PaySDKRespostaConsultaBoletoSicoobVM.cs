@@ -5,7 +5,7 @@ using Newtonsoft.Json.Converters;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca.ConsultaBoletoAPIBancos
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]

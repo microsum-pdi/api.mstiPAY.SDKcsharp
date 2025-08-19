@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancarioPagamento
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoPagamento
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
@@ -15,18 +15,18 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancarioPagamento
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
         [JsonProperty(Order = 2)]
-        [JsonSchemaExtensionData("example", EPaySDKBancoExtrato.BancoBrasil)]
-        public EPaySDKBancoIntegrador BancoExtrato { get; set; }
+        [JsonSchemaExtensionData("example", EPaySDKBancoIntegrador.BancoBrasil)]
+        public EPaySDKBancoIntegrador Banco { get; set; }
 
         /// <summary>
-        /// Data inicial (formato "yyyy-MM-dd").
+        /// Data vencimento inicial (formato "yyyy-MM-dd").
         /// </summary>
         [JsonProperty(Order = 3)]
         [JsonSchemaExtensionData("example", "2025-08-01")]
         public string DataVencimentoInicial { get; set; }
 
         /// <summary>
-        /// Data final (formato "yyyy-MM-dd").
+        /// Data vencimento final (formato "yyyy-MM-dd").
         /// </summary>
         [JsonProperty(Order = 4)]
         [JsonSchemaExtensionData("example", "2025-08-05")]

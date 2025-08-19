@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]

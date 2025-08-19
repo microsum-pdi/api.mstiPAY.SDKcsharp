@@ -1,6 +1,5 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBoletoAPIBancos;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca.ConsultaBoletoAPIBancos;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
@@ -9,7 +8,7 @@ using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 
-namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]

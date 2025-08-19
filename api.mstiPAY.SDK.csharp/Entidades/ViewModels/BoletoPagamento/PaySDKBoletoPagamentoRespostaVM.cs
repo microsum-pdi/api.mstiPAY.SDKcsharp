@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancarioPagamento
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoPagamento
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
@@ -32,7 +32,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancarioPagamento
         /// 
         /// <para>Ex.: "15700" => "R$ 157,00"</para> 
         /// </summary>
-        public decimal Valor { get; set; }
+        public string Valor { get; set; }
 
         /// <summary>
         /// Beneficiário original 
