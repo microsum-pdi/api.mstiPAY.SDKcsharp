@@ -36,10 +36,10 @@ namespace api.mstiPAY.SDK.csharp.Services
         IPaySDKCartaoOnlineCreditoService PAYSDKCartaoOnlineCreditoService();
 
         /// <summary>
-        /// Operações relacionadas a pagamentos via boleto bancário
+        /// Operações relacionadas a cobrança via boleto bancário
         /// </summary>
-        /// <returns>Instância do serviço de boleto bancário.</returns>
-        IPaySDKBoletoBancarioService PAYSDKBoletoBancarioService();
+        /// <returns>Instância do serviço de cobrança boleto bancário.</returns>
+        IPaySDKBoletoCobrancaService PAYSDKBoletoCobrancaService();
 
         /// <summary>
         /// Operações relacionadas a Transações PIX
