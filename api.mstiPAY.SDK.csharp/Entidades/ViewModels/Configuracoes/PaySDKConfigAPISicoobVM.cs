@@ -103,6 +103,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         [ComVisible(false)]
         public string WebHookPIXHabilitado { get; set; }
 
+        [ComVisible(false)]
         public bool IsValid()
         {
             return

@@ -43,6 +43,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         /// </summary> 
         public PaySDKConfigAPIBancoDoBrasilAmbienteVM Producao { get; set; }
 
+        [ComVisible(false)]
         public bool IsValid(EPaySDKTipoAmbiente Ambiente)
         {
             if (Ambiente == EPaySDKTipoAmbiente.Produção)

@@ -31,7 +31,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Número da Conta Corrente para crédito do boleto.
         /// </summary>
-        public int NumeroContaCorrente { get; set; }
+        public string NumeroContaCorrente { get; set; }
 
         /// <summary>
         /// Espécie do documento
@@ -408,7 +408,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancario.ConsultaBole
         /// <summary>
         /// Número da Agência de Destino
         /// </summary>
-        public int NumeroAgencia { get; set; }
+        public string NumeroAgencia { get; set; }
 
         /// <summary>
         /// Número da Conta Corrente Destino.
