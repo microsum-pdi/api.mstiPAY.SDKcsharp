@@ -1,7 +1,7 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
-using api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX;
 using System.Runtime.InteropServices;
 

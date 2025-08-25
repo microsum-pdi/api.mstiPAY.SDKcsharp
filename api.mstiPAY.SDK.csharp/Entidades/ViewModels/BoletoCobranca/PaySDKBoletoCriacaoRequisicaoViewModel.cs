@@ -1,8 +1,7 @@
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.BoletoBancario
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca
 {
     [JsonSchemaExtensionData("example",
     @"

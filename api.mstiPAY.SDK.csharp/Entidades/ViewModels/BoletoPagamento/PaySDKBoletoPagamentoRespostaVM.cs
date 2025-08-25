@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancarioPagamento
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoPagamento
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
@@ -8,9 +8,14 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancarioPagamento
     public class PaySDKBoletoPagamentoRespostaVM
     {
         /// <summary>
-        /// Data de vencimento (formato "yyyy-MM-dd")
+        /// Número do documento 
         /// </summary>
-        public string DataVencimento { get; set; }
+        public string NumeroDocumento { get; set; }
+
+        /// <summary>
+        /// Nosso número do boleto
+        /// </summary>
+        public string NossoNumero { get; set; }
 
         /// <summary>
         /// Linha digitável do boleto
@@ -18,21 +23,21 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoBancarioPagamento
         public string LinhaDigitavel { get; set; }
 
         /// <summary>
+        /// Data de vencimento (formato "yyyy-MM-dd")
+        /// </summary>
+        public string DataVencimento { get; set; }
+
+        /// <summary>
         /// Data limite de pagamento (formato "yyyy-MM-dd")
         /// </summary>
         public string DataPagamentoLimite { get; set; }
-
-        /// <summary>
-        /// Número do documento 
-        /// </summary>
-        public string NumeroDocumento { get; set; }
 
         /// <summary>
         /// Valor nominal/declarado no boleto (dois últimos caracteres representam os centavos) 
         /// 
         /// <para>Ex.: "15700" => "R$ 157,00"</para> 
         /// </summary>
-        public decimal Valor { get; set; }
+        public string Valor { get; set; }
 
         /// <summary>
         /// Beneficiário original 
