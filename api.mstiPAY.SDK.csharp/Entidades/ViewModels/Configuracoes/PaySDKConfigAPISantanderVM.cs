@@ -113,14 +113,25 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         public string TipoChavePix { get; set; }
 
         /// <summary>
-        /// Identificador da Workspace no Hub <para></para>
-        /// Essa config é obtida ao cadastrar o Workspace na API Santander, e deve ser utlizada para fazer as requisições à API. <para></para>
+        /// <para>ID Workspace Cobrança</para>
+        /// Identificador da Workspace no Hub de Cobrança<para></para>
+        /// Essa config é obtida ao cadastrar o Workspace na API Santander, e deve ser utlizada para fazer as requisições à API de Cobrança. <para></para>
         /// O Webhook é cadastrado juntamente à workspace. <para></para>
         /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
         /// </summary>
         [JsonIgnore]
         [ComVisible(false)]
-        public string WorkspaceId { get; set; }
+        public string IdWorkspaceCobranca { get; set; }
+
+        /// <summary>
+        /// <para>ID Workspace Pagamentos</para>
+        /// Identificador da Workspace no Hub de Pagamentos<para></para>
+        /// Essa config é obtida ao cadastrar o Workspace na API Santander, e deve ser utlizada para fazer as requisições à API de Pagamentos. <para></para>
+        /// *OBS.: CONFIGURAÇÃO MANUSEADA SOMENTE PELA API.PAY, O USUÁRIO NÃO TEM ACESSO.
+        /// </summary>
+        [JsonIgnore]
+        [ComVisible(false)]
+        public string IdWorkspacePagamentos { get; set; }
 
         /// <summary>
         /// Número sequencial, utilizado para a geração do NOSSO NÚMERO dos boletos. 
