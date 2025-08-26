@@ -38,8 +38,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
                 ""ChavePix"": ""95127446000198"",
                 ""NumeroProximaCobranca"": ""1""
             }
-       },
-       ""ConfigAPIBradesco"": {
+        },
+        ""ConfigAPIBradesco"": {
             ""Homologacao"": {
                 ""ClientKey_API_Cobranca"": ""a6066311-59f4-46d7-af55-9c4e257e280a"",
                 ""ClientSecret_API_Cobranca"": ""8d33949d-197b-4430-b7a5-eb30a887e010"",
@@ -66,8 +66,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
                 ""ChavePix"": ""string"",
                 ""NumeroProximaCobranca"": ""1""
             }
-       },
-       ""ConfigAPISicoob"": {
+        },
+        ""ConfigAPISicoob"": {
             ""Homologacao"": {
                 ""Client_id"": ""9b5e603e428cc477a2841e2683c92d21"",
                 ""NumeroCliente"": ""25546454"",
@@ -82,8 +82,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
                 ""ChavePIX"": ""string"",
                 ""NumeroProximaCobranca"": ""1""
             }
-       },
-       ""ConfigAPISicredi"": {
+        },
+        ""ConfigAPISicredi"": {
             ""Homologacao"": {
                 ""CodigoBeneficiario"": ""12345"",
                 ""Password"": ""teste123"",
@@ -100,8 +100,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
                 ""Posto"": ""0"",
                 ""NumeroProximaCobranca"": ""10000""
             }
-       },
-       ""ConfigAPISantander"": {
+        },
+        ""ConfigAPISantander"": {
             ""Homologacao"": {
                 ""NumeroConvenio"": ""1234567"",
                 ""Agencia"": ""0001"",
@@ -122,7 +122,17 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
                 ""TipoChavePix"": ""EMAIL"",
                 ""NumeroProximaCobranca"": ""50000000000""
             }
-       }
+        },
+        ""ConfigAPIC6Bank"": {
+            ""Homologacao"": {
+                ""ClientId"": ""4c9463a2-be03-44c9-bfeb-6e600bc52714"", 
+                ""ClientSecret"": ""r9bvjJZazBszu3mBXmaMGo1mpOesdz34""
+            },
+            ""Producao"": {
+                ""ClientId"": ""string"", 
+                ""ClientSecret"": ""string""
+            }
+        }
     }")]
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
@@ -138,6 +148,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
             ConfigAPISicoob = new PaySDKConfigAPISicoobVM();
             ConfigAPISicredi = new PaySDKConfigAPISicrediVM();
             ConfigAPISantander = new PaySDKConfigAPISantanderVM();
+            ConfigAPIC6Bank = new PaySDKConfigAPIC6BankVM();
         }
 
         /// <summary>
@@ -158,6 +169,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
 
         public PaySDKConfigAPISantanderVM ConfigAPISantander { get; set; }
 
+        public PaySDKConfigAPIC6BankVM ConfigAPIC6Bank { get; set; }
+
         [ComVisible(false)]
         public bool IsValid()
         {
@@ -166,7 +179,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
                    ConfigAPIBradesco != null &&
                    ConfigAPISicoob != null &&
                    ConfigAPISicredi != null &&
-                   ConfigAPISantander != null;
+                   ConfigAPISantander != null && 
+                   ConfigAPIC6Bank != null;
         }
     }
 }

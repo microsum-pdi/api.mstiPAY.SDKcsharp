@@ -11,6 +11,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <para>3 - Sicoob</para>
     /// <para>4 - Sicredi</para>
     /// <para>5 - Santander</para>
+    /// <para>6 - C6Bank</para>
     /// 
     /// </summary> 
     [ComVisible(true)]
@@ -34,6 +35,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 
         /// 5 = Santander
         [XmlEnum("Santander")]
-        Santander = 5
+        Santander = 5,
+
+        /// 6 = C6Bank
+        [XmlEnum("C6Bank")]
+        C6Bank = 6
     }
 }
