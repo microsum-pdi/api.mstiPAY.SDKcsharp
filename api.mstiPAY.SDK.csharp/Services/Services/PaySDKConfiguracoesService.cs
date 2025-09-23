@@ -42,8 +42,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao obter as configurações do ambiente." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao obter as configurações do ambiente."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
 
@@ -69,8 +70,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao atualizar a configuração do ambiente." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao atualizar a configuração do ambiente."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
     }

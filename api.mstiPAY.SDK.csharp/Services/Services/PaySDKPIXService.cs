@@ -44,8 +44,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar Transação PIX imediato." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar Transação PIX imediato."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
 
@@ -71,8 +72,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar Transação PIX com Vencimento." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar Transação PIX com Vencimento."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
 
@@ -98,8 +100,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao cancelar Transação PIX." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao cancelar Transação PIX."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
 
@@ -191,8 +194,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET." + " - "
-                    + "\n" + "Url: " + url + "\n" + ex.PayGetAllInnerExceptionMessages());
+                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
 
