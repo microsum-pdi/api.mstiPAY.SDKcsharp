@@ -142,7 +142,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca.ConsultaBole
         /// <para>5 - Percentual por antecipação dia corrido</para>
         /// <para>6 - Percentual por antecipação dia útil</para>
         /// </summary>
-        public int TipoDesconto { get; set; }
+        public string TipoDesconto { get; set; }
 
         /// <summary>
         /// Data do primeiro desconto.

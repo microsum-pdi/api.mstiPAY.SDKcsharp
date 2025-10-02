@@ -39,8 +39,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao consultar status da API." + " - " 
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao consultar status da API."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
     }

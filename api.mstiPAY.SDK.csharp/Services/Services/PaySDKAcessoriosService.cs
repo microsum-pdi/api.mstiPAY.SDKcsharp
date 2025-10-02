@@ -45,8 +45,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar cobrança link de pagamento." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao gerar cobrança link de pagamento."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
         
@@ -78,8 +79,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao obter pagamento pela Chave de Pagamento." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao obter pagamento pela Chave de Pagamento."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
 
@@ -105,8 +107,9 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao obter pagamento pelo Id da Fatura." + " - "
-                    + ex.PayGetAllInnerExceptionMessages() + "\n" + "Url: " + url + "\n");
+                throw new Exception("Erro no serviço do SDK da api.Pay ao obter pagamento pelo Id da Fatura."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
     }

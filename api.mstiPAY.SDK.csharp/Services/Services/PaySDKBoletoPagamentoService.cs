@@ -41,8 +41,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao Obter Boletos Pagamentos." + " - "
-                     + "\n" + "Url: " + url + "\n" + ex.PayGetAllInnerExceptionMessages());
+                throw new Exception("Erro no serviço do SDK da api.Pay ao Obter Boletos Pagamentos."
+                     + "\nUrl: " + url 
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
     }
