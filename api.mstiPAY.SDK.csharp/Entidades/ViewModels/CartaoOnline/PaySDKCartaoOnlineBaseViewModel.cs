@@ -29,7 +29,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         /// </summary>
         [JsonProperty(Order = 4)]
         [BsonRepresentation(BsonType.String)]
-        public EPaySDKSituacaoCartaoOnline Situacao { get; set; }
+        public EPaySDKSituacaoTransacaoCartao Situacao { get; set; }
 
         /// <summary>
         /// Numero de identificação do Pedido

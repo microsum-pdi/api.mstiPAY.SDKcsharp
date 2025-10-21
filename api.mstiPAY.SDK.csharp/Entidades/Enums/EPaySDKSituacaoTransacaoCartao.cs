@@ -13,7 +13,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <para>Negada</para>
     /// </summary>
     [ComVisible(true)]
-    public enum EPaySDKSituacaoCartaoOnline
+    public enum EPaySDKSituacaoTransacaoCartao
     {
         /// <summary>
         /// Autorização pendente de autorização

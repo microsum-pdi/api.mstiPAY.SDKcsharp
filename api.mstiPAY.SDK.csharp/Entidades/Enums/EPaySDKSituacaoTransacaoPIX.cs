@@ -1,37 +1,41 @@
-﻿using System.Runtime.InteropServices;
+﻿using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDKcsharp.Entidades.Enums
 {
     /// <summary>
     /// Situação da Transação PIX:
     /// 
-    /// <para>1 - Ativa</para>
-    /// <para>2 - Concluida</para>
-    /// <para>3 - CanceladaRecebedor</para>
-    /// <para>4 - CanceladaPagador</para>
-    /// 
+    /// <para>Ativa</para>
+    /// <para>Concluida</para>
+    /// <para>CanceladaRecebedor</para>
+    /// <para>CanceladaPagador</para>
     /// </summary>
     [ComVisible(true)]
     public enum EPaySDKSituacaoTransacaoPIX
     {
         /// <summary>
-        /// 1 - Ativa
+        /// Ativa
         /// </summary>
-        Ativa = 1,
+        [JsonProperty(PropertyName = "Ativa", Required = Required.Always)]
+        Ativa,
 
         /// <summary>
-        /// 2 - Concluida
+        /// Concluida
         /// </summary>
-        Concluida = 2,
+        [JsonProperty(PropertyName = "Concluida", Required = Required.Always)]
+        Concluida,
 
         /// <summary>
-        /// 3 - Cancelada pelo Recebedor
+        /// CanceladaRecebedor
         /// </summary>
-        CanceladaRecebedor = 3,
+        [JsonProperty(PropertyName = "CanceladaRecebedor", Required = Required.Always)]
+        CanceladaRecebedor,
 
         /// <summary>
-        /// 4 - Cancelada pelo Pagador
+        /// CanceladaPagador
         /// </summary>
-        CanceladaPagador = 4
+        [JsonProperty(PropertyName = "CanceladaPagador", Required = Required.Always)]
+        CanceladaPagador        
     }
 }
