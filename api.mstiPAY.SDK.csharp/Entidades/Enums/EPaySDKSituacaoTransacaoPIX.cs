@@ -18,24 +18,24 @@ namespace api.mstiPAY.SDKcsharp.Entidades.Enums
         /// Ativa
         /// </summary>
         [JsonProperty(PropertyName = "Ativa", Required = Required.Always)]
-        Ativa,
+        Ativa = 1,
 
         /// <summary>
         /// Concluida
         /// </summary>
         [JsonProperty(PropertyName = "Concluida", Required = Required.Always)]
-        Concluida,
+        Concluida = 2,
 
         /// <summary>
         /// CanceladaRecebedor
         /// </summary>
         [JsonProperty(PropertyName = "CanceladaRecebedor", Required = Required.Always)]
-        CanceladaRecebedor,
+        CanceladaRecebedor = 3,
 
         /// <summary>
         /// CanceladaPagador
         /// </summary>
         [JsonProperty(PropertyName = "CanceladaPagador", Required = Required.Always)]
-        CanceladaPagador        
+        CanceladaPagador = 4  
     }
 }
