@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace api.mstiPAY.SDKcsharp.Entidades.Enums
 {
     /// <summary>
-    /// Situação da Transação PIX:
+    /// Situação da Transação Pix:
     /// 
     /// <para>Ativa</para>
     /// <para>Concluida</para>
@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.Enums
     /// <para>CanceladaPagador</para>
     /// </summary>
     [ComVisible(true)]
-    public enum EPaySDKSituacaoTransacaoPIX
+    public enum EPaySDKSituacaoTransacaoPix
     {
         /// <summary>
         /// Ativa

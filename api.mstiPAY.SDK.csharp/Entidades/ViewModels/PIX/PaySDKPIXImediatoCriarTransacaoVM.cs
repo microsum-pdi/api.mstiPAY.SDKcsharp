@@ -2,7 +2,7 @@
 using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
 {
     [JsonSchemaExtensionData("example",
     @"
@@ -10,7 +10,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         ""Ambiente"": ""Homologação"",
         ""Banco"": ""BancoBrasil"",
         ""Expiracao"": 3600,
-        ""SolicitacaoPagador"": ""Transação PIX Teste"",
+        ""SolicitacaoPagador"": ""Transação Pix Teste"",
         ""IdFatura"": ""ABCDEF12345"",
         ""ValorOriginal"": ""12345"",
         ""Pagador"": {
@@ -29,7 +29,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXImediatoCriarTransacaoVM : PaySDKPIXBaseCriarTransacaoVM
+    public class PaySDKPixImediatoCriarTransacaoVM : PaySDKPixBaseCriarTransacaoVM
     {
         /// <summary>
         /// Tempo de vida da cobrança imediata, especificado em segundos a partir da data de criação.
@@ -55,7 +55,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public int ModalidadeAlteracao { get; set; }
 
         /// <summary>
-        /// ***Definição de PIX Saque ou PIX Troco.***
+        /// ***Definição de Pix Saque ou Pix Troco.***
         /// <remarks>
         /// <para></para>
         /// Apenas um agrupamento por vez é permitido, quando há saque não há troco e vice-versa.
@@ -75,7 +75,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </remarks>
         /// </summary>
         [JsonProperty(Order = 4)]
-        public PaySDKPIXRetiradaVM Retirada { get; set; }
+        public PaySDKPixRetiradaVM Retirada { get; set; }
 
         [ComVisible(false)]
         public override void ExecutaValidacoes() { }
@@ -84,25 +84,25 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXRetiradaVM
+    public class PaySDKPixRetiradaVM
     {
         /// <summary>
         /// Informações relacionadas ao saque.
         /// </summary>
         [JsonProperty(Order = 1)]
-        public PaySDKPIXSaqueVM Saque { get; set; }
+        public PaySDKPixSaqueVM Saque { get; set; }
 
         /// <summary>
         /// Informações relacionadas ao troco.
         /// </summary>
         [JsonProperty(Order = 2)]
-        public PaySDKPIXTrocoVM Troco { get; set; }
+        public PaySDKPixTrocoVM Troco { get; set; }
     }
 
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXSaqueVM
+    public class PaySDKPixSaqueVM
     {
         /// <summary>
         /// Valor do saque efetuado. (dois últimos caracteres representam os centavos) 
@@ -146,7 +146,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXTrocoVM
+    public class PaySDKPixTrocoVM
     {
         /// <summary>
         /// Valor do troco efetuado. (dois últimos caracteres representam os centavos) 

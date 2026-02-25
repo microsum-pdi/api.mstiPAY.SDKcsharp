@@ -1,12 +1,12 @@
 ﻿using api.mstiPAY.SDKcsharp.Entidades.Enums;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXRespostaConsultaTransacoesResumido
+    public class PaySDKPixRespostaConsultaTransacoesResumido
     {
         /// <summary>
         /// O campo txid determina o identificador da transação.
@@ -34,9 +34,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public string ValorOriginal { get; set; }
 
         /// <summary>
-        /// Situaçao da Transação PIX
+        /// Situaçao da Transação Pix
         /// </summary>
-        public EPaySDKSituacaoTransacaoPIX Situacao { get; set; }
+        public EPaySDKSituacaoTransacaoPix Situacao { get; set; }
 
         /// <summary>
         /// Valor pago pelo pagador

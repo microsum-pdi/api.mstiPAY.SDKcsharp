@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
 {
     [JsonSchemaExtensionData("example",
     @"
@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         ""Banco"": ""BancoBrasil"",
         ""DataVencimento"": ""2025-10-12"",
         ""ValidadeAposVencimento"": ""15"",
-        ""SolicitacaoPagador"": ""Transação PIX Teste"",
+        ""SolicitacaoPagador"": ""Transação Pix Teste"",
         ""IdFatura"": ""ABCDEF12345"",
         ""ValorOriginal"": ""12345"",
         ""Multa"": {
@@ -66,7 +66,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXVencimentoCriarTransacaoVM : PaySDKPIXBaseCriarTransacaoVM
+    public class PaySDKPixVencimentoCriarTransacaoVM : PaySDKPixBaseCriarTransacaoVM
     {
         /// <summary>
         /// Data de vencimento da cobrança. A cobrança pode ser honrada até esse dia, inclusive, em qualquer horário do dia.
@@ -105,7 +105,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Abatimento aplicado à cobrança
         /// </summary>
         [JsonProperty(Order = 5)]
-        public PaySDKAbatimentoPIX Abatimento { get; set; }
+        public PaySDKAbatimentoPix Abatimento { get; set; }
 
         /// <summary>
         /// Descontos aplicados à cobrança. (Primeiro Desconto)
@@ -132,7 +132,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKAbatimentoPIX
+    public class PaySDKAbatimentoPix
     {
         /// <summary>
         /// Tipo do abatimento aplicado.

@@ -65,8 +65,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.WebHooks
         public EPaySDKSituacaoTransacaoCartao SituacaoCartao { get; set; }
 
         /// <summary>
-        /// Situação do recebimento PIX
+        /// Situação do recebimento Pix
         /// </summary>
-        public EPaySDKSituacaoTransacaoPIX SituacaoPix { get; set; }
+        public EPaySDKSituacaoTransacaoPix SituacaoPix { get; set; }
     }
 }

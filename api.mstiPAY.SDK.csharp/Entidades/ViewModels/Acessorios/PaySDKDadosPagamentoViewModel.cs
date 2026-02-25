@@ -36,7 +36,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             ""Tipos"": [
                 ""Cielo_API_eCommerce"", 
                 ""BancoBrasil_Cobranca"", 
-                ""BancoBrasil_PIX""
+                ""BancoBrasil_PIX"",
+                ""Elgin_Tef_Hub""
             ],
             ""Parcelas"": 10,
             ""Multa"": {

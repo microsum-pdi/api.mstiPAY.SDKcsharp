@@ -42,9 +42,9 @@ namespace api.mstiPAY.SDK.csharp.Services
         IPaySDKBoletoCobrancaService PAYSDKBoletoCobrancaService();
 
         /// <summary>
-        /// Operações relacionadas a Transações PIX
+        /// Operações relacionadas a Transações Pix
         /// </summary>
-        /// <returns>Instância do serviço de Transações PIX.</returns>
-        IPaySDKPIXService PAYSDKPIXService();
+        /// <returns>Instância do serviço de Transações Pix.</returns>
+        IPaySDKPixService PAYSDKPixService();
     }
 }

@@ -200,7 +200,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca
         /// <summary> 
         /// Código para informar se o boleto terá um QRCode Pix atrelado. Se informado caracter inválido, assumirá 'N'. 
         /// <para>'S' - QRCODE DINAMICO</para> 
-        /// <para>'N' - SEM PIX; OUTRO - SEM PIX</para> 
+        /// <para>'N' - SEM Pix; OUTRO - SEM Pix</para> 
         /// </summary> 
         [JsonProperty(Order = 29)]
         public string IndicadorPix { get; set; }

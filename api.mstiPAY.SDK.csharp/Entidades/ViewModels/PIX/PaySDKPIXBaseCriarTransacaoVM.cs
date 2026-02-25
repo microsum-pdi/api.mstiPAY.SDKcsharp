@@ -4,12 +4,12 @@ using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared;
 using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public abstract class PaySDKPIXBaseCriarTransacaoVM : PaySDKNotificavel
+    public abstract class PaySDKPixBaseCriarTransacaoVM : PaySDKNotificavel
     {
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
@@ -45,13 +45,13 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Identificador da localização do payload.
         /// </summary>
         [JsonProperty(Order = 6)]
-        public PaySDKPIXLocVM Loc { get; set; }
+        public PaySDKPixLocVM Loc { get; set; }
 
         /// <summary>
         /// Os campos aninhados sob o objeto pagador são opcionais e identificam o devedor, 
         /// ou seja, a pessoa ou a instituição a quem a cobrança está endereçada. 
         /// <para></para>
-        /// Em transações PIX imediatas, é utilizado somente os valores dos campos: 'TipoInscricao', 'NumeroInscricao' e 'Nome';
+        /// Em transações Pix imediatas, é utilizado somente os valores dos campos: 'TipoInscricao', 'NumeroInscricao' e 'Nome';
         /// </summary>
         [JsonProperty(Order = 7)]
         public PaySDKPagadorSharedVM Pagador { get; set; }
@@ -62,13 +62,13 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// Cada respectiva informação adicional contida na lista (nome e valor) deve ser apresentada ao pagador.
         /// </summary>
         [JsonProperty(Order = 8)]
-        public PaySDKPIXInfoAdicionaisVM[] InformacoesAdicionais { get; set; }
+        public PaySDKPixInfoAdicionaisVM[] InformacoesAdicionais { get; set; }
     }
 
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXLocVM
+    public class PaySDKPixLocVM
     {
         /// <summary>
         /// Id da location
@@ -98,7 +98,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXInfoAdicionaisVM
+    public class PaySDKPixInfoAdicionaisVM
     {
         /// <summary>
         /// Nome do campo.

@@ -45,7 +45,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared
         /// -----------------------------------------------------------------
         /// <para></para>
         /// 
-        /// <para>***DOMÍNIOS PIX:***</para>
+        /// <para>***DOMÍNIOS Pix:***</para>
         /// 
         /// <para>1 - Valor Fixo até a[s] data[s] informada[s]</para>
         /// <para>2 - Percentual até a data informada</para>

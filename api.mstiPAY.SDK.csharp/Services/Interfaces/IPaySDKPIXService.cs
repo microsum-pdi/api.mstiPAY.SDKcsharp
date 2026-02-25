@@ -1,48 +1,48 @@
 ﻿using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Entidades.Enums;
-using api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix;
 using System;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDKcsharp.Services.Interfaces
 {
-    public interface IPaySDKPIXService
+    public interface IPaySDKPixService
     {
         /// <summary>
-        /// Registra uma Transação PIX Imediata na API do banco selecionado
+        /// Registra uma Transação Pix Imediata na API do banco selecionado
         /// </summary>
-        /// <param name="transacaoPIX">Dados necessários para gerar a Transação PIX.</param>
+        /// <param name="transacaoPix">Dados necessários para gerar a Transação Pix.</param>
         /// <returns>ResultVM com o dados gerados da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> GerarCobrancaImediata(PaySDKPIXImediatoCriarTransacaoVM transacaoPIX);
+        Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> GerarCobrancaImediata(PaySDKPixImediatoCriarTransacaoVM transacaoPix);
 
         /// <summary>
-        /// Registra uma Transação PIX com Vencimento na API do banco selecionado
+        /// Registra uma Transação Pix com Vencimento na API do banco selecionado
         /// </summary>
-        /// <param name="transacaoPIX">Dados necessários para gerar a Transação PIX.</param>
+        /// <param name="transacaoPix">Dados necessários para gerar a Transação Pix.</param>
         /// <returns>ResultVM com o dados gerados da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> GerarCobrancaComVencimento(PaySDKPIXVencimentoCriarTransacaoVM transacaoPIX);
+        Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> GerarCobrancaComVencimento(PaySDKPixVencimentoCriarTransacaoVM transacaoPix);
 
         /// <summary>
-        /// Executa a baixa/cancelamento de uma transação PIX no ambiente de processamento da cobrança
+        /// Executa a baixa/cancelamento de uma transação Pix no ambiente de processamento da cobrança
         /// </summary>
         /// <param name="idTransacao">ID da transação</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> BaixarCobranca(string idTransacao);
+        Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> BaixarCobranca(string idTransacao);
 
         /// <summary>
-        /// Retorna o resultado do processamento de um registro de transação PIX imediata salvo no banco de dados da "amiPAY"
+        /// Retorna o resultado do processamento de um registro de transação Pix imediata salvo no banco de dados da "amiPAY"
         /// </summary>
         /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacao(string idTransacao);
+        Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTransacao(string idTransacao);
 
         /// <summary>
-        /// Pesquisa uma transação PIX através do número da fatura
+        /// Pesquisa uma transação Pix através do número da fatura
         /// </summary>
         /// <param name="idFatura">ID da fatura desejada.</param>
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoPeloNumeroDaFatura(string idFatura);
+        Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTransacaoPeloNumeroDaFatura(string idFatura);
 
         /// <summary>
         /// Obtem todas as cobranças registradas
@@ -53,14 +53,14 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         /// <param name="limit">Define quando registro buscar por requisição.</param>
         /// <param name="skip">Define quando registro ignorar para que então o limite seja aplicado.</param>
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTodasAsTransacoes(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKTipoTransacaoPIX? tipoTransacao, int limit = 100, int skip = 0);
+        Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTodasAsTransacoes(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoTransacaoPix? situacao, EPaySDKTipoTransacaoPix? tipoTransacao, int limit = 100, int skip = 0);
 
         /// <summary>
-        /// Pesquisa e retorna o resultado do processamento de uma transação PIX, no serviço de processamento da transação (API's de terceiros)
+        /// Pesquisa e retorna o resultado do processamento de uma transação Pix, no serviço de processamento da transação (API's de terceiros)
         /// </summary>
         /// <param name="idTransacao">Identificador da trasação.</param>
         /// <returns>ResultVM com os dados da transação efetuada com integradora selecionada.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string idTransacao);
+        Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string idTransacao);
 
         /// <summary>
         /// Obtem todas as transações registradas no serviço de processamento da cobrança (API's de terceiros)
@@ -72,11 +72,11 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
         /// <param name="dataInicio">Data inicial da pesquisa. Intervalo máximo: 5 dias. (Formato: yyyy-MM-dd)</param>
         /// <param name="dataFim">Data final da pesquisa. Intervalo máximo: 5 dias. (Formato: yyyy-MM-dd)</param>
         /// <returns>ResultVM com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
-        Task<IPaySDKResultVM<PaySDKPIXRespostaConsultaTransacoesResumido>> ObterTodasAsTransacoesAmbienteProcessamento(EPaySDKTipoAmbiente ambiente, EPaySDKTipoTransacaoPIX tipoTransacao, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKBancoIntegrador banco, DateTime dataInicio, DateTime dataFim);
+        Task<IPaySDKResultVM<PaySDKPixRespostaConsultaTransacoesResumido>> ObterTodasAsTransacoesAmbienteProcessamento(EPaySDKTipoAmbiente ambiente, EPaySDKTipoTransacaoPix tipoTransacao, EPaySDKSituacaoTransacaoPix? situacao, EPaySDKBancoIntegrador banco, DateTime dataInicio, DateTime dataFim);
 
         /// <summary>
-        /// Retorna a string Base64 que representa o QRCode da Transação PIX
+        /// Retorna a string Base64 que representa o QRCode da Transação Pix
         /// </summary>
-        Task<IPaySDKResultVM<string>> ObterQRCodePIX(string idTransacao);
+        Task<IPaySDKResultVM<string>> ObterQRCodePix(string idTransacao);
     }
 }

@@ -223,7 +223,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca
         public string IndicadorAlterarPrazoBoletoVencido { get; set; }
 
         /// <summary>
-        /// No Sicoob, indica a intenção de alterar o recebimento com PIX do boleto
+        /// No Sicoob, indica a intenção de alterar o recebimento com Pix do boleto
         /// <para>S - SIM</para> 
         /// <para>N - NÃO</para> 
         /// </summary>

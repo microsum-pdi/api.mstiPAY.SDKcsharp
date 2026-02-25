@@ -4,14 +4,14 @@ using System.Xml.Serialization;
 namespace api.mstiPAY.SDKcsharp.Entidades.Enums
 {
     /// <summary>
-    /// Tipo da Transação PIX
+    /// Tipo da Transação Pix
     /// 
     /// <para>1 - Imediata</para>
     /// <para>2 - ComVencimento</para>
     /// 
     /// </summary>
     [ComVisible(true)]
-    public enum EPaySDKTipoTransacaoPIX
+    public enum EPaySDKTipoTransacaoPix
     {
         /// <summary>
         /// 1 = Imediata

@@ -33,7 +33,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Shared
         /// -----------------------------------------------------------------
         /// <para></para>
         /// 
-        /// <para>***DOMÍNIOS PIX:***</para>
+        /// <para>***DOMÍNIOS Pix:***</para>
         /// 
         /// <para>1 - Valor</para>
         /// <para>2 - Percentual</para>

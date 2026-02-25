@@ -275,7 +275,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca.ConsultaBole
         public RateioCredito[] RateioCreditos { get; set; }
 
         /// <summary>
-        /// QRCode para pagamento com PIX
+        /// QRCode para pagamento com Pix
         /// </summary>
         public string QrCode { get; set; }
 

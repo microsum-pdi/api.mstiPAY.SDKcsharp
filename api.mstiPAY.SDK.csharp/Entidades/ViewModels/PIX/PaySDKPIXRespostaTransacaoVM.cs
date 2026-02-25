@@ -6,12 +6,12 @@ using MongoDB.Bson.Serialization.Attributes;
 using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
+namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPIXRespostaTransacaoVM
+    public class PaySDKPixRespostaTransacaoVM
     {
         /// <summary>
         /// Número unico da transação gerado pela API, 
@@ -36,7 +36,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public EPaySDKBancoIntegrador Banco { get; set; }
 
         /// <summary>
-        /// Tipo da Transação PIX
+        /// Tipo da Transação Pix
         /// 
         /// <para>Cob - Cobrança Imediata</para>
         /// <para>CobV - Cobrança com Vencimento</para>
@@ -44,10 +44,10 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </summary>
         [JsonProperty(Order = 3)]
         [BsonRepresentation(BsonType.String)]
-        public EPaySDKTipoTransacaoPIX TipoTransacaoPIX { get; set; }
+        public EPaySDKTipoTransacaoPix TipoTransacaoPix { get; set; }
 
         /// <summary>
-        /// Status da Transação PIX:
+        /// Status da Transação Pix:
         /// <para>1 - Ativa</para>
         /// <para>2 - Concluida</para>
         /// <para>3 - CanceladaRecebedor</para>
@@ -55,7 +55,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </summary>
         [BsonRepresentation(BsonType.String)]
         [JsonProperty(Order = 4)]
-        public EPaySDKSituacaoTransacaoPIX Situacao { get; set; }
+        public EPaySDKSituacaoTransacaoPix Situacao { get; set; }
 
         /// <summary>
         /// Indica o momento em que foi criada a cobrança.
@@ -66,8 +66,8 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         public string DataCriacao { get; set; }
 
         /// <summary>
-        /// Momento de expiração da Transação PIX. (Formato: yyyy-MM-dd HH:mm:ss)
-        /// <para>Obs.: Para Cobrança PIX Imediata.</para>
+        /// Momento de expiração da Transação Pix. (Formato: yyyy-MM-dd HH:mm:ss)
+        /// <para>Obs.: Para Cobrança Pix Imediata.</para>
         /// </summary>
         [JsonProperty(Order = 6)]
         [BsonIgnoreIfNull]
@@ -76,7 +76,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// <summary>
         /// Data de vencimento da cobrança, para cobranças com vencimento.
         /// <para>(Formato: yyyy-MM-dd)</para>
-        /// <para>Obs.: Para Cobrança PIX com Vencimento.</para>
+        /// <para>Obs.: Para Cobrança Pix com Vencimento.</para>
         /// </summary>
         [JsonProperty(Order = 7)]
         [BsonIgnoreIfNull]
@@ -124,10 +124,10 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.PIX
         /// </summary>
         [JsonProperty(Order = 14)]
         [BsonIgnoreIfNull]
-        public PaySDKPIXLocVM Loc { get; set; }
+        public PaySDKPixLocVM Loc { get; set; }
 
         /// <summary>
-        /// Id da Transação PIX, utilizado para conciliação da transação nas APIs integradas.
+        /// Id da Transação Pix, utilizado para conciliação da transação nas APIs integradas.
         /// </summary>
         [JsonProperty(Order = 15)]
         public string TxId { get; set; }

@@ -67,7 +67,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
 
         #endregion
 
-        #region PIX
+        #region Pix
 
         /// <summary>
         /// Recebimento via PIX, utilizando a API do Banco do Brasil
@@ -89,6 +89,17 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
         /// </summary>
         [JsonProperty(PropertyName = "Sicoob_PIX")]
         Sicoob_PIX,
+
+        #endregion
+
+        #region TEF
+
+        /// <summary>
+        /// Recebimento via TEF, utilizando a aplicação ELGIN TEF HUB
+        /// <para>https://elgindevelopercommunity.github.io/group__g14.html</para>
+        /// </summary>
+        [JsonProperty(PropertyName = "Elgin_Tef_Hub")]
+        Elgin_Tef_Hub,
 
         #endregion
     }
