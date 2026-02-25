@@ -24,7 +24,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVm com informações da API.</returns>
         public async Task<IPaySDKResultVM<string>> HealthCheck()
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + "/api/pay/health";
+            string url = ambienteSDK.URL.TrimEnd('/') + "/pay/api/health";
 
             try
             {

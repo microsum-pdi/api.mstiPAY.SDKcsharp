@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKCartaoOnlineCreditoService : PaySDKHttpService, IPaySDKCartaoOnlineCreditoService
     {
-        private const string URL_ENDPOINT = "/api/pay/cartao/online/credito";
+        private const string URL_ENDPOINT = "/pay/api/cartao/online/credito";
 
         public PaySDKCartaoOnlineCreditoService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
@@ -159,7 +159,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o dados gerados.</returns>
         public async Task<IPaySDKResultVM<PaySDKCartaoCreditoViewModel>> TokenizarCartao(PaySDKTokenizarCartaoCreditoViewModel entidade)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + "/api/pay/cartao/online/tokenizar";
+            string url = ambienteSDK.URL.TrimEnd('/') + "/pay/api/cartao/online/tokenizar";
             try
             {
                 HttpResponseMessage response = await PostAsync(entidade, url);
