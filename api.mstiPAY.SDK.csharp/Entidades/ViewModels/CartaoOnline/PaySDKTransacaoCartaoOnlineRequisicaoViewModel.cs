@@ -1,6 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
-using api.mstiPAY.SDK.csharp.Resources;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Resources;
 using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
 
@@ -100,10 +100,10 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         [ComVisible(false)]
         public override void ExecutaValidacoes()
         {
-            if (Integradora == 0) AddNotification("VendaCartaoOnlineVM.Cliente: " + PaySDKDicionario.VendaCartaoOnlineVM_Integradora);
-            if (Cliente == null) AddNotification("VendaCartaoOnlineVM.Cliente: " + PaySDKDicionario.VendaCartaoOnlineVM_Pagamento);
-            if (Pagamento == null) AddNotification("VendaCartaoOnlineVM.Pagamento: " + PaySDKDicionario.VendaCartaoOnlineVM_Cartao);
-            if (Pagamento.Cartao == null) AddNotification("VendaCartaoOnlineVM.Cartao: " + PaySDKDicionario.VendaCartaoOnlineVM_Cliente);
+            if (Integradora == 0) AddNotification("PaySDKTransacaoCartaoOnlineRequisicaoViewModel.Integradora: " + PaySDKDicionario.VendaCartaoOnlineVM_Integradora);
+            if (Cliente == null) AddNotification("PaySDKTransacaoCartaoOnlineRequisicaoViewModel.Cliente: " + PaySDKDicionario.VendaCartaoOnlineVM_Cliente);
+            if (Pagamento == null) AddNotification("PaySDKTransacaoCartaoOnlineRequisicaoViewModel.Pagamento: " + PaySDKDicionario.VendaCartaoOnlineVM_Pagamento);
+            if (Pagamento.Cartao == null) AddNotification("PaySDKTransacaoCartaoOnlineRequisicaoViewModel.Pagamento.Cartao: " + PaySDKDicionario.VendaCartaoOnlineVM_Cartao);
         }
     }
 }

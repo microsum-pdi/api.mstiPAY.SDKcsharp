@@ -142,7 +142,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// Pesquisa e retorna o resultado do processamento de um registro de cobrança, no serviço de processamento da cobrança (API's de terceiros)
         /// </summary>
         /// <param name="idTransacao">Identificador da integradora.</param>
-        /// <returns>ResultVM com os dados das transações efetuadas com integradora selecionada.</returns>
+        /// <returns>ResultVM com os dados da transação na integradora.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobrancaAmbienteProcessamento(string idTransacao)
         {
             return await ExecuteGetAsync<PaySDKBoletoRespostaViewModel>(URL_ENDPOINT + $"/{idTransacao}/integradora");

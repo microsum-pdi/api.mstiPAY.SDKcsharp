@@ -132,8 +132,8 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <param name="ambiente">Define qual ambiente deseja lista as transações.</param>
         /// <param name="situacao">Define a situação das transações deseja listar.</param>
         /// <param name="tipoTransacao">Define o tipo das transações</param>
-        /// <param name="limit">Define quando registro buscar por requisição.</param>
-        /// <param name="skip">Define quando registro ignorar para que então o limite seja aplicado.</param>
+        /// <param name="limit">Define o limite de registros retornados por requisição. (default: 100)</param>
+        /// <param name="skip">Define quantos registros ignorar para que então o limite seja aplicado. (default: 0)</param>
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTodasAsTransacoes(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoTransacaoPix? situacao, EPaySDKTipoTransacaoPix? tipoTransacao, int limit = 100, int skip = 0)
         {
@@ -168,6 +168,8 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <summary>
         /// Retorna uma string Base64 que representa a imagem do QRCode da Transação Pix
         /// </summary>
+        /// <param name="idTransacao">ID da Transação</param>
+        /// <returns>ResultVM com uma string que representa a imagem do QRCode da Transação Pix</returns>
         public async Task<IPaySDKResultVM<string>> ObterQRCodePix(string idTransacao)
         {
             return await ExecuteGetAsync<string>($"/{idTransacao}/qrcode");

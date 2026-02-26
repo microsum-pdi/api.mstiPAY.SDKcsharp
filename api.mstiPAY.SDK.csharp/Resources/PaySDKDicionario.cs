@@ -1,7 +1,7 @@
 ﻿using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using System.Runtime.InteropServices;
 
-namespace api.mstiPAY.SDK.csharp.Resources
+namespace api.mstiPAY.SDKcsharp.Resources
 {
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
@@ -130,6 +130,24 @@ namespace api.mstiPAY.SDK.csharp.Resources
 
         #region Mensagens da validação das operações de geração de boletos do banco do brasil
         public const string BoletoBancoDoBrasilFalhaNaAutenticação = "Erro na autenticação com a API do Banco do Brasil. verifique as configurações de integração com a API do BB";
+        #endregion
+
+        #region Mensagens da validação das operações de geração de PIX
+        public const string TransacaoPixNaoEncontrada = "Não foi possível encontrar uma transação PIX através do IdTransação fornecido";
+        public const string TransacaoPixIdFaturaNaoEncontrada = "Não foi possível encontrar uma transação PIX através do IdFatura fornecido";
+        #endregion
+
+        #region Mensagens da validação das operações de geração de TEF
+        public const string TransacaoTEFNaoEncontrada = "Não foi possível encontrar uma transação TEF através do IdTransação fornecido";
+        public const string TransacaoTEFIdFaturaNaoEncontrada = "Não foi possível encontrar uma transação TEF através do IdFatura fornecido";
+        public const string TransacaoTEFJaEstaCancelada = "Transação TEF já está CANCELADA na AMIPay";
+                
+        public const string TransacaoTEFVM_Sistema = "Necessário informar um sistema válido (Elgin, PayGo...)";
+        public const string TransacaoTEFVM_Tipo = "Necessário informar um tipo válido (Debito, Credito ou Pix)";
+        public const string TransacaoTEFVM_Situacao = "Necessário informar uma situacao válida (Autorizada, Cancelada...)";
+        public const string TransacaoTEFVM_Data = "Necessário informar uma Data no formato (yyyy-MM-dd)";
+        public const string TransacaoTEFVM_Valor = "O valor da transação deve ser informado. (Sem pontos ou vírgulas os dois últimos números representam as casas decimais)";
+        public const string TransacaoTEFVM_IdFatura = "Necessário informar o Id da Fatura";
         #endregion
     }
 }

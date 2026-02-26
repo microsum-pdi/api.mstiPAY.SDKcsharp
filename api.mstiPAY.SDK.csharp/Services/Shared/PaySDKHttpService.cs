@@ -1,7 +1,7 @@
 using api.mstiEFD.SDK.csharp.Extensions;
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
-using api.mstiPAY.SDK.csharp.Resources;
+using api.mstiPAY.SDKcsharp.Resources;
 using Newtonsoft.Json;
 using System;
 using System.Net.Http;

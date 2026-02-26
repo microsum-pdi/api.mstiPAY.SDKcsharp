@@ -6,8 +6,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
     /// <summary>
     /// Identificação do Ambiente
     /// 
-    /// <para>1 - Produção</para> 
-    /// <para>2 - Homologação</para> 
+    /// <para>0 - Produção</para> 
+    /// <para>1 - Homologação</para> 
     ///</summary>
     [ComVisible(true)]
     public enum EPaySDKTipoAmbiente

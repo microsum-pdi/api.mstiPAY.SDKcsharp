@@ -1,6 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
-using api.mstiPAY.SDK.csharp.Resources;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Resources;
 using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels

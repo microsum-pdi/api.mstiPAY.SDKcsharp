@@ -3,31 +3,29 @@ using System.Xml.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace api.mstiPAY.SDK.csharp.Entidades.Enums
+namespace api.mstiPAY.SDKcsharp.Entidades.Enums
 {
     [JsonConverter(typeof(StringEnumConverter))]
     public enum  EPaySDKFinanceira
     {
         /// 1 = Elgin
-        [XmlEnum("ELGIN")]
-        [EnumMember(Value = "ELGIN")]
-        ELGIN = 1,
+        [XmlEnum("Elgin")]
+        [EnumMember(Value = "Elgin")]
+        Elgin = 1,
 
+        /// 2 = SiTef
+        [XmlEnum("SiTef")]
+        [EnumMember(Value = "SiTef")]
+        SiTef = 2,
 
-        /// 2 = Sitef
-        [XmlEnum("SITEF")]
-        [EnumMember(Value = "SITEF")]
-        SITEF = 2,
-
-
-        /// 3 = CAPPTA
-        [XmlEnum("CAPPTA")]
-        [EnumMember(Value = "CAPPTA")]
-        CAPPTA = 3,
+        /// 3 = Cappta
+        [XmlEnum("Cappta")]
+        [EnumMember(Value = "Cappta")]
+        Cappta = 3,
 
         /// 4 = PayGo
-        [XmlEnum("PAYGO")]
-        [EnumMember(Value = "PAYGO")]
-        PAYGO = 4,
+        [XmlEnum("PayGo")]
+        [EnumMember(Value = "PayGo")]
+        PayGo = 4,
     }
 }
