@@ -14,7 +14,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
 {
     public class PaySDKPixService : PaySDKHttpService, IPaySDKPixService
     {
-        private const string URL_ENDPOINT = "/api/pay/pix";
+        private const string URL_ENDPOINT = "/pay/api/pix";
 
         public PaySDKPixService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {

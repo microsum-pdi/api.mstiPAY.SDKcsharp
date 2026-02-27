@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
 {
     public class PaySDKBoletoPagamentoService : PaySDKHttpService, IPaySDKBoletoPagamentoService
     {
-        private const string URL_ENDPOINT = "/api/pay/boleto-pagamento";
+        private const string URL_ENDPOINT = "/pay/api/boleto-pagamento";
 
         public PaySDKBoletoPagamentoService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {

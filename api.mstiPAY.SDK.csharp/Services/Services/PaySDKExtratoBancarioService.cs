@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
 {
     public class PaySDKExtratoBancarioService : PaySDKHttpService, IPaySDKExtratoBancarioService
     {
-        private const string URL_ENDPOINT = "/api/pay/extrato-bancario";
+        private const string URL_ENDPOINT = "/pay/api/extrato-bancario";
 
         public PaySDKExtratoBancarioService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {

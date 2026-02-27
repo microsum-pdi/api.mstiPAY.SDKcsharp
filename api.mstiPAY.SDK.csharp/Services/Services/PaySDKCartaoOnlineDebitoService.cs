@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKCartaoOnlineDebitoService : PaySDKHttpService, IPaySDKCartaoOnlineDebitoService
     {
-        private const string URL_ENDPOINT = "/api/pay/cartao/online/debito";
+        private const string URL_ENDPOINT = "/pay/api/cartao/online/debito";
 
         public PaySDKCartaoOnlineDebitoService(PaySDKConfigAmbiente ambienteSDK): base(ambienteSDK)
         {

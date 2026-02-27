@@ -15,7 +15,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
     public class PaySDKAcessoriosService : PaySDKHttpService, IPaySDKAcessoriosService
     {
         public readonly PaySDKConfigAmbiente Ambiente;
-        private const string URL_ENDPOINT = "/api/pay/accessorios";
+        private const string URL_ENDPOINT = "/pay/api/accessorios";
 
         public PaySDKAcessoriosService(PaySDKConfigAmbiente ambiente): base(ambiente)
         {
