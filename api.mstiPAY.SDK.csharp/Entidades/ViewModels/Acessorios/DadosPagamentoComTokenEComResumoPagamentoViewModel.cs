@@ -3,6 +3,7 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.TEF;
 using System.Runtime.InteropServices;
 
 namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
@@ -45,5 +46,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoDebitoOnline { get; set; }
 
         public PaySDKPixRespostaTransacaoVM Pix { get; set; }
+
+        public PaySDKTEFRespostaTransacaoVM TEF { get; set; }
     }
 }

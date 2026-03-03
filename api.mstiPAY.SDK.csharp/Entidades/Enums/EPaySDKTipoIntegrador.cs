@@ -98,8 +98,8 @@ namespace api.mstiPAY.SDK.csharp.Entidades.Enums
         /// Recebimento via TEF, utilizando a aplicação ELGIN TEF HUB
         /// <para>https://elgindevelopercommunity.github.io/group__g14.html</para>
         /// </summary>
-        [JsonProperty(PropertyName = "Elgin_Tef_Hub")]
-        Elgin_Tef_Hub,
+        [JsonProperty(PropertyName = "Elgin_TEF_Hub")]
+        Elgin_TEF_Hub,
 
         #endregion
     }

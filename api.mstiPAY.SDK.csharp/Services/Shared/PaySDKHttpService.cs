@@ -1,6 +1,7 @@
 using api.mstiEFD.SDK.csharp.Extensions;
 using api.mstiPAY.SDK.csharp.Entidades.Enums;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Extensions;
 using api.mstiPAY.SDKcsharp.Resources;
 using Newtonsoft.Json;
 using System;
@@ -45,6 +46,27 @@ namespace api.mstiPAY.SDK.csharp.Services.Shared
         {
             ConfigHeaderUrlRequest();
             return await _httpClient.GetAsync(url);
+        }
+
+        protected async Task<IPaySDKResultVM<T>> ExecuteGetPadrao<T>(string url)
+        {
+            try
+            {
+                HttpResponseMessage response = await ExecutaGet(url);
+
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<T>>(await response.Content.ReadAsStringAsync());
+
+                if (resposta == null)
+                    return GetResultVMFalhaConexaoAPI<T>();
+
+                return resposta;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET."
+                     + "\nUrl: " + url
+                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
+            }
         }
 
         protected async Task<HttpResponseMessage> PutAsync<T>(T data, string url)

@@ -56,7 +56,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <param name="intervalo">Define quantos registros deve ser ignorado para que então selecione o limite definido.</param>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> GetAll(int limite = 100, int intervalo = 0)
         {
-            return await ExecutaRequisicaoGetAsync($"?limit={limite}&skip={intervalo}");
+            return await ExecuteGetPadrao<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}?limit={limite}&skip={intervalo}");
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacao(string idTransacao)
         {
-            return await ExecutaRequisicaoGetAsync($"/{idTransacao}");
+            return await ExecuteGetPadrao<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}");
         }
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idFatura)
         {
-            return await ExecutaRequisicaoGetAsync($"/fatura/{idFatura}");
+            return await ExecuteGetPadrao<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/fatura/{idFatura}");
         }
 
         /// <summary>
@@ -86,34 +86,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados das transações vinculada à integradora informada.</returns>
         public async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> PesquisaTransacaoAmbienteProcessamento(string idTransacao)
         {
-            return await ExecutaRequisicaoGetAsync($"/integradora/{idTransacao}");
-        }
-
-        #endregion
-
-        #region FUNÇÕES AUXILIARES
-
-        private async Task<IPaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>> ExecutaRequisicaoGetAsync(string path)
-        {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + path;
-
-            try
-            {
-                HttpResponseMessage response = await ExecutaGet(url);
-
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTransacaoCartaoOnlineRespostaViewModel>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<PaySDKTransacaoCartaoOnlineRespostaViewModel>();
-
-                return resposta;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET."
-                     + "\nUrl: " + url
-                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
-            }
+            return await ExecuteGetPadrao<PaySDKTransacaoCartaoOnlineRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/integradora/{idTransacao}");
         }
 
         #endregion

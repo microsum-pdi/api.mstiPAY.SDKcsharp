@@ -12,12 +12,10 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKConfiguracoesService : PaySDKHttpService, IPaySDKConfiguracoesService
     {
-        private readonly PaySDKConfigAmbiente ambienteSDK;
         private const string URL_ENDPOINT = "/pay/api/config";
 
-        public PaySDKConfiguracoesService(PaySDKConfigAmbiente ambienteSDK):base(ambienteSDK)
+        public PaySDKConfiguracoesService(PaySDKConfigAmbiente ambienteSDK) : base(ambienteSDK)
         {
-            this.ambienteSDK = ambienteSDK;
         }
 
         /// <summary>

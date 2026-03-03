@@ -87,7 +87,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0)
         {
-            return await ExecuteGetAsync<PaySDKBoletoRespostaViewModel>(URL_ENDPOINT + $"?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}");
+            return await ExecuteGetPadrao<PaySDKBoletoRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}?ambiente={ambiente}&situacao={situacao}&limit={limite}&skip={intervalo}");
         }
 
         /// <summary>
@@ -125,7 +125,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobranca(string idTransacao)
         {
-            return await ExecuteGetAsync<PaySDKBoletoRespostaViewModel>(URL_ENDPOINT + $"/{idTransacao}");
+            return await ExecuteGetPadrao<PaySDKBoletoRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}");
         }
         
         /// /// <summary>
@@ -135,7 +135,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterTransacaoPeloNumeroDaFatura(string idFatura)
         {
-            return await ExecuteGetAsync<PaySDKBoletoRespostaViewModel>(URL_ENDPOINT + $"/fatura/{idFatura}");
+            return await ExecuteGetPadrao<PaySDKBoletoRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/fatura/{idFatura}");
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados da transação na integradora.</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoRespostaViewModel>> ObterCobrancaAmbienteProcessamento(string idTransacao)
         {
-            return await ExecuteGetAsync<PaySDKBoletoRespostaViewModel>(URL_ENDPOINT + $"/{idTransacao}/integradora");
+            return await ExecuteGetPadrao<PaySDKBoletoRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}/integradora");
         }
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVm com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
         public async Task<IPaySDKResultVM<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>> ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco)
         {
-            return await ExecuteGetAsync<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>(URL_ENDPOINT + $"/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
+            return await ExecuteGetPadrao<PaySDKRetornoConsultaBoletosCobrancaResumidoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/integradora?ambiente={ambiente}&situacao={situacao}&banco={banco}");
         }
 
         /// <summary>
@@ -180,7 +180,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>O relatório completo com as possíveis alterações de situação de cada título cobrança</returns>
         public async Task<IPaySDKResultVM<PaySDKBoletoConciliacaoRespostaViewModel>> ConciliarBoletosPendentesSync()
         {
-            return await ExecuteGetAsync<PaySDKBoletoConciliacaoRespostaViewModel>("/pay/api/conciliar/boleto-cobranca/sinc");
+            return await ExecuteGetPadrao<PaySDKBoletoConciliacaoRespostaViewModel>($"{ambienteSDK.URL.TrimEnd('/')}/pay/api/conciliar/boleto-cobranca/sinc");
         }
 
         /// <summary>
@@ -203,7 +203,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>httpStatusCode 200 (ok)</returns>
         public async Task<IPaySDKResultVM<string>> ConciliarBoletosPendentesAsync()
         {
-            return await ExecuteGetAsync<string>("/pay/api/conciliar/boleto-cobranca/async");
+            return await ExecuteGetPadrao<string>($"{ambienteSDK.URL.TrimEnd('/')}/pay/api/conciliar/boleto-cobranca/async");
         }
 
         #endregion
@@ -217,7 +217,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o HTML da transação.</returns>
         public async Task<IPaySDKResultVM<string>> GerarBoletoEmHtml(string idTransacao)
         {
-            return await ExecuteGetAsync<string>(URL_ENDPOINT + $"/{idTransacao}/html");
+            return await ExecuteGetPadrao<string>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}/html");
         }
 
         /// <summary>
@@ -227,34 +227,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com o PDF da transação.</returns>
         public async Task<IPaySDKResultVM<string>> GerarBoletoEmPdf(string idTransacao)
         {
-            return await ExecuteGetAsync<string>(URL_ENDPOINT + $"/{idTransacao}/pdf");
-        }
-
-        #endregion
-
-        #region FUNÇÕES AUXILIARES
-
-        private async Task<IPaySDKResultVM<T>> ExecuteGetAsync<T>(string endpoint)
-        {
-            string url = ambienteSDK.URL.TrimEnd('/') + endpoint;
-
-            try
-            {
-                HttpResponseMessage response = await ExecutaGet(url);
-
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<T>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<T>();
-
-                return resposta;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao realizar requisição GET."
-                     + "\nUrl: " + url
-                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
-            }
+            return await ExecuteGetPadrao<string>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}/pdf");
         }
 
         #endregion

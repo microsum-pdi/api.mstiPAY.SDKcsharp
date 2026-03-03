@@ -14,13 +14,10 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKAcessoriosService : PaySDKHttpService, IPaySDKAcessoriosService
     {
-        public readonly PaySDKConfigAmbiente Ambiente;
         private const string URL_ENDPOINT = "/pay/api/accessorios";
 
         public PaySDKAcessoriosService(PaySDKConfigAmbiente ambiente): base(ambiente)
         {
-            ValidaAmbiente(ambiente);
-            Ambiente = ambiente;
         }
 
         /// <summary>
@@ -92,25 +89,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados de pagamento.</returns>
         public async Task<IPaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>> ObterPagamentoPeloIdDaFatura(string idfatura)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + "/linkdepagamento/" + idfatura;
-
-            try
-            {
-                HttpResponseMessage response = await ExecutaGet(url);
-
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<DadosPagamentoComTokenEComResumoPagamentoViewModel>();
-
-                return resposta;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao obter pagamento pelo Id da Fatura."
-                     + "\nUrl: " + url
-                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
-            }
+            return await ExecuteGetPadrao<DadosPagamentoComTokenEComResumoPagamentoViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkdepagamento/{idfatura}");
         }
     }
 }
