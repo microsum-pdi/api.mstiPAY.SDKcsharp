@@ -11,7 +11,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPixRespostaTransacaoVM
+    public class PaySDKPixsRespostaTransacaoVM
     {
         /// <summary>
         /// Número unico da transação gerado pela API, 
@@ -44,7 +44,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
         /// </summary>
         [JsonProperty(Order = 3)]
         [BsonRepresentation(BsonType.String)]
-        public EPaySDKTipoTransacaoPix TipoTransacaoPix { get; set; }
+        public EPaySDKTipoTransacaoPIX TipoTransacaoPix { get; set; }
 
         /// <summary>
         /// Status da Transação Pix:
@@ -55,7 +55,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
         /// </summary>
         [BsonRepresentation(BsonType.String)]
         [JsonProperty(Order = 4)]
-        public EPaySDKSituacaoTransacaoPix Situacao { get; set; }
+        public EPaySDKSituacaoTransacaoPIX Situacao { get; set; }
 
         /// <summary>
         /// Indica o momento em que foi criada a cobrança.

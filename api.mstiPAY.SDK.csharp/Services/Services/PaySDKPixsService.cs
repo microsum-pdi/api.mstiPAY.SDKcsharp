@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
 {
-    public class PaySDKPixService : PaySDKHttpService, IPaySDKPixService
+    public class PaySDKPixsService : PaySDKHttpService, IPaySDKPixsService
     {
         private const string URL_ENDPOINT = "/pay/api/pix";
 
-        public PaySDKPixService(PaySDKConfigAmbiente ambiente) : base(ambiente)
+        public PaySDKPixsService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
         }
 
@@ -27,7 +27,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// </summary>
         /// <param name="transacaoPix">Dados necessários para gerar a Transação Pix.</param>
         /// <returns>ResultVM com o dados gerados da operação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> GerarCobrancaImediata(PaySDKPixImediatoCriarTransacaoVM transacaoPix)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaTransacaoVM>> GerarCobrancaImediata(PaySDKPixsImediatoCriarTransacaoVM transacaoPix)
         {
             string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + "/imediato";
 
@@ -35,10 +35,10 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             {
                 HttpResponseMessage response = await PostAsync(transacaoPix, url);
                 
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPixRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPixsRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<PaySDKPixRespostaTransacaoVM>();
+                    return GetResultVMFalhaConexaoAPI<PaySDKPixsRespostaTransacaoVM>();
 
                 return resposta;
             }
@@ -55,7 +55,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// </summary>
         /// <param name="transacaoPix">Dados necessários para gerar a Transação Pix.</param>
         /// <returns>ResultVM com o dados gerados da operação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> GerarCobrancaComVencimento(PaySDKPixVencimentoCriarTransacaoVM transacaoPix)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaTransacaoVM>> GerarCobrancaComVencimento(PaySDKPixsVencimentoCriarTransacaoVM transacaoPix)
         {
             string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + "/vencimento";
 
@@ -63,10 +63,10 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
             {
                 HttpResponseMessage response = await PostAsync(transacaoPix, url);
 
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPixRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPixsRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<PaySDKPixRespostaTransacaoVM>();
+                    return GetResultVMFalhaConexaoAPI<PaySDKPixsRespostaTransacaoVM>();
 
                 return resposta;
             }
@@ -83,18 +83,18 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// </summary>
         /// <param name="idTransacao">ID da transação</param>
         /// <returns>ResultVM com o resultado da operação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> BaixarCobranca(string idTransacao)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaTransacaoVM>> BaixarCobranca(string idTransacao)
         {
             string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + $"/{idTransacao}";
 
             try
             {
-                HttpResponseMessage response = await PutAsync(new PaySDKPixRespostaTransacaoVM(), url);
+                HttpResponseMessage response = await PutAsync(new PaySDKPixsRespostaTransacaoVM(), url);
 
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPixRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKPixsRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<PaySDKPixRespostaTransacaoVM>();
+                    return GetResultVMFalhaConexaoAPI<PaySDKPixsRespostaTransacaoVM>();
 
                 return resposta;
             }
@@ -111,9 +111,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// </summary>
         /// <param name="idTransacao">ID da transação.</param>
         /// <returns>ResultVM com os dados da transação.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTransacao(string idTransacao)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaTransacaoVM>> ObterTransacao(string idTransacao)
         {
-            return await ExecuteGetPadrao<PaySDKPixRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}");
+            return await ExecuteGetPadrao<PaySDKPixsRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}");
         }
 
         /// <summary>
@@ -121,9 +121,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// </summary>
         /// <param name="idFatura">ID da fatura desejada.</param>
         /// <returns>ResultVM com os dados da fatura solicitada.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTransacaoPeloNumeroDaFatura(string idFatura)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaTransacaoVM>> ObterTransacaoPeloNumeroDaFatura(string idFatura)
         {
-            return await ExecuteGetPadrao<PaySDKPixRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/fatura/{idFatura}");
+            return await ExecuteGetPadrao<PaySDKPixsRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/fatura/{idFatura}");
         }
 
         /// <summary>
@@ -135,9 +135,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <param name="limit">Define o limite de registros retornados por requisição. (default: 100)</param>
         /// <param name="skip">Define quantos registros ignorar para que então o limite seja aplicado. (default: 0)</param>
         /// <returns>ResultVM com a lista de transações relacionada aos parâmetros fornecidos.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTodasAsTransacoes(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoTransacaoPix? situacao, EPaySDKTipoTransacaoPix? tipoTransacao, int limit = 100, int skip = 0)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaTransacaoVM>> ObterTodasAsTransacoes(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKTipoTransacaoPIX? tipoTransacao, int limit = 100, int skip = 0)
         {
-            return await ExecuteGetPadrao<PaySDKPixRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}?ambiente={ambiente}&situacao={situacao}&tipoTransacao={tipoTransacao}&limit={limit}&skip={skip}");
+            return await ExecuteGetPadrao<PaySDKPixsRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}?ambiente={ambiente}&situacao={situacao}&tipoTransacao={tipoTransacao}&limit={limit}&skip={skip}");
         }
 
         /// <summary>
@@ -145,9 +145,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// </summary>
         /// <param name="idTransacao">Identificador da trasação.</param>
         /// <returns>ResultVM com os dados da transação efetuada com integradora selecionada.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string idTransacao)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaTransacaoVM>> ObterTransacaoAmbienteProcessamento(string idTransacao)
         {
-            return await ExecuteGetPadrao<PaySDKPixRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}/integradora");
+            return await ExecuteGetPadrao<PaySDKPixsRespostaTransacaoVM>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/{idTransacao}/integradora");
         }
 
         /// <summary>
@@ -160,9 +160,9 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
         /// <param name="dataInicio">Data inicial da pesquisa. Intervalo máximo: 5 dias. (Formato: yyyy-MM-dd)</param>
         /// <param name="dataFim">Data final da pesquisa. Intervalo máximo: 5 dias. (Formato: yyyy-MM-dd)</param>
         /// <returns>ResultVM com uma lista com os dados das transações relacionadas aos critérios fornecidos.</returns>
-        public async Task<IPaySDKResultVM<PaySDKPixRespostaConsultaTransacoesResumido>> ObterTodasAsTransacoesAmbienteProcessamento(EPaySDKTipoAmbiente ambiente, EPaySDKTipoTransacaoPix tipoTransacao, EPaySDKSituacaoTransacaoPix? situacao, EPaySDKBancoIntegrador banco, DateTime dataInicio, DateTime dataFim)
+        public async Task<IPaySDKResultVM<PaySDKPixsRespostaConsultaTransacoesResumido>> ObterTodasAsTransacoesAmbienteProcessamento(EPaySDKTipoAmbiente ambiente, EPaySDKTipoTransacaoPIX tipoTransacao, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKBancoIntegrador banco, DateTime dataInicio, DateTime dataFim)
         {
-            return await ExecuteGetPadrao<PaySDKPixRespostaConsultaTransacoesResumido>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/integradora?ambiente={ambiente}&tipoTransacao={tipoTransacao}&situacao={situacao}&banco={banco}&dataInicio={dataInicio}&dataFim={dataFim}");
+            return await ExecuteGetPadrao<PaySDKPixsRespostaConsultaTransacoesResumido>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/integradora?ambiente={ambiente}&tipoTransacao={tipoTransacao}&situacao={situacao}&banco={banco}&dataInicio={dataInicio}&dataFim={dataFim}");
         }
 
         /// <summary>

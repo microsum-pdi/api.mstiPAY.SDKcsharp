@@ -12,7 +12,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.Enums
     /// <para>CanceladaPagador</para>
     /// </summary>
     [ComVisible(true)]
-    public enum EPaySDKSituacaoTransacaoPix
+    public enum EPaySDKSituacaoTransacaoPIX
     {
         /// <summary>
         /// Ativa

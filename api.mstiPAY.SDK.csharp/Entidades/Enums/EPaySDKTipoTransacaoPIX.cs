@@ -11,7 +11,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.Enums
     /// 
     /// </summary>
     [ComVisible(true)]
-    public enum EPaySDKTipoTransacaoPix
+    public enum EPaySDKTipoTransacaoPIX
     {
         /// <summary>
         /// 1 = Imediata

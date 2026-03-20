@@ -99,13 +99,13 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// Operações relacionadas a Transações Pix
         /// </summary>
         /// <returns>Instância do serviço de Transações Pix.</returns>
-        public IPaySDKPixService PAYSDKPixService()
+        public IPaySDKPixsService PAYSDKPixService()
         {
             // # Valida configurações de ambiente
             if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
                 throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
 
-            return new PaySDKPixService(ambienteSDK);
+            return new PaySDKPixsService(ambienteSDK);
         }
     }
 }

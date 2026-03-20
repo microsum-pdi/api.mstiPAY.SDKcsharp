@@ -45,6 +45,6 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// Operações relacionadas a Transações Pix
         /// </summary>
         /// <returns>Instância do serviço de Transações Pix.</returns>
-        IPaySDKPixService PAYSDKPixService();
+        IPaySDKPixsService PAYSDKPixService();
     }
 }
