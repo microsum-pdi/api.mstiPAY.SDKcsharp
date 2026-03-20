@@ -66,7 +66,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPixsVencimentoCriarTransacaoVM : PaySDKPixsBaseCriarTransacaoVM
+    public class PaySDKPixVencimentoCriarTransacaoVM : PaySDKPixBaseCriarTransacaoVM
     {
         /// <summary>
         /// Data de vencimento da cobrança. A cobrança pode ser honrada até esse dia, inclusive, em qualquer horário do dia.

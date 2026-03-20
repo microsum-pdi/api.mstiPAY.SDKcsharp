@@ -29,7 +29,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPixsImediatoCriarTransacaoVM : PaySDKPixsBaseCriarTransacaoVM
+    public class PaySDKPixImediatoCriarTransacaoVM : PaySDKPixBaseCriarTransacaoVM
     {
         /// <summary>
         /// Tempo de vida da cobrança imediata, especificado em segundos a partir da data de criação.

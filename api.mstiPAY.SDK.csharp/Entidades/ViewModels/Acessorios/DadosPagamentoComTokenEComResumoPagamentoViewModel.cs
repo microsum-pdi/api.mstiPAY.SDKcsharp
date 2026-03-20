@@ -24,7 +24,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
             PaySDKBoletoRespostaViewModel boleto = null,
             PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoCreditoOnline = null,
             PaySDKTransacaoCartaoOnlineRespostaViewModel pagamentoDebitoOnline = null,
-            PaySDKPixsRespostaTransacaoVM pix = null
+            PaySDKPixRespostaTransacaoVM pix = null
             )
             : base(ambiente, pagador, fatura, opcoes)
         {
@@ -45,7 +45,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
         
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoDebitoOnline { get; set; }
 
-        public PaySDKPixsRespostaTransacaoVM Pix { get; set; }
+        public PaySDKPixRespostaTransacaoVM Pix { get; set; }
 
         public PaySDKTEFRespostaTransacaoVM TEF { get; set; }
     }

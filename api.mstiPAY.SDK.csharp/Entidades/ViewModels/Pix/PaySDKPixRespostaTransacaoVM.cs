@@ -11,7 +11,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPixsRespostaTransacaoVM
+    public class PaySDKPixRespostaTransacaoVM
     {
         /// <summary>
         /// Número unico da transação gerado pela API, 

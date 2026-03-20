@@ -6,7 +6,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPixsRespostaConsultaTransacoesResumido
+    public class PaySDKPixRespostaConsultaTransacoesResumido
     {
         /// <summary>
         /// O campo txid determina o identificador da transação.
