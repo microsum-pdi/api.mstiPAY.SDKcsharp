@@ -43,12 +43,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             const int MAX_LIMITE_VALOR = 10000;
             const int MIN_LIMITE_VALOR = 0;
 
-            if (!int.TryParse(Juro.Porcentagem, out int juroOut) || juroOut < MIN_LIMITE_VALOR || juroOut > MAX_LIMITE_VALOR)
+            if (!int.TryParse(Juro?.Porcentagem, out int juroOut) || juroOut < MIN_LIMITE_VALOR || juroOut > MAX_LIMITE_VALOR)
             {
                 AddNotification("Opcoes.Juro: " + PaySDKDicionario.LinkDePagamentoOpcoesPercentualJuroInvalido);
             }
 
-            if (!int.TryParse(Multa.Porcentagem, out int multaOut) || multaOut < MIN_LIMITE_VALOR || multaOut > MAX_LIMITE_VALOR)
+            if (!int.TryParse(Multa?.Porcentagem, out int multaOut) || multaOut < MIN_LIMITE_VALOR || multaOut > MAX_LIMITE_VALOR)
             {
                 AddNotification("Opcoes.Multa: " + PaySDKDicionario.LinkDePagamentoOpcoesPercentualMultaInvalido);
             }

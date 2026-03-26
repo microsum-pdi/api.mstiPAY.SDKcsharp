@@ -31,6 +31,7 @@ namespace api.mstiPAY.SDKcsharp.Resources
         public const string LinkDePagamentoOpcoesTiposMaisDeUmTipoBoleto = @"A lista de tipos de pagamento contém múltiplos tipos para boleto/cobrança. Apenas um é permitido.";
         public const string LinkDePagamentoOpcoesTiposMaisDeUmTipoCartao = @"A lista de tipos de pagamento contém múltiplos tipos para Cartão. Apenas um é permitido.";
         public const string LinkDePagamentoOpcoesTiposMaisDeUmTipoPix = @"A lista de tipos de pagamento contém múltiplos tipos para Pix. Apenas um é permitido.";
+        public const string LinkDePagamentoOpcoesTiposMaisDeUmTipoTEF = @"A lista de tipos de pagamento contém múltiplos tipos para TEF. Apenas um é permitido.";
         public const string LinkDePagamentoOpcoesPercentualJuroInvalido = @" Informe um percentual de juros entre '000' e '100'";
         public const string LinkDePagamentoOpcoesPercentualMultaInvalido = @"Informe um percentual de multa entre '000' e '100'";
 
@@ -139,6 +140,7 @@ namespace api.mstiPAY.SDKcsharp.Resources
 
         #region Mensagens da validação das operações de geração de TEF
         public const string TransacaoTEFNaoEncontrada = "Não foi possível encontrar uma transação TEF através do IdTransação fornecido";
+        public const string TransacaoTEFNSUNaoEncontrado = "Não foi possível encontrar uma transação TEF através do NSU fornecido";
         public const string TransacaoTEFIdFaturaNaoEncontrada = "Não foi possível encontrar uma transação TEF através do IdFatura fornecido";
         public const string TransacaoTEFJaEstaCancelada = "Transação TEF já está CANCELADA na AMIPay";
                 

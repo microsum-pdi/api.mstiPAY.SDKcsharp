@@ -49,7 +49,7 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
 
             try
             {
-                HttpResponseMessage response = await PostAsync(transacaoCancelamentoTEF, url);
+                HttpResponseMessage response = await PutAsync(transacaoCancelamentoTEF, url);
 
                 var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTEFRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
 
@@ -85,8 +85,6 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
                 $"Ambiente={filtroTransacoes.Ambiente}&" +
                 $"TipoOperacao={filtroTransacoes.TipoOperacao}&" +
                 $"Situacao={filtroTransacoes.Situacao}&" +
-                $"DataInicial={filtroTransacoes.DataInicial}&" +
-                $"DataFinal={filtroTransacoes.DataFinal}&" +
                 $"Limit={filtroTransacoes.Limit}&" +
                 $"Skip={filtroTransacoes.Skip}");
         }
