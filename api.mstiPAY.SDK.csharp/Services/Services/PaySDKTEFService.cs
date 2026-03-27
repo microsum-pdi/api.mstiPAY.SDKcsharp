@@ -1,11 +1,7 @@
 ﻿using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services.Shared;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.TEF;
-using api.mstiPAY.SDKcsharp.Extensions;
 using api.mstiPAY.SDKcsharp.Services.Interfaces;
-using Newtonsoft.Json;
-using System;
-using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDKcsharp.Services.Services
@@ -16,54 +12,6 @@ namespace api.mstiPAY.SDKcsharp.Services.Services
 
         public PaySDKTEFService(PaySDKConfigAmbiente ambiente) : base(ambiente)
         {
-        }
-
-        /// <inheritdoc/>
-        public async Task<IPaySDKResultVM<PaySDKTEFRespostaTransacaoVM>> SalvarTransacaoTEF(PaySDKTEFCriarTransacaoVM transacaoTEF)
-        {
-            string url = $"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}";
-
-            try
-            {
-                HttpResponseMessage response = await PostAsync(transacaoTEF, url);
-
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTEFRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<PaySDKTEFRespostaTransacaoVM>();
-
-                return resposta;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao criar Transação TEF."
-                     + "\nUrl: " + url
-                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
-            }
-        }
-
-        /// <inheritdoc/>
-        public async Task<IPaySDKResultVM<PaySDKTEFRespostaTransacaoVM>> SalvarCancelamentoTEF(PaySDKTEFCancelarTransacaoVM transacaoCancelamentoTEF)
-        {
-            string url = $"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/cancelamento";
-
-            try
-            {
-                HttpResponseMessage response = await PutAsync(transacaoCancelamentoTEF, url);
-
-                var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKTEFRespostaTransacaoVM>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                    return GetResultVMFalhaConexaoAPI<PaySDKTEFRespostaTransacaoVM>();
-
-                return resposta;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Erro no serviço do SDK da api.Pay ao enviar os dados de cancelamento da Transação TEF."
-                     + "\nUrl: " + url
-                     + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
-            }
         }
 
         /// <inheritdoc/>

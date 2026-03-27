@@ -172,10 +172,10 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.TEF
             if (!Enum.IsDefined(typeof(EPaySDKFinanceira), Sistema))
                 AddNotification("TransacaoTEF.Sistema: " + PaySDKDicionario.TransacaoTEFVM_Sistema);
 
-            if (!Enum.IsDefined(typeof(EPaySDKTEFTipoOperacao), Tipo))
+            if (!Enum.IsDefined(typeof(EPaySDKTEFTipoOperacao), Tipo) || Tipo == EPaySDKTEFTipoOperacao.Todas)
                 AddNotification("TransacaoTEF.Tipo: " + PaySDKDicionario.TransacaoTEFVM_Tipo);
 
-            if (!Enum.IsDefined(typeof(EPaySDKSituacaoTransacaoTEF), Situacao))
+            if (!Enum.IsDefined(typeof(EPaySDKSituacaoTransacaoTEF), Situacao) || Situacao == EPaySDKSituacaoTransacaoTEF.Todas)
                 AddNotification("TransacaoTEF.Situacao: " + PaySDKDicionario.TransacaoTEFVM_Situacao);
 
             if (!DateTime.TryParseExact(Data, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))

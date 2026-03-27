@@ -7,20 +7,6 @@ namespace api.mstiPAY.SDKcsharp.Services.Interfaces
     public interface IPaySDKTEFService
     {
         /// <summary>
-        /// Salva uma transação realizada via TEF
-        /// </summary>
-        /// <param name="transacaoTEF">Dados da Transação TEF</param>
-        /// <returns>ResultVM com o dados salvos na AMIPay, com o IDTransação preenchido.</returns>
-        Task<IPaySDKResultVM<PaySDKTEFRespostaTransacaoVM>> SalvarTransacaoTEF(PaySDKTEFCriarTransacaoVM transacaoTEF);
-
-        /// <summary>
-        /// Salva uma operação de cancelamento realizada via TEF
-        /// </summary>
-        /// <param name="transacaoCancelamentoTEF">Dados da Transação TEF de cancelamento</param>
-        /// <returns>ResultVM com o dados de cancelamento salvos na AMIPay.</returns>
-        Task<IPaySDKResultVM<PaySDKTEFRespostaTransacaoVM>> SalvarCancelamentoTEF(PaySDKTEFCancelarTransacaoVM transacaoCancelamentoTEF);
-
-        /// <summary>
         /// Retorna os dados da transação TEF salva no banco de dados da "AMIPay"
         /// </summary>
         /// <param name="id">ID da transação.</param>
