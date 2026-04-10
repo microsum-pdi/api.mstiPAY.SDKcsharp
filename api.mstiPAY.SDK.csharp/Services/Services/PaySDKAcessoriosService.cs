@@ -3,6 +3,7 @@ using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Shared;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Acessorios;
 using api.mstiPAY.SDKcsharp.Extensions;
 using Newtonsoft.Json;
 using System;
@@ -14,7 +15,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
 {
     public class PaySDKAcessoriosService : PaySDKHttpService, IPaySDKAcessoriosService
     {
-        private const string URL_ENDPOINT = "/pay/api/accessorios";
+        private const string URL_ENDPOINT = "/pay/api/acessorios";
 
         public PaySDKAcessoriosService(PaySDKConfigAmbiente ambiente): base(ambiente)
         {
@@ -47,7 +48,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
                      + "\nErro: " + ex.PayGetAllInnerExceptionMessages());
             }
         }
-        
+
         /// <summary>
         /// Decodifica a chave de pagamento e retorna as informações para gerar um novo pagamento
         /// </summary>
@@ -90,6 +91,14 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         public async Task<IPaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>> ObterPagamentoPeloIdDaFatura(string idfatura)
         {
             return await ExecuteGetPadrao<DadosPagamentoComTokenEComResumoPagamentoViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkdepagamento/{idfatura}");
+        }
+
+        /// <summary>
+        /// Retorna o link administrativo do checkout com os dados criptogrados da sessão administrativa
+        /// </summary>
+        public async Task<IPaySDKResultVM<PaySDKLinkAdministrativoViewModel>> ObterLinkAdministrativo()
+        {
+            return await ExecuteGetPadrao<PaySDKLinkAdministrativoViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkadministrativo");
         }
     }
 }

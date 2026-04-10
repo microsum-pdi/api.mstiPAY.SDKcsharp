@@ -13,6 +13,7 @@ namespace api.mstiPAY.SDKcsharp.Resources
         public const string FALHA_DE_CONEXAO_API = "Não foi possível conectar-se a API-Pay";
         public const string ChaveCriptografiaNaoConfigurada = "Necessário configurar a chave de criptografia ('Chaves.CriptografiaAESKey') no arquivo 'appsettings.json'";
         public const string ChaveDePagamentoInvalida = "Não foi possível decodificar a chave de pagamento. Chave de pagamento inválida.";
+        public const string LinkAdministrativoInvalido = "Não foi possível decodificar os dados da sessão do link administrativo. Link administrativo inválido.";
 
         public const string NomeClienteInvalido = "O nome do cliente impresso no cartão, deve ser preenchido";
         public const string IdInvalido = @"Deve ser informado um Id de 24 caracteres no padrão hexadecimal (^[a-fA-F0-9]+$)";

@@ -1,5 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Acessorios;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -27,5 +28,10 @@ namespace api.mstiPAY.SDK.csharp.Services.Interfaces
         /// <param name="idfatura">ID da fatura que deseja buscar</param>
         /// <returns>ResultVM com os dados de pagamento.</returns>
         Task<IPaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>> ObterPagamentoPeloIdDaFatura(string idfatura);
+
+        /// <summary>
+        /// Retorna o link administrativo do checkout com os dados criptogrados da sessão administrativa
+        /// </summary>
+        Task<IPaySDKResultVM<PaySDKLinkAdministrativoViewModel>> ObterLinkAdministrativo();
     }
 }
