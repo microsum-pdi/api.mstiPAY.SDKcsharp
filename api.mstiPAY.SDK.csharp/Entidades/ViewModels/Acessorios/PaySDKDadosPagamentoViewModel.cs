@@ -54,12 +54,24 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
     [AutoGuid]
     public class PaySDKDadosPagamentoViewModel : PaySDKNotificavel
     {   
+        /// <summary>
+        /// Ambiente do pagamento 
+        /// </summary>
         public EPaySDKTipoAmbiente Ambiente { get; set; }
        
+        /// <summary>
+        /// Dados do pagador
+        /// </summary>
         public PaySDKDadosPagadorViewModel Pagador { get; set; }
         
+        /// <summary>
+        /// Dados da fatura
+        /// </summary>
         public PaySDKFaturaViewModel Fatura { get; set; }
         
+        /// <summary>
+        /// Opções para pagamento
+        /// </summary>
         public PaySDKPagamentoOpcoesViewModel Opcoes { get; set; }
 
         public PaySDKDadosPagamentoViewModel() { }

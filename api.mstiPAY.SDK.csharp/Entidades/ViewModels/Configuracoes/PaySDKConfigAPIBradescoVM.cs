@@ -79,32 +79,55 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
     [BsonIgnoreExtraElements]
     public class PaySDKConfigAPIBradescoAmbienteVM
     {
+        /// <summary>
+        /// Credencial (ClientKey) para acionar a API Cobrança do Bradesco
+        /// </summary>
         public string ClientKey_API_Cobranca { get; set; }
 
+        /// <summary>
+        /// Credencial secreta (ClientSecret) para acionar a API cobrança do Bradesco 
+        /// </summary>
         public string ClientSecret_API_Cobranca { get; set; }
 
+        /// <summary>
+        /// Credencial (ClientId) para acionar a API Pix do Bradesco
+        /// </summary>
         public string ClientId_API_PIX { get; set; }
 
+        /// <summary>
+        /// Credencial secreta (ClientSecret) para acionar a API Pix do Bradesco
+        /// </summary>
         public string ClientSecret_API_PIX { get; set; }
 
+        /// <summary>
+        /// Credencial (ClientId) para acionar a API Extrato do Bradesco
+        /// </summary>
         public string ClientId_API_Extrato { get; set; }
 
+        /// <summary>
+        /// Credencial secreta (ClientSecret) para acionar a API Extrato do Bradesco
+        /// </summary>
         public string ClientSecret_API_Extrato { get; set; }
 
+        /// <summary> 
+        /// Características do serviço de boleto bancário e como ele deve ser tratado pelo banco 
+        /// </summary>
         public string Carteira { get; set; }
 
         /// <summary>
-        /// Se houver Dígito verificador deve ser Preechido no formato (1111-1)
+        /// Número da agencia do beneficiário.
+        /// <para>Se houver Dígito verificador deve ser Preechido no formato (1111-1)</para>
         /// </summary>
         public string Agencia { get; set; }
 
         /// <summary>
-        /// Se houver DV (Dígito verificador) deve ser Preechido no formato (123456-1)
+        /// Número da conta do beneficiário.
+        /// <para>Se houver DV (Dígito verificador) deve ser Preechido no formato (123456-1)</para>
         /// </summary>
         public string Conta { get; set; }
 
         /// <summary>
-        /// Chave PIX da empresa
+        /// Chave Pix do beneficiário (utilizada nos pagamentos via Pix)
         /// </summary>
         public string ChavePIX { get; set; }
 

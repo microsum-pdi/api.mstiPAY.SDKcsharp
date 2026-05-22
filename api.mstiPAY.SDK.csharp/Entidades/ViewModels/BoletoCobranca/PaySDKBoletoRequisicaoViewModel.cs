@@ -11,20 +11,26 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca
     [AutoGuid]
     public class PaySDKBoletoRequisicaoViewModel : PaySDKNotificavel
     {
+        /// <summary>
+        /// Ambiente da transação
+        /// </summary>
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
+        /// <summary>
+        /// Banco no qual será realizada a transação
+        /// </summary>
         [JsonProperty(Order = 2)]
         public EPaySDKBancoIntegrador Banco { get; set; }
 
         /// <summary>
-        /// Data de emissão do boleto (formato "yyyy-MM-dd").
+        /// Data de emissão do boleto. Formato: "yyyy-MM-dd".
         /// </summary>
         [JsonProperty(Order = 3)]
         public string DataEmissao { get; set; }
 
         /// <summary>
-        /// Data de vencimento do boleto (formato "yyyy-MM-dd").
+        /// Data de vencimento do boleto. Formato: "yyyy-MM-dd".
         /// </summary>
         [JsonProperty(Order = 4)]
         public string DataVencimento { get; set; }
@@ -158,12 +164,21 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca
         [JsonProperty(Order = 20)]
         public PaySDKDescontoBaseShared TerceiroDesconto { get; set; }
 
+        /// <summary>
+        /// Dados de juros
+        /// </summary>
         [JsonProperty(Order = 21)]
         public PaySDKJurosShared JurosMora { get; set; }
 
+        /// <summary>
+        /// Dados de multa
+        /// </summary>
         [JsonProperty(Order = 22)]
         public PaySDKMultaShared Multa { get; set; }
 
+        /// <summary>
+        /// Dados de bonificação
+        /// </summary>
         [JsonProperty(Order = 23)]
         public PaySDKBoletoBonificacao Bonificacao { get; set; }
 

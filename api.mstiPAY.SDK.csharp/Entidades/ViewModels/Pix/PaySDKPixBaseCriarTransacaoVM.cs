@@ -11,9 +11,15 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Pix
     [AutoGuid]
     public abstract class PaySDKPixBaseCriarTransacaoVM : PaySDKNotificavel
     {
+        /// <summary>
+        /// Ambiente da transação
+        /// </summary>
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
+        /// <summary>
+        /// Banco no qual será realizada a transação
+        /// </summary>
         [JsonProperty(Order = 2)]
         public EPaySDKBancoIntegrador Banco { get; set; }
 

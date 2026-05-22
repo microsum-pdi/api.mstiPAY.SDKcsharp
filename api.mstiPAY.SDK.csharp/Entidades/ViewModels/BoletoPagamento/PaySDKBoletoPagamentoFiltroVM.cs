@@ -11,10 +11,16 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoPagamento
     [AutoGuid]
     public class PaySDKBoletoPagamentoFiltroVM
     {
+        /// <summary>
+        /// Filtro por ambiente
+        /// </summary>
         [JsonProperty(Order = 1)]
         [JsonSchemaExtensionData("example", EPaySDKTipoAmbiente.Homologação)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
+        /// <summary>
+        /// Filtro por banco
+        /// </summary>
         [JsonProperty(Order = 2)]
         [JsonSchemaExtensionData("example", EPaySDKBancoIntegrador.BancoBrasil)]
         public EPaySDKBancoIntegrador Banco { get; set; }

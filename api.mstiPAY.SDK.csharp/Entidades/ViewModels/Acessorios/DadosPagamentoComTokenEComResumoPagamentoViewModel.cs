@@ -38,16 +38,34 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
             fatura.AplicaMultaJuros(opcoes);
         }
 
+        /// <summary>
+        /// Token do cliente criptografado
+        /// </summary>
         public string TokenClienteAmiPayCriptografadoAes { get; set; }
 
+        /// <summary>
+        /// Dados do pagamento via boleto
+        /// </summary>
         public PaySDKBoletoRespostaViewModel Boleto { get; set; }
 
+        /// <summary>
+        /// Dados do pagamento via cartão de crédito
+        /// </summary>
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoCreditoOnline { get; set; }
         
+        /// <summary>
+        /// Dados do pagamento via cartão de débito
+        /// </summary>
         public PaySDKTransacaoCartaoOnlineRespostaViewModel PagamentoDebitoOnline { get; set; }
 
+        /// <summary>
+        /// Dados do pagamento via Pix
+        /// </summary>
         public PaySDKPixRespostaTransacaoVM Pix { get; set; }
 
+        /// <summary>
+        /// Dados do pagamento via TEF
+        /// </summary>
         public PaySDKTEFRespostaTransacaoVM TEF { get; set; }
     }
 }

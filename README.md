@@ -1,16 +1,20 @@
 ### Introdução 
 
-PAY-SDK é uma ferramenta projetada para facilitar a integração e interação com a API de pagamento AMI-PAY. Com ela você será capaz de gerar link de pagamentos, consultar status, atualizar, utilizar de variadas formas de pagamento e muito mais.
+PAY-SDK é uma ferramenta projetada para facilitar a integração e interação com a API de pagamento AMI-PAY. Com ela você poderá gerar cobranças, consultar status, atualizar configurações, trabalhar com Pix, TEF, extratos bancários, boletos e transações com cartões online.
 
 ### Overview
 
-A seguir listarei os serviços disponíveis pelo SDK.
+A seguir estão os serviços disponíveis pelo SDK.
 
-- Status de serviço.
-- Gerar links de pagamento.
+- Status do serviço
+- Acessórios de pagamento (links, débitos e faturas)
 - Cartão Online - Crédito
 - Cartão Online - Débito
-- Boleto Bancário
+- Boleto Bancário (cobrança)
+- PIX
+- Extrato Bancário
+- TEF
+- Boletos de pagamento
 
 ---
 
@@ -18,39 +22,37 @@ A seguir listarei os serviços disponíveis pelo SDK.
 
 #### Criando instância de ambiente
 
-Para utilizar os recursos que a API disponibiliza, primeiro deve ser feito a configuração dos dados de conexão.
+Para utilizar os recursos que a API disponibiliza, primeiro configure os dados de conexão.
 
-<strong>TOKEN: </strong> Aqui deve ser informado o token que será utilizado para autenticar sua requsição. Se não for setado um token válido, a API negará sua requisição, retornando o StatusCode - 401 (Não autorizado).
-<strong>URL: </strong> Aqui deve ser informado a URL de para conectar-se a API. <strong>Exemplo: </strong> https://<domínio>/PAY/api.mstiPAY
+<strong>TOKEN:</strong> token usado para autenticar a requisição. Se não for setado um token válido, a API retornará 401 (Não autorizado).
+<strong>URL:</strong> URL para conectar-se à API. <strong>Exemplo:</strong> https://<domínio>/PAY/api.mstiPAY
 
 ```csharp
-
 var configAmbiente = new PaySDKConfigAmbiente(TOKEN, URL);
 ```
 
-Agora temos um objeto de configuração para comunicar com a API-PAY. Próximo passo precisamos informar este objeto no construtor do serviço do SDK.
+Agora temos um objeto de configuração para comunicar com a API-PAY. Em seguida, informe este objeto no construtor do serviço do SDK.
 
 #### Criar instância do serviço
 
-O serviço do SDK é o meio na qual você poderá se comunicar com a API-PAY. O SDK fornece por meio das instâncias, facilidades para você consumir os recursos da API-PAY de forma muito simples, onde é necessário apenas chamar as funções correspondentes à rota desejada, bastando apenas atender aos argumentos solicitados.
+O serviço principal do SDK fornece acesso aos serviços mais usados.
 
 ```csharp
 var service = new PaySDKService(configAmbiente);
 ```
 
-Observando o exemplo acima, nota-se que foi passado como argumento uma variável chamada <strong>"configAmbiente"</strong>, Nele está contido todos os dados necessários para se autenticar e manter a conexão com a API-PAY. 
-
-Feito este processo, você está pronto para utilizar todos os recursos disponíveis pelo SDK.
+> Atenção: `PaySDKService` expõe os serviços principais. Para `PaySDKExtratoBancarioService`, `PaySDKTEFService` e `PaySDKBoletoPagamentoService`, instancie diretamente com `configAmbiente`.
 
 ---
 
-### Acessórios
+### Serviços principais
+
+#### Acessórios
 
 ##### Gera uma lista de links de pagamento (Fatura)
 
 ```csharp
-
-service.PAYSDKAcessoriosService().GerarLinkDePagamento(new List<PaySDKDadosPagamentoViewModel>
+service.PAYSDKAcessoriosService().GerarCobranca(new List<PaySDKDadosPagamentoViewModel>
 {
     new()
     {
@@ -76,7 +78,7 @@ service.PAYSDKAcessoriosService().GerarLinkDePagamento(new List<PaySDKDadosPagam
         Fatura = new()
         {
             IdFatura   = Guid.NewGuid().ToString(),
-            Descricao  = "Fatura gera automaticamente via tests de SDK.",
+            Descricao  = "Fatura gerada automaticamente via tests de SDK.",
             Vencimento = DateTime.Now.AddDays(3).ToString(),
             Valor      = 10000
         },
@@ -87,204 +89,299 @@ service.PAYSDKAcessoriosService().GerarLinkDePagamento(new List<PaySDKDadosPagam
         }
     }
 });
-
 ```
 
 ##### Decodifica a chave de pagamento e retorna as informações para gerar um novo pagamento
 
 ```csharp
-service.PAYSDKAcessoriosService().DecodificaChaveDePagamento(string ChavePagamento);
+service.PAYSDKAcessoriosService().ObterPagamentoPelaChaveDePagamento("ChavePagamento");
 ```
 
-##### Retorna o pagamento, através do id da fatura
+##### Retorna o pagamento através do id da fatura
 
 ```csharp
-service.PAYSDKAcessoriosService().BuscaPagamentoPorIDFatura(string IdFatura);
+service.PAYSDKAcessoriosService().ObterPagamentoPeloIdDaFatura("IdFatura");
+```
+
+##### Retorna o link administrativo do checkout
+
+```csharp
+service.PAYSDKAcessoriosService().ObterLinkAdministrativo();
 ```
 
 ---
 
-### Configurações do Ambiente
+#### Configurações do Ambiente
 
 ##### Retorna as configurações do ambiente da empresa
+
 ```csharp
 service.PAYSDKConfiguracoesAmbienteService().GetConfiguracoes();
 ```
 
 ##### Atualiza as configurações do ambiente da empresa
+
 ```csharp
 service.PAYSDKConfiguracoesAmbienteService().AtualizaConfiguracoes(new PaySDKConfiguracoesViewModel(){...});
 ```
 
 ---
 
-### Status de serviço
+#### Status de serviço
 
-##### Faz uma busca para obter informações sobre API.
+##### Verifica se a API está funcionando
 
 ```csharp
 service.PAYSDKStatusServicoService().HealthCheck();
 ```
+
 ---
 
-### Cartão Online - Débito
+#### Cartão Online - Débito
 
-##### Faz solicitação para criação de uma transação via cartão de débito online
+##### Solicita uma transação via cartão de débito online
 
 ```csharp
 service.PAYSDKCartaoOnlineDebitoService().CriarTransacaoDebito(new PaySDKTransacaoCartaoOnlineRequisicaoViewModel(){...});
 ```
 
-##### Obtem todas as transações efetuadas
+##### Obtém todas as transações efetuadas
 
 ```csharp
 service.PAYSDKCartaoOnlineDebitoService().GetAll();
 ```
 
-##### Retorna o resultado do processamento de uma transação salva no banco de dados da "amiPAY"
+##### Retorna o resultado de uma transação salva no banco de dados da "amiPAY"
 
 ```csharp
-service.PAYSDKCartaoOnlineDebitoService().ObterTransacao(string ID);
+service.PAYSDKCartaoOnlineDebitoService().ObterTransacao("ID");
 ```
 
-##### Pesquisa uma transação através no número da fatura
+##### Pesquisa uma transação pelo número da fatura
 
 ```csharp
-service.PAYSDKCartaoOnlineDebitoService().ObterTransacaoPeloNumeroDaFatura(string IdFatura);
+service.PAYSDKCartaoOnlineDebitoService().ObterTransacaoPeloNumeroDaFatura("IdFatura");
 ```
 
-##### Pesquisa e retorna o resultado do processamento de uma transação no serviço de processamento da transação (API's de terceiros)
+##### Pesquisa a transação no ambiente de processamento
 
 ```csharp
-service.PAYSDKCartaoOnlineDebitoService().PesquisaTransacaoAmbienteProcessamento(string ID);
+service.PAYSDKCartaoOnlineDebitoService().PesquisaTransacaoAmbienteProcessamento("ID");
 ```
 
 ---
 
-### Cartão Online - Crédito
+#### Cartão Online - Crédito
 
-##### Faz solicitação para criação de uma transação via cartão de crédito online
+##### Solicita uma transação via cartão de crédito online
 
 ```csharp
 service.PAYSDKCartaoOnlineCreditoService().CriarTransacaoCredito(new PaySDKTransacaoCartaoOnlineRequisicaoViewModel(){...});
 ```
 
-##### Obtem todas as transações efetuadas
+##### Obtém todas as transações efetuadas
 
 ```csharp
 service.PAYSDKCartaoOnlineCreditoService().GetAll();
 ```
 
-##### Executa a captura do valor da uma transação
+##### Captura o valor de uma transação
 
 ```csharp
-service.PAYSDKCartaoOnlineCreditoService().CapturarTransacao(string ID);
+service.PAYSDKCartaoOnlineCreditoService().CapturarTransacao("ID");
 ```
 
-##### Retorna o resultado do processamento de uma transação salva no banco de dados da "amiPAY"
+##### Retorna o resultado de uma transação salva no banco de dados da "amiPAY"
 
 ```csharp
-service.PAYSDKCartaoOnlineCreditoService().ObterTransacao(string ID);
+service.PAYSDKCartaoOnlineCreditoService().ObterTransacao("ID");
 ```
 
-##### Pesquisa uma transação através no número da fatura
+##### Pesquisa uma transação pelo número da fatura
 
 ```csharp
-service.PAYSDKCartaoOnlineCreditoService().ObterTransacaoPeloNumeroDaFatura(string IdFatura);
+service.PAYSDKCartaoOnlineCreditoService().ObterTransacaoPeloNumeroDaFatura("IdFatura");
 ```
 
-##### Pesquisa e retorna o resultado do processamento de uma transação no serviço de processamento da transação (API's de terceiros)
+##### Pesquisa a transação no ambiente de processamento
 
 ```csharp
-service.PAYSDKCartaoOnlineCreditoService().PesquisaTransacaoAmbienteProcessamento(string ID);
+service.PAYSDKCartaoOnlineCreditoService().PesquisaTransacaoAmbienteProcessamento("ID");
 ```
 
-##### Executa o cancelamento de uma transação
+##### Cancela uma transação
 
 ```csharp
-service.PAYSDKCartaoOnlineCreditoService().CancelarTransacao(string ID);
+service.PAYSDKCartaoOnlineCreditoService().CancelarTransacao("ID");
 ```
 
-##### Tokenizar cartão
+##### Tokeniza um cartão
 
 ```csharp
 service.PAYSDKCartaoOnlineCreditoService().TokenizarCartao(new PaySDKTokenizarCartaoCreditoViewModel(){...});
 ```
+
 ---
 
-### Boleto Bancário
+#### Boleto Bancário
 
 ##### Registra um boleto de cobrança na API do banco selecionado
 
 ```csharp
-service.PAYSDKBoletoBancarioService().GerarCobranca(new PaySDKBoletoRequisicaoViewModel(){...});
+service.PAYSDKBoletoCobrancaService().GerarCobranca(new PaySDKBoletoRequisicaoViewModel(){...});
 ```
 
 ##### Atualiza um boleto de cobrança na API do banco selecionado
 
 ```csharp
-service.PAYSDKBoletoBancarioService().AtualizarCobranca(new PaySDKBoletoAtualizacaoRequisicaoViewModel(){...});
+service.PAYSDKBoletoCobrancaService().AtualizarCobranca(new PaySDKBoletoAtualizacaoRequisicaoViewModel(){...});
 ```
 
-##### Obtem todas as cobranças registradas
+##### Obtém todas as cobranças registradas
 
 ```csharp
-service.PAYSDKBoletoBancarioService().ObterTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0);
+service.PAYSDKBoletoCobrancaService().ObterTodasAsCobrancas(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, int limite = 100, int intervalo = 0);
 ```
 
-##### Executa a baixa/cancelamento de um título de cobrança no ambiente de processamento do boleto
+##### Baixa ou cancela um título de cobrança no ambiente de processamento do boleto
 
 ```csharp
-service.PAYSDKBoletoBancarioService().BaixarCobranca(string id);
+service.PAYSDKBoletoCobrancaService().BaixarCobranca("id");
 ```
 
-##### Retorna o resultado do processamento de um registro de cobrança salvo no banco de dados da "amiPAY"
+##### Retorna o resultado de um registro de cobrança salvo no banco de dados da "amiPAY"
 
 ```csharp
-service.PAYSDKBoletoBancarioService().ObterCobranca(string id);
+service.PAYSDKBoletoCobrancaService().ObterCobranca("id");
 ```
 
-##### Pesquisa um boleto de cobrança através no número da fatura
+##### Pesquisa um boleto pelo número da fatura
 
 ```csharp
-service.PAYSDKBoletoBancarioService().ObterTransacaoPeloNumeroDaFatura(string idfatura);
+service.PAYSDKBoletoCobrancaService().ObterTransacaoPeloNumeroDaFatura("idfatura");
 ```
 
-##### Pesquisa e retorna o resultado do processamento de um registro de cobrança, no serviço de processamento da cobrança (API's de terceiros)
+##### Retorna a cobrança processada pela integradora
 
 ```csharp
-service.PAYSDKBoletoBancarioService().ObterCobrancaAmbienteProcessamento(string id);
+service.PAYSDKBoletoCobrancaService().ObterCobrancaAmbienteProcessamento("id");
 ```
 
-##### Obtem todas as cobranças registradas no serviço de processamento da cobrança (API's de terceiros)
+##### Obtém todas as cobranças no ambiente de processamento da integradora
 
 ```csharp
-service.PAYSDKBoletoBancarioService().ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoBoleto banco);
+service.PAYSDKBoletoCobrancaService().ObterTodasAsCobrancasAmbienteProcessamento(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoBoletoCobranca? situacao, EPaySDKBancoIntegrador banco);
 ```
 
-##### Executa o processo de conciliação de boletos pendentes, de forma síncrona
+##### Concilia boletos pendentes de forma síncrona
 
 ```csharp
-service.PAYSDKBoletoBancarioService().ConciliarBoletosPendentesSync();
+service.PAYSDKBoletoCobrancaService().ConciliarBoletosPendentesSync();
 ```
 
-##### Executa o processo de conciliação de boletos pendentes, de forma assíncrona
+##### Concilia boletos pendentes de forma assíncrona
 
 ```csharp
-service.PAYSDKBoletoBancarioService().ConciliarBoletosPendentesAsync();
+service.PAYSDKBoletoCobrancaService().ConciliarBoletosPendentesAsync();
 ```
 
-##### Gera o boleto em formato html
+##### Gera o boleto em HTML
 
 ```csharp
-service.PAYSDKBoletoBancarioService().GerarBoletoEmHtml(string id);
+service.PAYSDKBoletoCobrancaService().GerarBoletoEmHtml("id");
 ```
 
-##### Gera o boleto em formato pdf
+##### Gera o boleto em PDF
 
 ```csharp
-service.PAYSDKBoletoBancarioService().GerarBoletoEmPdf(string id);
+service.PAYSDKBoletoCobrancaService().GerarBoletoEmPdf("id");
 ```
+
+---
+
+#### PIX
+
+##### Registra uma transação Pix imediata
+
+```csharp
+service.PAYSDKPixService().GerarCobrancaImediata(new PaySDKPixImediatoCriarTransacaoVM(){...});
+```
+
+##### Registra uma transação Pix com vencimento
+
+```csharp
+service.PAYSDKPixService().GerarCobrancaComVencimento(new PaySDKPixVencimentoCriarTransacaoVM(){...});
+```
+
+##### Baixa/cancela uma transação Pix
+
+```csharp
+service.PAYSDKPixService().BaixarCobranca("idTransacao");
+```
+
+##### Retorna uma transação Pix
+
+```csharp
+service.PAYSDKPixService().ObterTransacao("idTransacao");
+```
+
+##### Pesquisa Pix pelo número da fatura
+
+```csharp
+service.PAYSDKPixService().ObterTransacaoPeloNumeroDaFatura("IdFatura");
+```
+
+##### Obtém todas as transações Pix
+
+```csharp
+service.PAYSDKPixService().ObterTodasAsTransacoes(EPaySDKTipoAmbiente? ambiente, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKTipoTransacaoPIX? tipoTransacao, int limit = 100, int skip = 0);
+```
+
+##### Retorna uma transação Pix no ambiente de processamento da integradora
+
+```csharp
+service.PAYSDKPixService().ObterTransacaoAmbienteProcessamento("idTransacao");
+```
+
+##### Obtém transações Pix no ambiente de processamento da integradora
+
+```csharp
+service.PAYSDKPixService().ObterTodasAsTransacoesAmbienteProcessamento(EPaySDKTipoAmbiente ambiente, EPaySDKTipoTransacaoPIX tipoTransacao, EPaySDKSituacaoTransacaoPIX? situacao, EPaySDKBancoIntegrador banco, DateTime dataInicio, DateTime dataFim);
+```
+
+##### Retorna o QR Code da transação Pix em Base64
+
+```csharp
+service.PAYSDKPixService().ObterQRCodePix("idTransacao");
+```
+
+---
+
+### Serviços adicionais do projeto
+
+#### Extrato Bancário
+
+```csharp
+var extratoService = new PaySDKExtratoBancarioService(configAmbiente);
+extratoService.ObterExtratoBancario(new PaySDKExtratoBancarioFiltroVM { ... });
+```
+
+#### TEF
+
+```csharp
+var tefService = new PaySDKTEFService(configAmbiente);
+tefService.ObterTransacao("id");
+tefService.ObterTransacaoPeloNumeroDaFatura("IdFatura");
+tefService.ObterTodasAsTransacoes(new PaySDKFiltroTEFVM { ... });
+```
+
+#### Boletos de Pagamento
+
+```csharp
+var boletoPagamentoService = new PaySDKBoletoPagamentoService(configAmbiente);
+boletoPagamentoService.ObterPagamentos(new PaySDKBoletoPagamentoFiltroVM { ... });
+```
+
 
 
 

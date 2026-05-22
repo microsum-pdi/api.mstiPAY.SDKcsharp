@@ -157,18 +157,39 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         /// </summary>
         public string UrlNotificacaoQuitacao { get; set; }
 
+        /// <summary>
+        /// Configuração da integração com a API ECOMMERCE da Cielo
+        /// </summary>
         public PaySDKConfigCartaoOnlineCielo_API_3_0_VM ConfigCartaoOnlineCielo_API_3_0 { get; set; }
 
+        /// <summary>
+        /// Configuração da integração com as APIs do Banco do Brasil
+        /// </summary>
         public PaySDKConfigAPIBancoDoBrasilVM ConfigAPIBancoDoBrasil { get; set; }
 
+        /// <summary>
+        /// Configuração da integração com as APIs do Bradesco
+        /// </summary>
         public PaySDKConfigAPIBradescoVM ConfigAPIBradesco { get; set; }
 
+        /// <summary>
+        /// Configuração da integração com as APIs do Sicoob
+        /// </summary>
         public PaySDKConfigAPISicoobVM ConfigAPISicoob { get; set; }
 
+        /// <summary>
+        /// Configuração da integração com as APIs do Sicredi
+        /// </summary>
         public PaySDKConfigAPISicrediVM ConfigAPISicredi { get; set; }
 
+        /// <summary>
+        /// Configuração da integração com as APIs do Santander
+        /// </summary>
         public PaySDKConfigAPISantanderVM ConfigAPISantander { get; set; }
 
+        /// <summary>
+        /// Configuração da integração com as APIs do C6Bank
+        /// </summary>
         public PaySDKConfigAPIC6BankVM ConfigAPIC6Bank { get; set; }
 
         [ComVisible(false)]

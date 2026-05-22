@@ -23,12 +23,12 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoPagamento
         public string LinhaDigitavel { get; set; }
 
         /// <summary>
-        /// Data de vencimento (formato "yyyy-MM-dd")
+        /// Data de vencimento. Formato: "yyyy-MM-dd".
         /// </summary>
         public string DataVencimento { get; set; }
 
         /// <summary>
-        /// Data limite de pagamento (formato "yyyy-MM-dd")
+        /// Data limite de pagamento. Formato: "yyyy-MM-dd".
         /// </summary>
         public string DataPagamentoLimite { get; set; }
 
@@ -40,12 +40,12 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoPagamento
         public string Valor { get; set; }
 
         /// <summary>
-        /// Beneficiário original 
+        /// Nome do Beneficiário
         /// </summary>
         public string BeneficiarioNome { get; set; }
 
         /// <summary>
-        /// CPF/CNPJ do beneficiário
+        /// CPF ou CNPJ do beneficiário
         /// </summary>
         public string BeneficiarioNumeroDocumento { get; set; }
     }

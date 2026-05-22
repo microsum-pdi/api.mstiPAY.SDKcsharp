@@ -51,20 +51,44 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 AddNotification("Pagador.Endereç: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoCEP);
         }
 
+        /// <summary>
+        /// Logradouro do endereço
+        /// </summary>
         public string Logradouro { get; set; }
         
+        /// <summary>
+        /// Número do endereço
+        /// </summary>
         public string Numero { get; set; }
         
+        /// <summary>
+        /// Complemento do endereço
+        /// </summary>
         public string Complemento { get; set; }
         
+        /// <summary>
+        /// Bairro do endereço
+        /// </summary>
         public string Bairro { get; set; }
         
+        /// <summary>
+        /// Codigo da cidade do endereço
+        /// </summary>
         public string CidadeCodigo { get; set; }
         
+        /// <summary>
+        /// Descrição da cidade do endereço
+        /// </summary>
         public string CidadeDescricao { get; set; }
         
+        /// <summary>
+        /// Descrição da UF do endereço
+        /// </summary>
         public string UFDescricao { get; set; }
         
+        /// <summary>
+        /// CEP do endereço
+        /// </summary>
         public string CEP { get; set; }
     }
 }

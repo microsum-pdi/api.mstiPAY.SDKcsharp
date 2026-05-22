@@ -13,6 +13,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
     [AutoGuid]
     public abstract class PaySDKCartaoOnlineBaseViewModel : PaySDKNotificavel
     {
+        /// <summary>
+        /// Ambiente da transação
+        /// </summary>
         [JsonProperty(Order = 2)]
         [BsonRepresentation(BsonType.String)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
@@ -55,6 +58,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         [JsonProperty(Order = 8)]
         public string idRequisicao { get; set; }
 
+        /// <summary>
+        /// Dados de cancelamento
+        /// </summary>
         [JsonProperty(Order = 9)]
         public PaySDKTransacaoCartaoOnlineCancelamentoViewModel Cancelamento { get; set; }
     }

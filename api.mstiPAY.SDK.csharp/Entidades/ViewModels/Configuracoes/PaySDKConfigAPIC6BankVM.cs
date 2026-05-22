@@ -26,8 +26,14 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
     [BsonIgnoreExtraElements]
     public class PaySDKConfigAPIC6BankAmbienteVM
     {
+        /// <summary>
+        /// Credencial (ClientId) para acionar as APIs do C6Bank
+        /// </summary>
         public string ClientId { get; set; }
 
+        /// <summary>
+        /// Credencial secreta (ClientSecret) para acionar as APIs do C6Bank
+        /// </summary>
         public string ClientSecret { get; set; }
     }
 }

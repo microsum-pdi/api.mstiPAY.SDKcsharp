@@ -13,8 +13,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
             Fatura = new PaySDKFaturaViewModel();
         }
 
+        /// <summary>
+        /// Dados da fatura vinculada ao link de pagamento
+        /// </summary>
         public PaySDKFaturaViewModel Fatura { get; set; }
 
+        /// <summary>
+        /// Url do checkout com a chave de pagamento criptografada (link de pagamento)
+        /// </summary>
         public string UrlCheckout { get; set; }
     }
 }

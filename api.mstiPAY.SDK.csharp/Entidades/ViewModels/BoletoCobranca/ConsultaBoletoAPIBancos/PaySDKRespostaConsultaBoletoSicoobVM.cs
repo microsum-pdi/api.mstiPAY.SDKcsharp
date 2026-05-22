@@ -255,12 +255,24 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca.ConsultaBole
         /// </summary>
         public int QuantidadeDiasFloat { get; set; }
 
+        /// <summary>
+        /// Dados do pagador
+        /// </summary>
         public PagadorSicoob Pagador { get; set; }
 
+        /// <summary>
+        /// Dados do beneficiário
+        /// </summary>
         public BeneficiarioFinal BeneficiarioFinal { get; set; }
 
+        /// <summary>
+        /// Lista de instruções ao pagador
+        /// </summary>
         public string[] MensagensInstrucao { get; set; }
 
+        /// <summary>
+        /// Lista de histórico do boleto
+        /// </summary>
         public HistoricoBoleto[] ListaHistorico { get; set; }
 
         /// <summary>
@@ -272,6 +284,9 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.BoletoCobranca.ConsultaBole
         [BsonRepresentation(BsonType.String)]
         public ESituacaoBoletoSicoob SituacaoBoleto { get; set; }
 
+        /// <summary>
+        /// Rateio do boleto
+        /// </summary>
         public RateioCredito[] RateioCreditos { get; set; }
 
         /// <summary>

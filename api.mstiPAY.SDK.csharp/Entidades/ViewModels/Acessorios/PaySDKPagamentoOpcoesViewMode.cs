@@ -21,8 +21,14 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// </summary>
         public int Parcelas { get; set; }
 
+        /// <summary>
+        /// Dados de multa
+        /// </summary>
         public DadosPagamentoInputOpcoesMultaVM Multa { get; set; }
 
+        /// <summary>
+        /// Dados de juros
+        /// </summary>
         public DadosPagamentoInputOpcoesJuroVM Juro { get; set; }
 
         public PaySDKPagamentoOpcoesViewModel() { }

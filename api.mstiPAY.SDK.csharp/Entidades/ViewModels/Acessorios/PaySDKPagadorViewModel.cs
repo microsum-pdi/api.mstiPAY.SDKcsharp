@@ -47,14 +47,29 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 AddNotifications(Endereco.Notifications);
         }
 
+        /// <summary>
+        /// Nome do pagador
+        /// </summary>
         public string Nome { get; set; }
 
+        /// <summary>
+        /// CPF ou CNPJ do pagador
+        /// </summary>
         public string CPFCNPJ { get; set; }
         
+        /// <summary>
+        /// Telefone do pagador
+        /// </summary>
         public string Telefone { get; set; }
         
+        /// <summary>
+        /// Email do pagador
+        /// </summary>
         public string Email { get; set; }
         
+        /// <summary>
+        /// Dados de endereço do pagador
+        /// </summary>
         public PaySDKPagadorEnderecoViewModel Endereco { get; set; }
     }
 }

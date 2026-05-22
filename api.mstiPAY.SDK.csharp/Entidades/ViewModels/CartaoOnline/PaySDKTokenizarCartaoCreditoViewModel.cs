@@ -28,6 +28,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
     [AutoGuid]
     public class PaySDKTokenizarCartaoCreditoViewModel : PaySDKNotificavel
     {
+        /// <summary>
+        /// Ambiente da transação
+        /// </summary>
         [JsonProperty(Order = 1)]
         public EPaySDKTipoAmbiente Ambiente { get; set; }
 
@@ -37,6 +40,9 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.CartaoOnline
         [JsonProperty(Order = 2)]
         public EPaySDKCartaoOnlineIntegradora Integradora { get; set; }
 
+        /// <summary>
+        /// Dados do cartão
+        /// </summary>
         [JsonProperty(Order = 3)]
         public PaySDKCartaoCreditoViewModel Cartao { get; set; }
 

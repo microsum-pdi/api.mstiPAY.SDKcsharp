@@ -134,7 +134,7 @@ namespace api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes
         public string Client_secret { get; set; }
 
         /// <summary>
-        /// Chave PIX da empresa
+        /// Chave Pix do beneficiário (utilizada nos pagamentos via Pix)
         /// </summary>
         public string ChavePIX { get; set; }
 
