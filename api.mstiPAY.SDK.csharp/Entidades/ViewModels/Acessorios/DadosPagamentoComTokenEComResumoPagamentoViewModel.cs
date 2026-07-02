@@ -18,6 +18,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
         public DadosPagamentoComTokenEComResumoPagamentoViewModel(
             EPaySDKTipoAmbiente ambiente,
             PaySDKDadosPagadorViewModel pagador,
+            PaySDKDadosRecebedorViewModel recebedor,
             PaySDKFaturaViewModel fatura,
             PaySDKPagamentoOpcoesViewModel opcoes,
             string tokenClienteAmiPayCriptografadoAes,
@@ -27,7 +28,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios
             PaySDKPixRespostaTransacaoVM pix = null, 
             PaySDKTEFRespostaTransacaoVM tef = null
             )
-            : base(ambiente, pagador, fatura, opcoes)
+            : base(ambiente, pagador, recebedor, fatura, opcoes)
         {
             TokenClienteAmiPayCriptografadoAes = tokenClienteAmiPayCriptografadoAes;
             Boleto = boleto;

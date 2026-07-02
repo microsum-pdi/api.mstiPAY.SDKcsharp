@@ -36,22 +36,23 @@ namespace api.mstiPAY.SDKcsharp.Resources
         public const string LinkDePagamentoOpcoesPercentualJuroInvalido = @" Informe um percentual de juros entre '000' e '100'";
         public const string LinkDePagamentoOpcoesPercentualMultaInvalido = @"Informe um percentual de multa entre '000' e '100'";
 
-        //Pagador
-        public const string LinkDePagamentoPagadorNome = @"Nome do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorCPF_CNPJ = @"Deve ser informado um CPF ou CNPJ para o pagador";
-        public const string LinkDePagamentoPagadorTelefone = @"O número do telefone do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEmail = @"O e-mail do pagador deve ser informado";
+        //Pagador/Recebedor 
+        public static string LinkDePagamentoNome(string entidade) => $"Nome do {entidade} deve ser informado";
+        public static string LinkDePagamentoCPF_CNPJ(string entidade) => $"Deve ser informado um CPF ou CNPJ para o {entidade}";
+        public static string LinkDePagamentoTelefone(string entidade) => $"O número do telefone do {entidade} deve ser informado";
+        public static string LinkDePagamentoEmail(string entidade) => $"O e-mail do {entidade} deve ser informado";
 
+        public static string LinkDePagamentoNaoInformado(string entidade) => $"As informações do {entidade} devem ser informadas";
 
-        //Endereço do pagador
-        public const string LinkDePagamentoPagadorEndereco = @"O endereço do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEnderecoLogradouro = @"O logradouro do endereço do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEnderecoNumeroOuComplemento = @"O número ou o complemento do endereço do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEnderecoBairro = @"O bairro do endereço do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEnderecoCidadeCodigo = @"O código da cidade do endereço do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEnderecoCidadeDescricao = @"A descrição da cidade do endereço do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEnderecoUFDescricao = @"A UF do endereço do pagador deve ser informado";
-        public const string LinkDePagamentoPagadorEnderecoCEP = @"O CEP do endereço do pagador deve ser informado";
+        //Endereço do pagador / recebedor 
+        public static string LinkDePagamentoEndereco(string entidade) => $"O endereço do {entidade} deve ser informado";
+        public static string LinkDePagamentoEnderecoLogradouro(string entidade) => $"O logradouro do endereço do {entidade} deve ser informado";
+        public static string LinkDePagamentoEnderecoNumeroOuComplemento(string entidade) => $"O número ou o complemento do endereço do {entidade} deve ser informado";
+        public static string LinkDePagamentoEnderecoBairro(string entidade) => $"O bairro do endereço do {entidade} deve ser informado";
+        public static string LinkDePagamentoEnderecoCidadeCodigo(string entidade) => $"O código da cidade do endereço do {entidade} deve ser informado";
+        public static string LinkDePagamentoEnderecoCidadeDescricao(string entidade) => $"A descrição da cidade do endereço do {entidade} deve ser informada";
+        public static string LinkDePagamentoEnderecoUFDescricao(string entidade) => $"A UF do endereço do <{entidade}> deve ser informada";
+        public static string LinkDePagamentoEnderecoCEP(string entidade) => $"O CEP do endereço do {entidade} deve ser informado";
 
         //Opções
         #endregion
@@ -151,6 +152,7 @@ namespace api.mstiPAY.SDKcsharp.Resources
         public const string TransacaoTEFVM_Data = "Necessário informar uma Data no formato (yyyy-MM-dd)";
         public const string TransacaoTEFVM_Valor = "O valor da transação deve ser informado. (Sem pontos ou vírgulas os dois últimos números representam as casas decimais)";
         public const string TransacaoTEFVM_IdFatura = "Necessário informar o Id da Fatura";
+        
         #endregion
     }
 }

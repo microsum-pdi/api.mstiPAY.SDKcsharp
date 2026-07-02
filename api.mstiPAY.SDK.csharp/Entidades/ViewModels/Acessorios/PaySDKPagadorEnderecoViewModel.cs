@@ -1,5 +1,5 @@
-using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDKcsharp.Resources;
 using System.Runtime.InteropServices;
 
@@ -8,7 +8,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKPagadorEnderecoViewModel : PaySDKNotificavel
+    public class PaySDKPagadorEnderecoViewModel : PaySDKEndereco
     {
         public PaySDKPagadorEnderecoViewModel() { }
 
@@ -29,66 +29,27 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         [ComVisible(false)]
         public override void ExecutaValidacoes()
         {
+            string pagador = "pagador";
             if (string.IsNullOrEmpty(Logradouro))
-                AddNotification("Pagador.Endereço.Logradouro: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoLogradouro);
+                AddNotification("Pagador.Endereço.Logradouro: " + PaySDKDicionario.LinkDePagamentoEnderecoLogradouro(pagador));
 
             if (string.IsNullOrEmpty(Numero) && string.IsNullOrEmpty(Complemento))
-                AddNotification("Pagador.Endereço.Numero/Complemento: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoNumeroOuComplemento);
+                AddNotification("Pagador.Endereço.Numero/Complemento: " + PaySDKDicionario.LinkDePagamentoEnderecoNumeroOuComplemento(pagador));
 
             if (string.IsNullOrEmpty(Bairro))
-                AddNotification("Pagador.Endereço.Bairro: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoBairro);
+                AddNotification("Pagador.Endereço.Bairro: " + PaySDKDicionario.LinkDePagamentoEnderecoBairro(pagador));
 
             if (string.IsNullOrEmpty(CidadeCodigo))
-                AddNotification("Pagador.Endereço.CidadeCodigo: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoCidadeCodigo);
+                AddNotification("Pagador.Endereço.CidadeCodigo: " + PaySDKDicionario.LinkDePagamentoEnderecoCidadeCodigo(pagador));
 
             if (string.IsNullOrEmpty(CidadeDescricao))
-                AddNotification("Pagador.Endereço.CidadeDescricao: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoCidadeDescricao);
+                AddNotification("Pagador.Endereço.CidadeDescricao: " + PaySDKDicionario.LinkDePagamentoEnderecoCidadeDescricao(pagador));
 
             if (string.IsNullOrEmpty(UFDescricao))
-                AddNotification("Pagador.Endereço.UFDescricao: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoUFDescricao);
+                AddNotification("Pagador.Endereço.UFDescricao: " + PaySDKDicionario.LinkDePagamentoEnderecoUFDescricao(pagador));
 
             if (string.IsNullOrEmpty(CEP))
-                AddNotification("Pagador.Endereç: " + PaySDKDicionario.LinkDePagamentoPagadorEnderecoCEP);
+                AddNotification("Pagador.Endereço.CEP: " + PaySDKDicionario.LinkDePagamentoEnderecoCEP(pagador));
         }
-
-        /// <summary>
-        /// Logradouro do endereço
-        /// </summary>
-        public string Logradouro { get; set; }
-        
-        /// <summary>
-        /// Número do endereço
-        /// </summary>
-        public string Numero { get; set; }
-        
-        /// <summary>
-        /// Complemento do endereço
-        /// </summary>
-        public string Complemento { get; set; }
-        
-        /// <summary>
-        /// Bairro do endereço
-        /// </summary>
-        public string Bairro { get; set; }
-        
-        /// <summary>
-        /// Codigo da cidade do endereço
-        /// </summary>
-        public string CidadeCodigo { get; set; }
-        
-        /// <summary>
-        /// Descrição da cidade do endereço
-        /// </summary>
-        public string CidadeDescricao { get; set; }
-        
-        /// <summary>
-        /// Descrição da UF do endereço
-        /// </summary>
-        public string UFDescricao { get; set; }
-        
-        /// <summary>
-        /// CEP do endereço
-        /// </summary>
-        public string CEP { get; set; }
     }
 }

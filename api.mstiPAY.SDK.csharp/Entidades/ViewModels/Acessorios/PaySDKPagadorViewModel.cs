@@ -1,5 +1,6 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels;
+using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Base;
 using api.mstiPAY.SDKcsharp.Resources;
 using System.Runtime.InteropServices;
 
@@ -8,7 +9,7 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class PaySDKDadosPagadorViewModel : PaySDKNotificavel
+    public class PaySDKDadosPagadorViewModel : PaySDKPessoa
     {
         public PaySDKDadosPagadorViewModel() { }
         
@@ -29,44 +30,26 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         [ComVisible(false)]
         public override void ExecutaValidacoes()
         {
+            string pagador = "pagador";
+
             if (string.IsNullOrEmpty(Nome))
-                AddNotification("Pagador.Nome: " + PaySDKDicionario.LinkDePagamentoPagadorNome);
+                AddNotification("Pagador.Nome: " + PaySDKDicionario.LinkDePagamentoNome(pagador));
 
             if (string.IsNullOrEmpty(CPFCNPJ))
-                AddNotification("Pagador.CPF_CNPJ: " + PaySDKDicionario.LinkDePagamentoPagadorCPF_CNPJ);
+                AddNotification("Pagador.CPF_CNPJ: " + PaySDKDicionario.LinkDePagamentoCPF_CNPJ(pagador));
 
             if (string.IsNullOrEmpty(Telefone))
-                AddNotification("Pagador.Telefone: " + PaySDKDicionario.LinkDePagamentoPagadorTelefone);
+                AddNotification("Pagador.Telefone: " + PaySDKDicionario.LinkDePagamentoTelefone(pagador));
 
             if (string.IsNullOrEmpty(Email))
-                AddNotification("Pagador.Email: " + PaySDKDicionario.LinkDePagamentoPagadorEmail);
+                AddNotification("Pagador.Email: " + PaySDKDicionario.LinkDePagamentoEmail(pagador));
 
             if (Endereco == null)
-                AddNotification("Pagador.Endereço: " + PaySDKDicionario.LinkDePagamentoPagadorEndereco);
+                AddNotification("Pagador.Endereço: " + PaySDKDicionario.LinkDePagamentoEndereco(pagador));
             else
                 AddNotifications(Endereco.Notifications);
         }
 
-        /// <summary>
-        /// Nome do pagador
-        /// </summary>
-        public string Nome { get; set; }
-
-        /// <summary>
-        /// CPF ou CNPJ do pagador
-        /// </summary>
-        public string CPFCNPJ { get; set; }
-        
-        /// <summary>
-        /// Telefone do pagador
-        /// </summary>
-        public string Telefone { get; set; }
-        
-        /// <summary>
-        /// Email do pagador
-        /// </summary>
-        public string Email { get; set; }
-        
         /// <summary>
         /// Dados de endereço do pagador
         /// </summary>

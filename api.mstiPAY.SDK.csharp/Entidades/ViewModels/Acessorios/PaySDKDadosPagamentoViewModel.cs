@@ -26,6 +26,22 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
                 ""CEP"": ""58037-615""
             }
         },
+        ""Recebedor"": {
+            ""Nome"": ""Luis Alexandre Fogaca"",
+            ""CPFCNPJ"": ""41.261.810/0001-89"",
+            ""Telefone"": ""(83) 99904-0373"",
+            ""Email"": ""luis_fogaca@pozzer.net"",
+            ""Endereco"": {
+                ""Logradouro"": ""Rua Garibaldi"",
+                ""Numero"": ""580"",
+                ""Complemento"": ""Sem Complemento"",
+                ""Bairro"": ""Jardim Teste"",
+                ""CidadeCodigo"": ""2507507"",
+                ""CidadeDescricao"": ""Joao Pessoa"",
+                ""UFDescricao"": ""PB"",
+                ""CEP"": ""58037-615""
+            }
+        },
         ""Fatura"": {
             ""IdFatura"": ""ABC45_123415454"",
             ""Descricao"": ""Descricao da fatura"",
@@ -63,6 +79,11 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         /// Dados do pagador
         /// </summary>
         public PaySDKDadosPagadorViewModel Pagador { get; set; }
+
+        /// <summary>
+        /// Dados do recebedor
+        /// </summary>
+        public PaySDKDadosRecebedorViewModel Recebedor { get; set; }
         
         /// <summary>
         /// Dados da fatura
@@ -79,17 +100,20 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         public PaySDKDadosPagamentoViewModel(
             EPaySDKTipoAmbiente ambiente,
             PaySDKDadosPagadorViewModel pagador,
+            PaySDKDadosRecebedorViewModel recebedor,
             PaySDKFaturaViewModel fatura,
             PaySDKPagamentoOpcoesViewModel opcoes
         )
         {
             Ambiente = ambiente;
             Pagador = pagador;
+            Recebedor = recebedor;
             Fatura = fatura;
             Opcoes = opcoes;
 
             // Executa as validações dos filhos dessa classe
             Pagador?.ExecutaValidacoes();
+            Recebedor?.ExecutaValidacoes();
             Opcoes?.ExecutaValidacoes();
 
             ExecutaValidacoes();
@@ -99,7 +123,12 @@ namespace api.mstiPAY.SDK.csharp.Entidades.ViewModels
         public override void ExecutaValidacoes()
         {
             if (Pagador == null)
-                AddNotification("Pagador: " + PaySDKDicionario.LinkDePagamentoPagadorNaoInformado);
+                AddNotification("Pagador: " + PaySDKDicionario.LinkDePagamentoNaoInformado("pagador"));
+            else
+                AddNotifications(Pagador.Notifications);
+
+            if (Recebedor == null)
+                AddNotification("Recebedor: " + PaySDKDicionario.LinkDePagamentoNaoInformado("recebedor"));
             else
                 AddNotifications(Pagador.Notifications);
 
