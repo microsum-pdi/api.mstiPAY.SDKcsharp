@@ -1,10 +1,8 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
 using api.mstiPAY.SDK.csharp.Services.Services;
-using api.mstiPAY.SDKcsharp.Resources;
 using api.mstiPAY.SDKcsharp.Services.Interfaces;
 using api.mstiPAY.SDKcsharp.Services.Services;
-using System;
 
 namespace api.mstiPAY.SDK.csharp.Services
 {
@@ -23,10 +21,7 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// <returns>Instância do serviço de acessórios.</returns>
         public IPaySDKAcessoriosService PAYSDKAcessoriosService()
         {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
+            ambienteSDK.VerificaConfiguracaoAmbiente();
             return new PaySDKAcessoriosService(ambienteSDK);
         }
         
@@ -36,10 +31,7 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// <returns>Instância do serviço de configurações do ambiente.</returns>
         public IPaySDKConfiguracoesService PAYSDKConfiguracoesAmbienteService()
         {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
+            ambienteSDK.VerificaConfiguracaoAmbiente();
             return new PaySDKConfiguracoesService(ambienteSDK);
         }
 
@@ -49,10 +41,7 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// <returns>Instância do serviço de status de serviço.</returns>
         public IPaySDKStatusServicoService PAYSDKStatusServicoService()
         {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
+            ambienteSDK.VerificaConfiguracaoAmbiente();
             return new PaySDKStatusServicoService(ambienteSDK);
         }
 
@@ -62,10 +51,7 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// <returns>Instância do serviço de cartão de débito.</returns>
         public IPaySDKCartaoOnlineDebitoService PAYSDKCartaoOnlineDebitoService()
         {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
+            ambienteSDK.VerificaConfiguracaoAmbiente();
             return new PaySDKCartaoOnlineDebitoService(ambienteSDK);
         }
 
@@ -75,10 +61,7 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// <returns>Instância do serviço de cartão de crédito.</returns>
         public IPaySDKCartaoOnlineCreditoService PAYSDKCartaoOnlineCreditoService()
         {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
+            ambienteSDK.VerificaConfiguracaoAmbiente();
             return new PaySDKCartaoOnlineCreditoService(ambienteSDK);
         }
 
@@ -88,10 +71,7 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// <returns>Instância do serviço de cobrança boleto bancário.</returns>
         public IPaySDKBoletoCobrancaService PAYSDKBoletoCobrancaService()
         {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
+            ambienteSDK.VerificaConfiguracaoAmbiente();
             return new PaySDKBoletoCobrancaService(ambienteSDK);
         }
 
@@ -101,10 +81,7 @@ namespace api.mstiPAY.SDK.csharp.Services
         /// <returns>Instância do serviço de Transações Pix.</returns>
         public IPaySDKPixService PAYSDKPixService()
         {
-            // # Valida configurações de ambiente
-            if(ambienteSDK == null || !ambienteSDK.IsAmbienteValido())
-                throw new Exception(PaySDKDicionario.INFORMAR_CONFIGURACOES_AMBIENTE);
-
+            ambienteSDK.VerificaConfiguracaoAmbiente();
             return new PaySDKPixService(ambienteSDK);
         }
     }

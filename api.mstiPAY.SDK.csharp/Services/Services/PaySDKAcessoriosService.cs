@@ -2,24 +2,21 @@ using api.mstiEFD.SDK.csharp.Extensions;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels.Acessorios;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
-using api.mstiPAY.SDK.csharp.Services.Shared;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Acessorios;
 using api.mstiPAY.SDKcsharp.Extensions;
+using api.mstiPAY.SDKcsharp.Services.Shared;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
-    public class PaySDKAcessoriosService : PaySDKHttpService, IPaySDKAcessoriosService
+    public class PaySDKAcessoriosService : GenericServices, IPaySDKAcessoriosService
     {
         private const string URL_ENDPOINT = "/pay/api/acessorios";
 
-        public PaySDKAcessoriosService(PaySDKConfigAmbiente ambiente): base(ambiente)
-        {
-        }
+        public PaySDKAcessoriosService(PaySDKConfigAmbiente ambiente): base(ambiente) { }
 
         /// <summary>
         /// Gera uma lista de links de pagamento (Fatura)
@@ -28,12 +25,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResulVM com a lista de links gerados.</returns>
         public async Task<IPaySDKResultVM<PaySDKLinkPagamentoViewModel>> GerarCobranca(List<PaySDKDadosPagamentoViewModel> dados)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + "/gerarlinkdepagamento";
+            var url = $"{configAmbienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/gerarlinkdepagamento";
 
             try
             {
-                HttpResponseMessage response = await PostAsync(dados, url);
-
+                var response = await ExecutaPost(dados, url);
                 var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKLinkPagamentoViewModel>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
@@ -56,17 +52,17 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados contidos na chave de pagamento.</returns>
         public async Task<IPaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>> ObterPagamentoPelaChaveDePagamento(string chaveDePagamento)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT + "/linkdepagamento/chavedepagamento";
+            string url = $"{configAmbienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkdepagamento/chavedepagamento";
 
             try
             {
                 // # Cria uma propriedade no headers com a chave para decodificar.
-                _httpClient.AddHeaderContent("ChaveDePagamento", chaveDePagamento);
+                httpClient.AddHeaderContent("ChaveDePagamento", chaveDePagamento);
 
-                HttpResponseMessage response = await ExecutaGet(url);
+                var response = await ExecutaGet(url);
 
                 // # Remove header da instância.
-                _httpClient.RemoveHeaderContent("ChaveDePagamento");
+                httpClient.RemoveHeaderContent("ChaveDePagamento");
 
                 var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>>(await response.Content.ReadAsStringAsync());
 
@@ -90,7 +86,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados de pagamento.</returns>
         public async Task<IPaySDKResultVM<DadosPagamentoComTokenEComResumoPagamentoViewModel>> ObterPagamentoPeloIdDaFatura(string idfatura)
         {
-            return await ExecuteGetPadrao<DadosPagamentoComTokenEComResumoPagamentoViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkdepagamento/{idfatura}");
+            return await ExecuteGet<DadosPagamentoComTokenEComResumoPagamentoViewModel>($"{configAmbienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkdepagamento/{idfatura}");
         }
 
         /// <summary>
@@ -98,7 +94,7 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// </summary>
         public async Task<IPaySDKResultVM<PaySDKLinkAdministrativoViewModel>> ObterLinkAdministrativo()
         {
-            return await ExecuteGetPadrao<PaySDKLinkAdministrativoViewModel>($"{ambienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkadministrativo");
+            return await ExecuteGet<PaySDKLinkAdministrativoViewModel>($"{configAmbienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}/linkadministrativo");
         }
     }
 }

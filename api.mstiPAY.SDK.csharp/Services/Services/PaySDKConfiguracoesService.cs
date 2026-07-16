@@ -1,22 +1,19 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
-using api.mstiPAY.SDK.csharp.Services.Shared;
 using api.mstiPAY.SDKcsharp.Entidades.ViewModels.Configuracoes;
 using api.mstiPAY.SDKcsharp.Extensions;
+using api.mstiPAY.SDKcsharp.Services.Shared;
 using Newtonsoft.Json;
 using System;
-using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
-    public class PaySDKConfiguracoesService : PaySDKHttpService, IPaySDKConfiguracoesService
+    public class PaySDKConfiguracoesService : GenericServices, IPaySDKConfiguracoesService
     {
         private const string URL_ENDPOINT = "/pay/api/config";
 
-        public PaySDKConfiguracoesService(PaySDKConfigAmbiente ambienteSDK) : base(ambienteSDK)
-        {
-        }
+        public PaySDKConfiguracoesService(PaySDKConfigAmbiente configAmbienteSDK) : base(configAmbienteSDK) { }
 
         /// <summary>
         /// Obtem as configurações do ambiente da empresa, configurado na API.Pay
@@ -24,13 +21,12 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados de configurações.</returns>
         public async Task<IPaySDKResultVM<PaySDKConfiguracoesViewModel>> GetConfiguracoes()
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+            var url = $"{configAmbienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}";
 
             try
             {
-                HttpResponseMessage response = await ExecutaGet(url);
+                var response = await ExecutaGet(url);
                 var json     = await response.Content.ReadAsStringAsync();
-
                 var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
@@ -53,12 +49,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVM com os dados atualizados.</returns>
         public async Task<IPaySDKResultVM<PaySDKConfiguracoesViewModel>> AtualizaConfiguracoes(PaySDKConfiguracoesViewModel data)
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + URL_ENDPOINT;
+            var url = $"{configAmbienteSDK.URL.TrimEnd('/')}{URL_ENDPOINT}";
 
             try
             {
-                HttpResponseMessage response = await PostAsync(data, url);
-
+                var response = await ExecutaPost(data, url);
                 var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<PaySDKConfiguracoesViewModel>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)

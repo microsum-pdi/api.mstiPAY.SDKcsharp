@@ -1,22 +1,16 @@
 using api.mstiPAY.SDK.csharp.Entidades.ViewModels;
 using api.mstiPAY.SDK.csharp.Services.Interfaces;
-using api.mstiPAY.SDK.csharp.Services.Shared;
 using api.mstiPAY.SDKcsharp.Extensions;
+using api.mstiPAY.SDKcsharp.Services.Shared;
 using Newtonsoft.Json;
 using System;
-using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace api.mstiPAY.SDK.csharp.Services.Services
 {
-    public class PaySDKStatusServicoService : PaySDKHttpService, IPaySDKStatusServicoService
+    public class PaySDKStatusServicoService : GenericServices, IPaySDKStatusServicoService
     {
-        private readonly PaySDKConfigAmbiente ambienteSDK;
-
-        public PaySDKStatusServicoService(PaySDKConfigAmbiente ambienteSDK): base(ambienteSDK)
-        {
-            this.ambienteSDK = ambienteSDK;
-        }
+        public PaySDKStatusServicoService(PaySDKConfigAmbiente configAmbienteSDK): base(configAmbienteSDK) { }
         
         /// <summary>
         /// Permite verificar se a API está funcionando.
@@ -24,12 +18,11 @@ namespace api.mstiPAY.SDK.csharp.Services.Services
         /// <returns>ResultVm com informações da API.</returns>
         public async Task<IPaySDKResultVM<string>> HealthCheck()
         {
-            string url = ambienteSDK.URL.TrimEnd('/') + "/pay/api/health";
+            var url = $"{configAmbienteSDK.URL.TrimEnd('/')}/pay/api/health";
 
             try
             {
-                HttpResponseMessage response = await ExecutaGet(url);
-
+                var response = await ExecutaGet(url);
                 var resposta = JsonConvert.DeserializeObject<PaySDKResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
